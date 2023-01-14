@@ -109,6 +109,8 @@ if(!isset($_SESSION))
 	<link href="css/app.css" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="./css/form-field.css">
+
 </head>
 
 <body>
@@ -124,7 +126,15 @@ if(!isset($_SESSION))
 			<main class="content">
 				<div class="container-fluid p-0">
 
+				<div class="row">
+					<div class="col-5 justify-content-between">
 					<h1 class="h3 mb-3"><strong>Analiticas</strong> panel</h1>
+					</div>
+					<div class="col-3">
+						<div class="btn btn-success" onclick="corteSwal()">Descargar corte</div>
+					</div>
+				</div>
+					
 
 					<div class="row">
 						<div class="col-xl-6 col-xxl-5 d-flex">
@@ -400,33 +410,9 @@ if(!isset($_SESSION))
 				</div>
 			</main>
 
-			<footer class="footer">
-				<div class="container-fluid">
-					<div class="row text-muted">
-						<div class="col-6 text-start">
-							<p class="mb-0">
-								<a class="text-muted" href="https://adminkit.io/" target="_blank"><strong>AdminKit</strong></a> &copy;
-							</p>
-						</div>
-						<div class="col-6 text-end">
-							<ul class="list-inline">
-								<li class="list-inline-item">
-									<a class="text-muted" href="https://adminkit.io/" target="_blank">Support</a>
-								</li>
-								<li class="list-inline-item">
-									<a class="text-muted" href="https://adminkit.io/" target="_blank">Help Center</a>
-								</li>
-								<li class="list-inline-item">
-									<a class="text-muted" href="https://adminkit.io/" target="_blank">Privacy</a>
-								</li>
-								<li class="list-inline-item">
-									<a class="text-muted" href="https://adminkit.io/" target="_blank">Terms</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</footer>
+			<?php
+        include "vistas/general/footer.php"
+        ?>
 		</div>
 	</div>
 
@@ -671,6 +657,7 @@ if(!isset($_SESSION))
 	<!-- Librerias -->
 	<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 	<script src="js/usuarios/registrar.js"></script>
+	<script src="js/reportes/corte.js"></script>
 
 </body>
 

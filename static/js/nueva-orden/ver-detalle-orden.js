@@ -235,7 +235,7 @@ function verDetalleOrden(id){
     
                                 </div>
                                 <div class="col-2">
-                                 ${el.etiqueta}
+                                 ${el.mes}
                                 </div>
                                 <div class="col-2">
                                 <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
@@ -308,7 +308,7 @@ function verDetalleOrden(id){
     
                                         </div>
                                         <div class="col-2">
-                                         ${el.etiqueta}
+                                         ${el.mes}
                                         </div>
                                         <div class="col-2">
                                         <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
@@ -534,7 +534,7 @@ function verDetalleOrden(id){
                                                     <b>Total abonado: </b>
                                                 </div>
                                                 <div class="col-2">
-                                                    <b>Etiqueta: </b>
+                                                    <b>Mes: </b>
                                                 </div>
                                                 <div class="col-2">
                                                     <b>Ticket: </b>

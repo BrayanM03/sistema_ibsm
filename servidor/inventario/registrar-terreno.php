@@ -14,7 +14,7 @@ if ($_POST) {
     $oeste = $_POST["oeste"];
     $usuario_id = $_SESSION["id"];
     $area = floatval($_POST["area"]);
-    $proyecto = 1;
+    $proyecto = $_POST["proyecto"];
 
     $estatus = "Disponible";
     $fecha_ingreso = date("Y-m-d");

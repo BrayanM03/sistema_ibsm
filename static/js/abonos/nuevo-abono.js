@@ -1,6 +1,8 @@
 
 cargarDatosPagina()
-
+const currentYear = new Date().getFullYear();
+const select = document.querySelector("#year-abono");
+select.value = currentYear;
 
 function getParameterByName(name, url = window.location.href) {
     name = name.replace(/[\[\]]/g, '\\$&');
@@ -46,6 +48,36 @@ var bar = new ProgressBar.Line("#barra", {
       bar.setText(Math.round(bar.value() * 100) + ' %');
     }
   });
+
+  opcionesAdelanto()
+function opcionesAdelanto(){
+
+  $("#tipo-abono").change(function(e){
+    e.preventDefault();
+    if($("#tipo-abono").val() == "Adelanto"){
+      console.log("ok");
+      $("#etiqueta-abono-mes").text("Meses a adelantar")
+      $("#mes-abono").val(null)
+      .selectpicker('destroy')
+      .prop("multiple", true)
+      .selectpicker('render');
+    }else if($("#tipo-abono").val() == "Abono"){
+      console.log("ok");
+      $("#etiqueta-abono-mes").text("Mes a abonar")
+      $("#mes-abono").val(null)
+      .selectpicker('destroy')
+      .prop("multiple", false)
+      .selectpicker('render');
+    }else if($("#tipo-abono").val() == "Enganche"){
+      $("#etiqueta-abono-mes").text("Mes a enganchar")
+      $("#mes-abono").val(null)
+      .selectpicker('destroy')
+      .prop("multiple", false)
+      .selectpicker('render');
+    }
+  })
+}
+
   
 
 

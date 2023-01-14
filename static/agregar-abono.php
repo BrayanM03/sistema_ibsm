@@ -27,10 +27,35 @@ if (empty($_SESSION["id"])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css" />
     <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css" />
+    <link href="./css/bootstrap-select.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="./css/form-field.css">
     <link rel="stylesheet" href="./css/lista-abonos.css">
 
+    <style>
+        .btn-light{
+            height: 43px !important;
+            border-radius: 6px !important;
+            border: 1px solid #CDD9ED !important;
+            background: #fff !important;
+            width: 70% !important;
+            color: #99A3BA !important;
+            padding: 8px 16px !important;
+            line-height: 25px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            font-family: inherit !important;
+            transition: border 0.3s ease !important;
+        }
 
+        .btn-light:focus{
+            outline: none !important;
+        border-color: #4570f0 !important;
+        }
+
+        .dropdown-menu{
+            inset: inherit !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -107,7 +132,7 @@ if (empty($_SESSION["id"])) {
                                                         </div>
 
                                                         <div class="col-12 col-md-3">
-                                                            <label for="mensualidad">Mensualidad</label>
+                                                            <label for="mensualidad" id="mensualidad-label" >Mensualidad</label>
                                                             <input type="text" value="1/60" class="form-field" id="mensualidad" disabled>
                                                         </div>
                                                     </div>
@@ -129,32 +154,60 @@ if (empty($_SESSION["id"])) {
                                                 </div>
 
                                                 <div class="row">
-                                                    <div class="col-12 col-md-3">
+                                                    <div class="col-12 col-md-2">
                                                         <label for="cant-abono">Cantidad a abonar</label>
                                                         <input type="number" class="form-field" id="monto-abono" placeholder="0.00">
-                                                    </div>
-
-                                                    <div class="col-12 col-md-3">
-                                                        <label for="etiqueta">Etiqueta</label>
-                                                        <input type="text" class="form-field" id="etiqueta-abono" placeholder="Etiqueta">
                                                     </div>
 
                                                     <div class="col-12 col-md-2">
                                                         <label for="tipo-abono">Tipo</label>
                                                         <select id="tipo-abono"  class="form-field">
                                                             <option value="Abono">Abono</option>
+                                                            <option value="Adelanto">Adelanto</option>
                                                             <option value="Enganche">Enganche</option>
                                                         </select>
                                                     </div>
 
-
                                                     <div class="col-12 col-md-2">
-                                                        <label for="cant-abono">Fecha</label>
-                                                        <input type="date" id="fecha-abono" value="<?php echo date("Y-m-d") ?>" class="form-field">
+                                                        <label for="year-abono">Año</label>
+                                                        <select id="year-abono" value="<?php echo date("Y-m-d") ?>" class="form-field">
+                                                       
+                                                                    <?php
+                                                                    for ($i = 1970; $i <= 2080; $i++) {
+                                                                        echo '<option value="'.$i.'">'.$i.'</option>';
+                                                                    }
+                                                                    ?>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2" style="display: flex; flex-direction:column;">
+                                                        <label for="etiqueta" id="etiqueta-abono-mes">
+                                                            Mes a abonar
+                                                        </label>
+                                                        <select id="mes-abono" class="selectpicker" data-live-search="true">
+                                                            <option value="Enero">Enero</option>
+                                                            <option value="Febrero">Febrero</option>
+                                                            <option value="Marzo">Marzo</option>
+                                                            <option value="Abril">Abril</option>
+                                                            <option value="Mayo">Mayo</option>
+                                                            <option value="Junio">Junio</option>
+                                                            <option value="Julio">Julio</option>
+                                                            <option value="Agosto">Agosto</option>
+                                                            <option value="Septiembre">Septiembre</option>
+                                                            <option value="Octubre">Octubre</option>
+                                                            <option value="Noviembre">Noviembre</option>
+                                                            <option value="Diciembre">Diciembre</option>
+                                                        </select>
+                                                        <!-- <input type="text" class="form-field" id="etiqueta-abono" placeholder="Etiqueta"> -->
                                                     </div>
 
                                                     <div class="col-12 col-md-2">
-                                                        <div type="text" class="btn btn-success mt-3" onclick="realizarAbono(<?php echo $_GET['orden_id'] ?>, <?php echo $_GET['terreno_detalle_id'] ?>)">Abonar</div>
+                                                        <label for="cant-abono">Fecha del pago</label>
+                                                        <input type="date" id="fecha-abono" value="<?php echo date("Y-m-d") ?>" class="form-field">
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2" style="margin-top: 10px;">
+                                                        <div type="text" class="btn btn-success mt-3" onclick="capturarDatos(<?php echo $_GET['orden_id'] ?>, <?php echo $_GET['terreno_detalle_id'] ?>)">Abonar</div>
                                                     </div>
                                                 </div>
 
@@ -165,7 +218,7 @@ if (empty($_SESSION["id"])) {
 
                                                     <div class="col-12 mt-3">
                                                         <div class="table-resposive">
-                                                        <table id="tabla-abonos" class="table table-bordered table-hover">
+                                                        <table id="tabla-abonos" class="table table-bordered table-hover mb-5">
                                                             <thead class="table-primary">
                                                                 <tr>
                                                                     <th>Folio</th>
@@ -173,7 +226,8 @@ if (empty($_SESSION["id"])) {
                                                                     <th>Fecha</th>
                                                                     <th>Hora</th>
                                                                     <th>Total abonado</th>
-                                                                    <th>Etiqueta</th>
+                                                                    <th>Mes</th>
+                                                                    <th>Año</th>
                                                                     <th>Tipo</th>
                                                                     <th>Acción</th>
                                                                 </tr>
@@ -202,33 +256,9 @@ if (empty($_SESSION["id"])) {
                 </main>
                 
 
-            <footer class="footer">
-                <div class="container-fluid">
-                    <div class="row text-muted">
-                        <div class="col-6 text-start">
-                            <p class="mb-0">
-                                <a class="text-muted" href="https://adminkit.io/" target="_blank"><strong>AdminKit</strong></a> &copy;
-                            </p>
-                        </div>
-                        <div class="col-6 text-end">
-                            <ul class="list-inline">
-                                <li class="list-inline-item">
-                                    <a class="text-muted" href="https://adminkit.io/" target="_blank">Support</a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a class="text-muted" href="https://adminkit.io/" target="_blank">Help Center</a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a class="text-muted" href="https://adminkit.io/" target="_blank">Privacy</a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a class="text-muted" href="https://adminkit.io/" target="_blank">Terms</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+                <?php
+        include "vistas/general/footer.php"
+        ?>
             </div>
         </div>
     
@@ -241,7 +271,7 @@ if (empty($_SESSION["id"])) {
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
-      
+    <script src="./js/abonos/bootstrap-select.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.4/jspdf.min.js"></script>
     <script src="https://unpkg.com/jspdf-autotable@3.5.22/dist/jspdf.plugin.autotable.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
@@ -254,7 +284,6 @@ if (empty($_SESSION["id"])) {
     <script src="js/reportes/logo-monte-alto.js"></script>
     <script src="js/reportes/logo-cb.js"></script>
     <script src="js/reportes/ticket-abono-pdf.js"></script>
- -->
 </body>
 
 </html>

@@ -5,7 +5,7 @@
 </div>
 
 <div class="row justify-content-center">
-    <div class="col-12 col-md-10">
+    <div class="col-12 col-md-11">
         <div class="card">
             <div class="card-header text-center">
 
@@ -24,7 +24,7 @@
 
                 <div class="row justify-content-center">
 
-                    <div class="col-12 col-md-5 mt-3">
+                    <div class="col-12 col-md-4 mt-3">
 
                         <div class="option-card text-center" id="card-aire" onclick="clickNuevoProducto()">
 <!--                             <img src="./img/new_item.gif" class="animate__animated" id="imagen-aire" alt="imagen-aire" style="width:120px;">
@@ -36,12 +36,24 @@
 
                     </div>
 
-                    <div class="col-12 col-md-5 mt-3">
-                        <div class="option-card text-center" id="card-check" onclick="clickagregarSeries()">
+                    
+
+                    <div class="col-12 col-md-4 mt-3">
+                        <div class="option-card text-center" id="card-check" onclick="clickagregarManzana()">
                             <!-- <img src="./img/existing_item.gif" class="animate__animated" id="imagen-checklist" alt="imagen-cheklist" style="width:120px;"> -->
                             <lottie-player src="https://assets6.lottiefiles.com/private_files/lf30_p5tali1o.json" background="transparent"  speed="1"  style="width: 250px; height: 250px;" loop autoplay></lottie-player>
 
                             <p class="mt-3">Registrar manzana</p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 mt-3">
+                        <div class="option-card text-center" id="card-check" onclick="clickagregarProyecto()">
+                            <!-- <img src="./img/existing_item.gif" class="animate__animated" id="imagen-checklist" alt="imagen-cheklist" style="width:120px;"> -->
+                            <lottie-player src="https://assets8.lottiefiles.com/packages/lf20_ii6qdbgz.json" background="transparent"  speed="1"  style="width: 250px; height: 250px;" loop autoplay></lottie-player>
+
+                            <p class="mt-3">Registrar proyecto</p>
 
                         </div>
                     </div>

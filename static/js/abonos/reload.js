@@ -19,7 +19,7 @@ function cargarDatosPagina(){
             $("#proyecto").val(datos_terreno.proyecto)
             $("#manzana").val(datos_terreno.manzana)
             $("#lote").val(datos_terreno.lote)
-            
+            $("#mensualidad-label").attr("mensualidad", datos_terreno.mensualidad)
             $("#precio-total").val(datos_terreno.precio)
             $("#total-abonado").val(datos_terreno.pagado)
             $("#restante").val(datos_terreno.restante)
@@ -57,7 +57,7 @@ function cargarDatosPagina(){
                 $("#tbody-abonos").empty();
                 $("#tbody-abonos").append(`
                 <tr>
-                <td class="text-center p-3" colspan="8">
+                <td class="text-center p-3" colspan="9">
                 <img src="./img/load.gif" style="width: 130px"><br>
                 Cargando...
                 </td>
@@ -78,7 +78,8 @@ function cargarDatosPagina(){
                         <td>${element.fecha}</td>
                         <td>${element.hora}</td>
                         <td>${element.total}</td>
-                        <td>${element.etiqueta}</td>
+                        <td>${element.mes}</td>
+                        <td>${element.year}</td>
                         <td>${element.tipo}</td>
                         <td>
                         <div class="btn btn-danger" onclick="verTicketAbono( ${element.id})"><i class="fa-solid fa-file-pdf"></i></div>

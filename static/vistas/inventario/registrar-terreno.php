@@ -50,9 +50,42 @@
                                 <input name="codigo" value="" class="form-field" id="codigo" placeholder="Escribe un codigo interno">
                                 <div class="col-12 text-end"><small class="d-none" valid="false" id="small_response">Codigo en uso</small></div>
                             </div>
-                            <!-- <div class="col-12 col-md-2 mt-4">
-                                    <div class="btn btn-info" onclick="generarCodigo()">Generar</div>
-                                </div> -->
+                            <div class="col-12 col-md-6">
+                            <label for="proyecto">Proyecto</label>
+                        <select id="proyecto" class="form-field">
+                        <?php
+                                        session_start();
+                                        include "../../../servidor/database/conexion.php";
+                                        date_default_timezone_set('America/Matamoros');
+                                    
+                                        $select = "SELECT COUNT(*) FROM proyectos";
+                                        $r = $con->prepare($select);
+                                        $r->execute();
+                                        $total = $r->fetchColumn();
+                                        $r->closeCursor();
+
+                                        if($total > 0) {
+                                            $select2 = "SELECT * FROM proyectos";
+                                            $re = $con->prepare($select2);
+                                            $re->execute();
+                                            while($row = $re->fetch()){
+                                               ?>
+                                                <option value="<?php echo $row['id']?>"><?php echo $row['nombre']?></option>
+                                               
+                                               <?php 
+                                            }
+                                            $r->closeCursor();
+                                        }else{
+                                            
+                                            
+                                                ?>
+                                                <option value="null">No hay proyectos registrados</option>
+                                                <?php
+                                        }
+                                    ?>
+                            <!-- <option value="1">Monte alto</option> -->
+                        </select>
+                            </div>
 
 
                         </div>
@@ -62,36 +95,7 @@
                                 <label for="manzana">Manzana</label>
                                 <select class="form-field" name="manzana" id="manzana">
                                     <option value="null">Selecciona una manzana</option>
-                                    <?php
-                                        session_start();
-                                        include "../../../servidor/database/conexion.php";
-                                        date_default_timezone_set('America/Matamoros');
-                                        $proyecto = 1;
-                                        $select = "SELECT COUNT(*) FROM manzanas WHERE proyecto_id =?";
-                                        $r = $con->prepare($select);
-                                        $r->execute([$proyecto]);
-                                        $total = $r->fetchColumn();
-                                        $r->closeCursor();
-
-                                        if($total > 0) {
-                                            $select2 = "SELECT * FROM manzanas WHERE proyecto_id =?";
-                                            $re = $con->prepare($select2);
-                                            $re->execute([$proyecto]);
-                                            while($row = $re->fetch()){
-                                               ?>
-                                                <option value="<?php echo $row['id']?>"><?php echo "Manzana ".$row['no_manzana']?></option>
-                                               
-                                               <?php 
-                                            }
-                                            $r->closeCursor();
-                                        }else{
-                                            
-                                            
-                                                ?>
-                                                <option value="null">No hay manzanas registradas</option>
-                                                <?php
-                                        }
-                                    ?>
+                                   
                                 </select>
                             </div>
 

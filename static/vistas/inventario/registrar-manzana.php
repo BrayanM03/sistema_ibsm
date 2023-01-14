@@ -51,9 +51,39 @@
                     </div>
 
                     <div class="col-12 col-md-4">
-                        <label for="numero_lotes">Proyecto</label>
+                        <label for="proyecto">Proyecto</label>
                         <select id="proyecto" class="form-field">
-                            <option value="1">Monte alto</option>
+                        <?php
+                                        session_start();
+                                        include "../../../servidor/database/conexion.php";
+                                        date_default_timezone_set('America/Matamoros');
+                                    
+                                        $select = "SELECT COUNT(*) FROM proyectos";
+                                        $r = $con->prepare($select);
+                                        $r->execute();
+                                        $total = $r->fetchColumn();
+                                        $r->closeCursor();
+
+                                        if($total > 0) {
+                                            $select2 = "SELECT * FROM proyectos";
+                                            $re = $con->prepare($select2);
+                                            $re->execute();
+                                            while($row = $re->fetch()){
+                                               ?>
+                                                <option value="<?php echo $row['id']?>"><?php echo $row['nombre']?></option>
+                                               
+                                               <?php 
+                                            }
+                                            $r->closeCursor();
+                                        }else{
+                                            
+                                            
+                                                ?>
+                                                <option value="null">No hay proyectos registrados</option>
+                                                <?php
+                                        }
+                                    ?>
+                            <!-- <option value="1">Monte alto</option> -->
                         </select>
                     </div>
 

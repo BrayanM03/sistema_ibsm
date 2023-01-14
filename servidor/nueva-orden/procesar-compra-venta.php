@@ -7,6 +7,11 @@ session_start();
 
     $cliente_id = $_POST['cliente'];
     $fecha = $_POST['fecha'];
+    $timestamp = strtotime($fecha);
+    $mes_ingles = date('F', $timestamp); 
+    $meses_espanol = array("Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre");
+    $mes = $meses_espanol[date('n', $timestamp)-1];
+    $year = date('Y', $timestamp);
 
     //Seteando nueva fecha vencimiento
     $date = new DateTime($fecha);
@@ -152,9 +157,9 @@ if ($total > 0) {
            
 
             $arreglo_enganche = array(
-                array("fecha"=> $fecha, "total"=> $enganche_1, "restante"=> $restante_1, "total_abonado"=> $total_abonado_1, "etiqueta"=> "Enganche 1", "tipo" => "Enganche"),
-                array("fecha"=> $fecha, "total"=> $enganche_2, "restante"=> $restante_2, "total_abonado"=> $total_abonado_2, "etiqueta"=> "Enganche 2", "tipo" => "Enganche"),
-                array("fecha"=> $fecha, "total"=> $enganche_3, "restante"=> $restante_3, "total_abonado"=> $total_abonado_3, "etiqueta"=> "Enganche 3", "tipo" => "Enganche"),
+                array("fecha"=> $fecha, "total"=> $enganche_1, "restante"=> $restante_1, "total_abonado"=> $total_abonado_1, "mes"=> $mes, "tipo" => "Enganche", "year"=> $year),
+                array("fecha"=> $fecha, "total"=> $enganche_2, "restante"=> $restante_2, "total_abonado"=> $total_abonado_2, "mes"=> $mes, "tipo" => "Enganche", "year"=> $year),
+                array("fecha"=> $fecha, "total"=> $enganche_3, "restante"=> $restante_3, "total_abonado"=> $total_abonado_3, "mes"=> $mes, "tipo" => "Enganche", "year"=> $year),
             );
 
             foreach ($arreglo_enganche as $key => $value) {
@@ -168,17 +173,18 @@ if ($total > 0) {
                                                             total,
                                                             restante, 
                                                             total_abonado, 
-                                                            etiqueta, 
+                                                            mes, 
                                                             orden_id, 
                                                             detalle_id, 
                                                             usuario_id,
                                                             tipo,
-                                                            hora
+                                                            hora,
+                                                            year
                                                             )
-                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?)";
+                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)";
                     $respux = $con->prepare($insertar_abono);
                     $respux->execute([$no_abono, $value["fecha"], $value["total"], $value["restante"], 
-                    $value["total_abonado"], $value["etiqueta"],$last_id, $last_id_detalle_orden, $usuario_id, $value["tipo"],$hora]);
+                    $value["total_abonado"], $value["mes"],$last_id, $last_id_detalle_orden, $usuario_id, $value["tipo"],$hora, $value["year"]]);
                     $respux->closeCursor();
                 }
             }

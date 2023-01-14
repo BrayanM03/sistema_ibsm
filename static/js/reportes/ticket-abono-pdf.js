@@ -43,8 +43,9 @@ Heroica Matamoros, Tamps.`,106,29, 'center');
   fecha = data.datos.datos_abono.fecha
   total = data.datos.datos_abono.total
   tipo = data.datos.datos_abono.tipo
+  no_abono = data.datos.datos_abono.no_abono
 
-  DatosGenerales = [{"cliente": cliente_mayus,"fecha": fecha, "total": total, "tipo": tipo}]
+  DatosGenerales = [{"cliente": cliente_mayus,"fecha": fecha, "total": total, "tipo": tipo, "no_abono": no_abono}]
   bodyContract = [{data: DatosGenerales}]
   //Tabla autotable
   doc.autoTable(({
@@ -59,7 +60,7 @@ Heroica Matamoros, Tamps.`,106,29, 'center');
       { header: 'Fecha', dataKey: 'fecha' },
       { header: 'Abono', dataKey: 'total'},
       { header: 'Tipo', dataKey: 'tipo'},
-      { header: 'No. abono', dataKey: 'tipo'},
+      { header: 'No. abono', dataKey: 'no_abono' },
     ],
   }))
 

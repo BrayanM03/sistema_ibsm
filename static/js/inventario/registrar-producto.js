@@ -13,7 +13,7 @@ function agregarProducto(){
      let sur = document.getElementById("sur").value    
      let este = document.getElementById("este").value
      let oeste = document.getElementById("oeste").value
-
+     let proyecto = document.getElementById("proyecto").value
 
  
     if(valid_codigo == "false"){
@@ -54,6 +54,7 @@ function agregarProducto(){
      datosForm.append("este", este);
      datosForm.append("oeste", oeste);
      datosForm.append("area", area);
+     datosForm.append("proyecto", proyecto);
      
   
      

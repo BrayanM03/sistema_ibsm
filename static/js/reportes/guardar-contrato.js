@@ -229,9 +229,10 @@ let texto_dividido_primera_declaracion = doc.splitTextToSize(primera_declaracion
 doc.text(texto_dividido_primera_declaracion, 8,120,{maxWidth: 186, align: 'justify'});
 doc.text(colindancias_parcela, 8,143,{maxWidth: 186, align: 'left'});
 doc.text(final_primera_declaracion, 8,175,{maxWidth: 186, align: 'justify'});
-doc.text(segunda_declaracion, 8,210,{maxWidth: 186, align: 'justify'});
+doc.text(segunda_declaracion, 8,206,{maxWidth: 186, align: 'justify'});
 let texto_dividido_tercera_declaracion = doc.splitTextToSize(tercera_declaracion, 176);
-doc.text(texto_dividido_tercera_declaracion, 8,250,{maxWidth: 186, align: 'justify'});
+doc.text(texto_dividido_tercera_declaracion, 8,244,{maxWidth: 186, align: 'justify'});
+doc.text(colindancias_lote, 8,270,{maxWidth: 186, align: 'left'});
 doc.addPage();
 let texto_dividido_cuarta_declaracion_a = doc.splitTextToSize(cuarta_declaracion_a, 176);
 let texto_dividido_cuarta_declaracion_b = doc.splitTextToSize(cuarta_declaracion_b, 176);
