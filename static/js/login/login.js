@@ -29,6 +29,8 @@ function iniciarSesion(){
             }else if(response == 1){
                 window.location.href = 'index.php'
             }
+
+            $("#btn-login").empty().html("Entrar")
         }
     });
     }

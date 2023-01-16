@@ -88,7 +88,7 @@ if(is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $detal
     $fecha_abono = $_POST["fecha_abono"]; 
     $usuario_id = $_SESSION["id"];
     $estatus = "Vigente";
-
+    $arreglo_folios = [];
     
 
     //Traemos el registro del terrno en la orden coincidente al id
@@ -126,6 +126,8 @@ if(is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $detal
         VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)");
         $insert->execute([$no_abono, $fecha_abono, $monto_abono,
         $nuevo_restante, $nuevo_pagado, $mes_abono, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year]);
+        $last_id = $con->lastInsertId();
+        array_push($arreglo_folios, $last_id);
         $insert->closeCursor();
    
         $updt = "UPDATE detalle_orden SET abonos =?, pagado = ?, restante = ? WHERE id = ?";
@@ -142,7 +144,7 @@ if(is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $detal
                
                   
        
-       $response = array("estatus"=> true,"tip"=> $tipo_recibido, "mensaje" => "Abono realizado", "post"=> $_POST,
+       $response = array("estatus"=> true,  "arreglo_folios"=>$arreglo_folios, "tip"=> $tipo_recibido, "mensaje" => "Abono realizado", "post"=> $_POST,
         "ides"=> "$detalle_id -- $orden_id -- $no_abono -- $nuevo_restante -- $nuevo_pagado- $usuario_id -- $");
    
     }

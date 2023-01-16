@@ -23,15 +23,16 @@ function clickNuevoProducto(){
             setearManzanas()
           });
 
-          $("#manzana").change(()=>{
+          $("#manzana").change(()=>{ 
             let manzana = $("#manzana").val();
             let lote = $("#lote")
+            let proyecto = $("#proyecto").val();
 
             if(manzana !== null){
               $.ajax({
                 type: "post",
-                url: "../servidor/inventario/traer-lotes.php",
-                data: {"manzana": manzana},
+                url: "../servidor/inventario/traer-lotes-copy.php",
+                data: {"manzana": manzana, proyecto: proyecto},
                 dataType: "JSON",
                 success: function (response) {
                   let cant_lotes = parseInt(response.cantidad_lotes);
@@ -245,7 +246,7 @@ function getParameterByName(name) {
 
     let proyecto = $("#proyecto").val();
 
-    if(proyecto !== null){
+    if(proyecto !== null){ 
       $.ajax({
         type: "post",
         url: "../servidor/inventario/traer-manzanas.php",
@@ -261,7 +262,7 @@ function getParameterByName(name) {
 
             response.arreglo_manzanas.forEach(element => {
              
-              manzana.append(`<option value="${element.id}">Manzana ${element.no_manzana}</option>`)
+              manzana.append(`<option value="${element.no_manzana}">Manzana ${element.no_manzana}</option>`)
             });
 
             manzana.prop("disabled", false)

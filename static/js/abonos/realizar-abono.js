@@ -17,6 +17,11 @@ function capturarDatos(orden_id, detalle_id){
             icon: 'error',
             title:  "Escribe una fecha" 
           })
+    }if(mes_abono.length <= 0){
+        Toast.fire({
+            icon: 'error',
+            title:  "Selecciona un mes de abono o adelanto" 
+          })
     }else{
 
         console.log(tipo_abono);
@@ -25,22 +30,69 @@ function capturarDatos(orden_id, detalle_id){
 
             let mensualidad = parseFloat($("#mensualidad-label").attr("mensualidad"))
             let mensualidad_calc =  parseFloat(monto_abono) / mes_abono.length
+            let diferencia =  mensualidad - mensualidad_calc;
             console.log(mensualidad_calc);
             console.log(mensualidad);
-            if(mensualidad_calc != mensualidad){
+            console.log(diferencia);
+            
+            if(mensualidad_calc == mensualidad){
+                realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+            }else if(mensualidad_calc >= mensualidad && mes_abono.length == 1){
+
                 Swal.fire({
                     icon: "warning",
-                    html: `<b>Advertencia:</b> El monto del adelanto no es igual a la suma de la mensualidad de los meses elegidos
-                    
-                    <p><small style="color:gray;">Si continuas la cantidad se repartira en cantides iguales entre los meses elegidos</small></p> 
-                    ¿Continuar?`
+                    html: `<b>Advertencia:</b> El monto calculado es mayor al numero de meses elegidos,
+                    la diferencia no se reflejará.
+                     `
+                })
+
+            }else if(mensualidad_calc >= mensualidad){
+                Swal.fire({
+                    icon: "warning",
+                    html: `<b>Advertencia:</b> El monto calculado es mayor a la mensualidad, la diferencia se cargara al ultimo mes
+                    ¿Quieres realizarlo?`,
+                    showCancelButton: true,
+                    cancelButtonText: "Mejor no",
+                    confirmButtonText: "Si"
                 }).then((re)=>{
                     if(re.isConfirmed){
                         realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
                     }
                 })
+               
+            }else if(mensualidad_calc < mensualidad && mes_abono.length == 1){
+                Swal.fire({
+                    icon: "warning",
+                    html: `<b>Advertencia:</b> El monto calculado es menor a la mensualidad, 
+                    ¿Quieres realizarlo?`,
+                    cancelButtonText: "Mejor no",
+                    confirmButtonText: "Si"
+                }).then((re)=>{
+                    if(re.isConfirmed){
+                        realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                    }
+                })
+
+            }else if(mensualidad_calc < mensualidad){
+                Swal.fire({
+                    icon: "warning",
+                    html: `<b>Advertencia:</b> El monto calculado es menor a las mensualidades,
+                     la diferencia se cargara al ultimo mes
+                    ¿Quieres realizarlo?`,
+                    showCancelButton:true,
+                     cancelButtonText: "Mejor no",
+                     confirmButtonText: "Si"
+                 }).then((re)=>{
+                     if(re.isConfirmed){
+                         realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                     }
+                 })
+
             }else{
-                realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                Swal.fire({
+                    icon: "error",
+                    html: `Ha ocurrido un error con el procesamiento de las cantidades`
+                })
             }
           
         }else{
@@ -121,6 +173,10 @@ $.ajax({
 
             console.log(response);
             if(response.estatus == true){
+                response.arreglo_folios.forEach(abono_id => {
+                    guardarTicketAbono(abono_id)
+                });
+                
                 Swal.fire({
                     icon: 'success',
                     html: `
@@ -171,6 +227,11 @@ function realizarAdelanto(monto_abono, meses_abono, year_abono, fecha_abono, ord
 
             console.log(response);
             if(response.estatus == true){
+                response.arreglo_folios.forEach(abono_id => {
+                    guardarTicketAbono(abono_id)
+                });
+                //
+
                 Swal.fire({
                     icon: 'success',
                     html: `

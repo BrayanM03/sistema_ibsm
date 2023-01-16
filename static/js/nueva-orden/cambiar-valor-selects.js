@@ -31,6 +31,7 @@ function updateSecondSelect() {
 .then(response => response.json())
 .then(resultado => {
   if(resultado.estatus == true){
+    manzana_select.innerHTML = "<option value='null'>Selecciona una manzana</option>";
     resultado.resultado.forEach(element => {
       manzana_select.innerHTML += ` 
       <option value="${element.no_manzana}">Manzana ${element.no_manzana}</option>

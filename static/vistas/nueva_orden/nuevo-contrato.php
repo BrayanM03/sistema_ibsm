@@ -8,7 +8,7 @@
             <h1 class="h3 mb-3 text-start">Nueva compra venta</h1>
         </div>
         <div class="col-12 col-md-3">
-            <input type="date" value="<?php echo date("Y-m-d")?>" class="form-field" id="fecha"/>
+            <input type="date" value="<?php echo date("Y-m-d")?>" class="form-field disabled" id="fecha"<?php if($_SESSION["rol"] != "manager"){ ?> readonly <?php } ?>/>
         </div>
     </div>
 

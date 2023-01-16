@@ -119,7 +119,7 @@
                        
                         let option = document.createElement("option");
                         option.value = element.no_manzana;
-                        option.text = element.no_manzana;
+                        option.text = "Manzana " + element.no_manzana;
                         document.getElementById('manzana-t').appendChild(option);
         
                         
@@ -129,11 +129,16 @@
                        $.ajax({
                         type: "POST",
                         url: "../servidor/inventario/traer-lotes.php",
-                        data: {"manzana":  document.getElementById('manzana-t').value},
+                        data: {
+                          "manzana":  document.getElementById('manzana-t').value,
+                          "proyecto":  document.getElementById('proyecto-t').value
+                        },
                         dataType: "JSON",
                         success: function (response3) {
                           if(response3.status == true){
                             $('#lote-t').empty();
+                            $("#lote-t").append("<option value='null'>Selecciona un lote</option>")
+
                             for(var i = 0; i < response3.cantidad_lotes; i++){
 
                               $('#lote-t').append(`
@@ -163,23 +168,52 @@
 
 
 
+        $("#proyecto-t").change(()=>{
 
+          $.ajax({
+            type: "POST",
+            url: "../servidor/inventario/traer-manzanas.php",
+            data: {"proyecto_id":  document.getElementById('proyecto-t').value},
+            dataType: "JSON",
+            success: function (response4) {
+              $("#manzana-t").empty();
+              $("#manzana-t").append("<option value='null'>Selecciona una manzana</option>")
+              response4.arreglo_manzanas.forEach(element => {
+                       
+                let option = document.createElement("option");
+                option.value = element.no_manzana;
+                option.text = "Manzana " + element.no_manzana;
+                document.getElementById('manzana-t').appendChild(option);}
+                
+                )
+                $('#lote-t').empty();
+                $("#lote-t").append("<option value='null'>Selecciona un lote</option>")
+
+                $("#lote-t").prop("disabled", true)
+                $("#lote-t").css("background-color", "rgb(231,227,227)")
+
+            }
+          })
+
+        })
 
         //Agregando eventos
         $("#manzana-t").change(()=>{
+          let proyecto = $("#proyecto-t").val();
           let manzana = $("#manzana-t").val();
           let lote = $("#lote-t")
 
-          if(manzana !== null){
+          if(manzana !== "null"){
             $.ajax({
               type: "post",
-              url: "../servidor/inventario/traer-lotes.php",
-              data: {"manzana": manzana},
+              url: "../servidor/inventario/traer-lotes-copy.php",
+              data: {"manzana": manzana, "proyecto": proyecto },
               dataType: "JSON",
               success: function (response) {
                 let cant_lotes = parseInt(response.cantidad_lotes);
                 
                 lote.empty()
+                $("#lote-t").append("<option value='null'>Selecciona un lote</option>")
                 for (let index = 0; index < cant_lotes; index++) {
                   console.log(index + 1);
                   lote.append(`<option value="${index + 1}">${index + 1}</option>`)
@@ -190,6 +224,8 @@
               }
             });
           }else{
+            lote.empty()
+            $("#lote-t").append("<option value='null'>Selecciona un lote</option>")
             lote.prop("disabled", true)
             lote.css("background-color", "rgb(231,227,227)")
           }

@@ -82,10 +82,12 @@ $hora = date("h:i a");
 $year = intval($_POST["year_abono"]);
 
 
+
 if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $detalle_id !== 0) {
     //variables recibidas
     $monto_abono = floatval($_POST["monto_abono"]);
     $meses_abono = $_POST["meses_abono"];
+    $numero_meses_recibido = count($meses_abono);
     $tipo_recibido = $_POST["tipo_abono"];
     $fecha_abono = $_POST["fecha_abono"];
     $usuario_id = $_SESSION["id"];
@@ -117,10 +119,9 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
         $response = array("estatus"=> false, "mensaje" => "La cantidad supera el precio del terreno","post"=> $_POST);
         
     }else{
-        //Calculando la mensualidad
-        $mensualidad_calc = $monto_abono / count($meses_abono);
-        $adelanto = $mensualidad_calc; 
-
+       
+        $diferencia = $monto_abono;
+        $arreglo_folios = array();
         foreach ($meses_abono as $key => $mes) {
 
         //Traemos el registro del terreno en la orden coincidente al id
@@ -141,17 +142,21 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
         }
         $re->closeCursor();
 
-
-        $nuevo_pagado = $pagado + floatval($adelanto);
         
-        $nuevo_restante = $restante - floatval($adelanto);
-            
-        $no_abono =  $total_abonos_actuales + 1;
-        $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
+         //Calculando la mensualidad
+         if($diferencia >= $mensualidad){
+
+            $nuevo_pagado = $pagado + floatval($mensualidad);
+            $nuevo_restante = $restante - floatval($mensualidad);
+            $no_abono =  $total_abonos_actuales + 1;
+
+            $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
         total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year)
         VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)");
-        $insert->execute([$no_abono, $fecha_abono, $adelanto,
+        $insert->execute([$no_abono, $fecha_abono, $mensualidad,
         $nuevo_restante, $nuevo_pagado, $mes, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year]);
+        $last_id = $con->lastInsertId();
+        array_push($arreglo_folios, $last_id);
         $insert->closeCursor();
 
         //Actualizando restantes del detealle
@@ -162,7 +167,49 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
 
         calcularFechaVencimiento($con, $detalle_id, $orden_id);
 
-        $response = array("estatus"=> true,"tip"=> $tipo_recibido, "mensaje" => "Abono realizado", "post"=> $_POST,
+        $diferencia -= $mensualidad;
+        $response = array("estatus"=> true,"arreglo_folios"=>$arreglo_folios, "tip"=> $tipo_recibido, "mensaje" => "Abono realizado", "post"=> $_POST,
+        "ides"=> "$detalle_id -- $orden_id -- $no_abono -- $nuevo_restante -- $nuevo_pagado- $usuario_id -- $");
+    
+            
+         }else{
+
+           if($diferencia != 0){
+
+            $nuevo_pagado = $pagado + floatval($diferencia);
+            $nuevo_restante = $restante - floatval($diferencia);
+            $no_abono =  $total_abonos_actuales + 1;
+
+            $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
+        total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year)
+        VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)");
+        $insert->execute([$no_abono, $fecha_abono, $diferencia,
+        $nuevo_restante, $nuevo_pagado, $mes, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year]);
+        $last_id = $con->lastInsertId();
+        array_push($arreglo_folios, $last_id);
+        $insert->closeCursor();
+
+        //Actualizando restantes del detealle
+        $updt = "UPDATE detalle_orden SET abonos =?, pagado = ?, restante = ? WHERE id = ?";
+        $ree = $con->prepare($updt);
+        $ree->execute([$no_abono, $nuevo_pagado, $nuevo_restante, $detalle_id]);
+        $ree->closeCursor();
+
+        calcularFechaVencimiento($con, $detalle_id, $orden_id);
+        $response = array("estatus"=> true, "arreglo_folios"=>$arreglo_folios, "tip"=> $tipo_recibido, "mensaje" => "Abono realizado", "post"=> $_POST,
+        "ides"=> "$detalle_id -- $orden_id -- $no_abono -- $nuevo_restante -- $nuevo_pagado- $usuario_id -- $");
+    break;
+    
+           }
+            
+        
+
+         }
+         /* $mensualidad_calc = $monto_abono / count($meses_abono);
+         $adelanto = $mensualidad_calc; */ 
+        
+
+        $response = array("estatus"=> true, "arreglo_folios"=>$arreglo_folios, "tip"=> $tipo_recibido, "mensaje" => "Abono realizado", "post"=> $_POST,
         "ides"=> "$detalle_id -- $orden_id -- $no_abono -- $nuevo_restante -- $nuevo_pagado- $usuario_id -- $");
     
         }

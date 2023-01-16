@@ -203,7 +203,7 @@ if (empty($_SESSION["id"])) {
 
                                                     <div class="col-12 col-md-2">
                                                         <label for="cant-abono">Fecha del pago</label>
-                                                        <input type="date" id="fecha-abono" value="<?php echo date("Y-m-d") ?>" class="form-field">
+                                                        <input type="date" id="fecha-abono" value="<?php echo date("Y-m-d") ?>" class="form-field" <?php if($_SESSION["rol"] != "manager"){ ?> readonly <?php } ?>>
                                                     </div>
 
                                                     <div class="col-12 col-md-2" style="margin-top: 10px;">
@@ -283,6 +283,7 @@ if (empty($_SESSION["id"])) {
     <script src="js/abonos/realizar-abono.js"></script>
     <script src="js/reportes/logo-monte-alto.js"></script>
     <script src="js/reportes/logo-cb.js"></script>
+    <script src="js/reportes/guardar-ticket-abono.js"></script>
     <script src="js/reportes/ticket-abono-pdf.js"></script>
 </body>
 

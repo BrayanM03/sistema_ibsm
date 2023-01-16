@@ -5,13 +5,15 @@ if ($_POST) {
 
 
     $key = $_POST['manzana'];
-    $consultar = $con->prepare("SELECT COUNT(*) FROM manzanas WHERE id  = ?");
-    $consultar->execute([$key]);
+    $proyecto = $_POST['proyecto'];
+
+    $consultar = $con->prepare("SELECT COUNT(*) FROM manzanas WHERE no_manzana  = ? AND proyecto_id = ?");
+    $consultar->execute([$key, $proyecto]);
     $total = $consultar->fetchColumn();
 
     if ($total > 0) {
-        $consultar = $con->prepare("SELECT * FROM manzanas WHERE id  = ? ORDER BY id DESC");
-        $consultar->execute([$key]);
+        $consultar = $con->prepare("SELECT * FROM manzanas WHERE no_manzana  = ? AND proyecto_id = ? ORDER BY id DESC");
+        $consultar->execute([$key, $proyecto]);
         while ($row = $consultar->fetch()) {
             $response['cantidad_lotes'] = $row['cantidad_lotes'];
         }

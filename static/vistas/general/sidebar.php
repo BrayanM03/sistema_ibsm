@@ -1,3 +1,13 @@
+<?php
+
+    if(empty($_SESSION["id"])){
+        header("Location:login.php");
+    }else{
+        $rol =$_SESSION["rol"];
+    }
+
+
+?>
 <nav id="sidebar" class="sidebar js-sidebar">
     <div class="sidebar-content js-simplebar">
         <a class="sidebar-brand" href="index.php">
@@ -10,11 +20,16 @@
                 Inicio
             </li>
 
+            <?php if($rol == "manager") {?>
             <li class="sidebar-item">
                 <a class="sidebar-link" href="index.php">
                     <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Panel</span>
                 </a>
             </li>
+
+            <?php
+        } 
+        ?>
 
             <li class="sidebar-item">
                 <a class="sidebar-link" href="nueva-orden.php">
@@ -77,11 +92,13 @@
                     <i class="align-middle" data-feather="book"></i> <span class="align-middle">Blank</span>
                 </a>
             </li> -->
-
+            <?php if($rol == "manager") {?>
             <li class="sidebar-header">
                 Inventario
             </li>
 
+
+            
             <li class="sidebar-item">
                 <a class="sidebar-link" href="registrar-terreno.php">
                     <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">Registrar terreno</span>
@@ -94,6 +111,9 @@
                 </a>
             </li>
 
+            <?php 
+            }
+            ?>
 
             <li class="sidebar-header">
                 Personas

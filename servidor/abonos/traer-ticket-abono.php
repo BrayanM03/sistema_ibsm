@@ -33,7 +33,11 @@ if ($total > 0) {
             $rez->execute([$orden_id]);
             while($rowz = $rez->fetch()){
                 $cliente = $rowz["cliente_etiqueta"];
+                $id_cliente = $rowz["id_cliente"];
+                $correo = $rowz["correo"];
                 $data["cliente"] = $cliente;
+                $data["id_cliente"] = $id_cliente;
+                $data["correo"] = $correo;
             }
             $rez->closeCursor();
          }

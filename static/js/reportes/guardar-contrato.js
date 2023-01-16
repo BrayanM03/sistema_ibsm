@@ -285,6 +285,7 @@ doc.addImage(logo_cb, "JPEG", 85, 275, 40, 13);
     var formData = new FormData();
     formData.append('pdf', blob);
     formData.append('cliente', cliente);
+    formData.append('detalle_id', detalle_id)
     
     $.ajax({
       url: '../servidor/reportes/guardar-contrato-servidor.php',

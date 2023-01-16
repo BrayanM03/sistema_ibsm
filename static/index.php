@@ -3,6 +3,15 @@ session_start();
 
 if (empty($_SESSION["id"])) {
 	header("Location:login.php");
+}else{
+	$rol =$_SESSION["rol"];
+	if($rol == "sales"){
+   header("Location:nueva-orden.php");
+
+   }else if($rol == "storage"){
+	   header("Location:registrar-terreno.php");
+
+   }
 }
 
 if(!isset($_SESSION)) 
