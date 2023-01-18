@@ -23,8 +23,7 @@ function guardarTicketAbono(abono_id){
   doc.setFont("helvetica", "normal"); // set font
   
   doc.setFontSize(10);
-  doc.text( `C. España 71, Buena Vista, 87497  
-  Heroica Matamoros, Tamps.`,106,29, 'center');
+  doc.text( `Av. Espa帽a 65 entre 12 y 14 Planta Alta Col. Buena Vista Matamoros Tamaulipas`,106,29, 'center');
   
   
     doc.setFont("helvetica", "bold"); // set font

@@ -59,7 +59,7 @@ try {
         <div style="display: flex; flex-direction:column" style="height: 2rem; color: gray">
         
             <span>Telefono: +52 8682741147</span>
-            <span>Direccion: España 567 Buena Vista Matamoros Tamaulipas</span>
+            <span>Direccion: Av. Espa帽a 65 entre 12 y 14 Planta Alta Col. Buena Vista Matamoros Tamaulipas</span>
             <span>Correo: cbernal992@gmail.com</span>
         </div>
     
