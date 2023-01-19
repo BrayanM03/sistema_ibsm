@@ -20,7 +20,7 @@
                 Inicio
             </li>
 
-            <?php if($rol == "manager") {?>
+            <?php if($rol == "manager" || $rol == "visitor") {?>
             <li class="sidebar-item">
                 <a class="sidebar-link" href="index.php">
                     <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Panel</span>
@@ -29,7 +29,9 @@
 
             <?php
         } 
-        ?>
+
+if ($rol != "visitor") {
+    ?>
 
             <li class="sidebar-item">
                 <a class="sidebar-link" href="nueva-orden.php">
@@ -92,7 +94,7 @@
                     <i class="align-middle" data-feather="book"></i> <span class="align-middle">Blank</span>
                 </a>
             </li> -->
-            <?php if($rol == "manager") {?>
+            <?php if ($rol == "manager") {?>
             <li class="sidebar-header">
                 Inventario
             </li>
@@ -111,9 +113,9 @@
                 </a>
             </li>
 
-            <?php 
+            <?php
             }
-            ?>
+    ?>
 
             <li class="sidebar-header">
                 Personas
@@ -125,6 +127,9 @@
                 </a>
             </li>
 
+            <?php
+}
+            ?>
             <!-- <li class="sidebar-item">
                 <a class="sidebar-link" href="usuarios.php">
                     <i class="align-middle" data-feather="user"></i> <span class="align-middle">Usuarios</span>
