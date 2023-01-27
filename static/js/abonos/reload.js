@@ -2,6 +2,7 @@ function cargarDatosPagina(){
 
     let id_detalle = getParameterByName('terreno_detalle_id')
     let orden_id = getParameterByName('orden_id')
+    const role = $('#role').attr("role");
 
     fetch('../servidor/abonos/traer-datos-abonos.php', {
         method: 'POST',
@@ -71,22 +72,42 @@ function cargarDatosPagina(){
                             flag += 1
                         }
 
-                        $("#tbody-abonos").append(`
-                        <tr>
-                        <td>${element.id}</td>
-                        <td>${element.no_abono}</td>
-                        <td>${element.fecha}</td>
-                        <td>${element.hora}</td>
-                        <td>${element.total}</td>
-                        <td>${element.mes}</td>
-                        <td>${element.year}</td>
-                        <td>${element.tipo}</td>
-                        <td>
-                        <div class="btn btn-danger" onclick="verTicketAbono( ${element.id})"><i class="fa-solid fa-file-pdf"></i></div>
-                        <div class="btn btn-warning" onclick="borrarTicketABono( ${element.id})"><i class="fa-solid fa-trash"></i></div>
-                        </td>
-                    </tr>
-                        `)
+                        if(role == 'sales' || role == 'visitor'){
+                            $("#tbody-abonos").append(`
+                            <tr>
+                            <td>${element.id}</td>
+                            <td>${element.no_abono}</td>
+                            <td>${element.fecha}</td>
+                            <td>${element.hora}</td>
+                            <td>${element.total}</td>
+                            <td>${element.mes}</td>
+                            <td>${element.year}</td>
+                            <td>${element.tipo}</td>
+                            <td>
+                            <div class="btn btn-danger" onclick="verTicketAbono( ${element.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                           
+                            </td>
+                        </tr>
+                            `)
+                        }else{
+                            $("#tbody-abonos").append(`
+                            <tr>
+                            <td>${element.id}</td>
+                            <td>${element.no_abono}</td>
+                            <td>${element.fecha}</td>
+                            <td>${element.hora}</td>
+                            <td>${element.total}</td>
+                            <td>${element.mes}</td>
+                            <td>${element.year}</td>
+                            <td>${element.tipo}</td>
+                            <td>
+                            <div class="btn btn-danger" onclick="verTicketAbono( ${element.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                            <div class="btn btn-warning" onclick="borrarTicketABono( ${element.id})"><i class="fa-solid fa-trash"></i></div>
+                            </td>
+                        </tr>
+                            `)
+                        }
+                        
                     });
 
                     $("#mensualidad").val(flag+"/"+datos_terreno.plazo)

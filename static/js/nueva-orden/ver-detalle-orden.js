@@ -1,4 +1,5 @@
 function verDetalleOrden(id){
+    const role = $('#role').attr("role");
 
     Swal.fire({
         icon: 'info',
@@ -117,45 +118,88 @@ function verDetalleOrden(id){
                 }else{
                     clase_lista = ""
                 }
-                $("#body-estatus").append(`
-                <a class="list-group-item list-group-item-action ${clase_lista}" id="list-profile-list">
-                <div class="row">
-                        <div class="col-1">
-                           ${element.codigo}
-                        </div>
-                        <div class="col-2">
-                           ${element.proyecto}
-                        </div>
-                        <div class="col-1">
-                          ${element.manzana}
-                        </div>
-                        <div class="col-1">
-                          ${element.lote}
-                        </div>
-                        <div class="col-1">
-                          ${element.area}
-                        </div>
-                        <div class="col-2"> 
-                          ${total_f}
-   
-                        </div>
-                        <div class="col-2"> 
-                        ${element.fecha_vencimiento}
- 
-                      </div>
-                        <div class="col-1"> 
-                          ${element.estatus}
-   
-                        </div>
 
-                        <div class="col-1">  
-                            <div class="btn btn-warning" onclick="eliminarDetalle(${element.id}, ${id})"><i class="fa-solid fa-trash"></i></div>
-                        </div>
-
-                </div>
-   
-                </a>
-                `);
+                if(role == "sales"  || role == "visitor"){
+                    $("#body-estatus").append(`
+                    <a class="list-group-item list-group-item-action ${clase_lista}" id="list-profile-list">
+                    <div class="row">
+                            <div class="col-1">
+                               ${element.codigo}
+                            </div>
+                            <div class="col-2">
+                               ${element.proyecto}
+                            </div>
+                            <div class="col-1">
+                              ${element.manzana}
+                            </div>
+                            <div class="col-1">
+                              ${element.lote}
+                            </div>
+                            <div class="col-1">
+                              ${element.area}
+                            </div>
+                            <div class="col-2"> 
+                              ${total_f}
+       
+                            </div>
+                            <div class="col-2"> 
+                            ${element.fecha_vencimiento}
+     
+                          </div>
+                            <div class="col-1"> 
+                              ${element.estatus}
+       
+                            </div>
+    
+                            <div class="col-1">  
+                            </div>
+    
+                    </div>
+       
+                    </a>
+                    `);
+                }else{
+                    $("#body-estatus").append(`
+                    <a class="list-group-item list-group-item-action ${clase_lista}" id="list-profile-list">
+                    <div class="row">
+                            <div class="col-1">
+                               ${element.codigo}
+                            </div>
+                            <div class="col-2">
+                               ${element.proyecto}
+                            </div>
+                            <div class="col-1">
+                              ${element.manzana}
+                            </div>
+                            <div class="col-1">
+                              ${element.lote}
+                            </div>
+                            <div class="col-1">
+                              ${element.area}
+                            </div>
+                            <div class="col-2"> 
+                              ${total_f}
+       
+                            </div>
+                            <div class="col-2"> 
+                            ${element.fecha_vencimiento}
+     
+                          </div>
+                            <div class="col-1"> 
+                              ${element.estatus}
+       
+                            </div>
+    
+                            <div class="col-1">  
+                                <div class="btn btn-warning" onclick="eliminarDetalle(${element.id}, ${id})"><i class="fa-solid fa-trash"></i></div>
+                            </div>
+    
+                    </div>
+       
+                    </a>
+                    `);
+                }
+                
              });
 
              //Contratos
@@ -214,38 +258,72 @@ function verDetalleOrden(id){
                     let restante = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(el.restante)
                     let total_abonado = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(el.total_abonado)
 
-                    $("#body-abonos").append(`
-                    <a class="list-group-item list-group-item-action">
-                            <div class="row">
-    
-                                <div class="col-1">
-                                    ${el.no_abono}
+                    if(role == 'sales'  || role == 'visitor'){
+                        $("#body-abonos").append(`
+                        <a class="list-group-item list-group-item-action">
+                                <div class="row">
+        
+                                    <div class="col-1">
+                                        ${el.no_abono}
+                                    </div>
+                                    <div class="col-2">
+                                        ${el.fecha}
+                                    </div>
+                                    <div class="col-1">
+                                        ${total}
+                                    </div>
+                                    <div class="col-2">
+                                        ${restante}
+                                    </div>
+                                    <div class="col-2">
+                                        ${total_abonado}
+        
+                                    </div>
+                                    <div class="col-2">
+                                     ${el.mes}
+                                    </div>
+                                    <div class="col-2">
+                                    <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                                    </div>
                                 </div>
-                                <div class="col-2">
-                                    ${el.fecha}
+        
+                            </a>
+                            `);
+                    }else{
+                        $("#body-abonos").append(`
+                        <a class="list-group-item list-group-item-action">
+                                <div class="row">
+        
+                                    <div class="col-1">
+                                        ${el.no_abono}
+                                    </div>
+                                    <div class="col-2">
+                                        ${el.fecha}
+                                    </div>
+                                    <div class="col-1">
+                                        ${total}
+                                    </div>
+                                    <div class="col-2">
+                                        ${restante}
+                                    </div>
+                                    <div class="col-2">
+                                        ${total_abonado}
+        
+                                    </div>
+                                    <div class="col-2">
+                                     ${el.mes}
+                                    </div>
+                                    <div class="col-2">
+                                    <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                                    <div class="btn btn-warning" onclick="eliminarAbono(${el.id}, ${id})"><i class="fa-solid fa-trash"></i></div>
+                                   
+                                    </div>
                                 </div>
-                                <div class="col-1">
-                                    ${total}
-                                </div>
-                                <div class="col-2">
-                                    ${restante}
-                                </div>
-                                <div class="col-2">
-                                    ${total_abonado}
-    
-                                </div>
-                                <div class="col-2">
-                                 ${el.mes}
-                                </div>
-                                <div class="col-2">
-                                <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
-                                <div class="btn btn-warning" onclick="eliminarAbono(${el.id}, ${id})"><i class="fa-solid fa-trash"></i></div>
-                               
-                                </div>
-                            </div>
-    
-                        </a>
-                        `); 
+        
+                            </a>
+                            `);
+                    }
+                     
                  })
              }else{
                 $("#body-abonos").append(`

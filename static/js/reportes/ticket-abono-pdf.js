@@ -72,7 +72,7 @@ Heroica Matamoros, Tamps.`,106,29, 'center');
   doc.text("Proyecto " +  data.datos.proyecto,70, 94);
   doc.text("Manzana " +  data.datos.manzana,70, 100);
   doc.text("Lote " +  data.datos.lote,70, 106);
-
+  doc.addImage(logo, "JPEG", 75, 140, 50, 23);
 
 
   var string = doc.output('datauristring');

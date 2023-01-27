@@ -1,4 +1,5 @@
 $(document).ready(function () {
+  const role = $('#role').attr("role");
 
   let sucursal_id = $("#user-data").attr("id_sucursal")
     tabla = $('#example').DataTable({
@@ -24,6 +25,15 @@ $(document).ready(function () {
             { data:10, title:'Total' },
             { data:11, title:'Comentario'},
             { data:null, title:'Opciones', render: function(row){
+              if(role == 'sales' || role == 'visitor'){
+                return `
+                <div class='row'>
+                    <div class='col-12 col-md-12'>
+                        <div class="btn btn-primary" onclick="verDetalleOrden(${row[0]})"><i class="fa-solid fa-eye"></i></div>
+                    </div>
+                </div>
+                `
+              }else{
                 return `
                 <div class='row'>
                     <div class='col-12 col-md-12'>
@@ -32,6 +42,8 @@ $(document).ready(function () {
                     </div>
                 </div>
                 `
+              }
+                
             }}
         ],
         

@@ -16,7 +16,7 @@
         </a>
 
         <ul class="sidebar-nav">
-            <li class="sidebar-header">
+            <li class="sidebar-header" id="role" role="<?php echo $rol ?>">
                 Inicio
             </li>
 

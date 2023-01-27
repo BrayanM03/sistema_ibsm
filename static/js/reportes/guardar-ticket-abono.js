@@ -23,7 +23,8 @@ function guardarTicketAbono(abono_id){
   doc.setFont("helvetica", "normal"); // set font
   
   doc.setFontSize(10);
-  doc.text( `Av. Espa帽a 65 entre 12 y 14 Planta Alta Col. Buena Vista Matamoros Tamaulipas`,106,29, 'center');
+  doc.text( `Av. España 65 entre 12 y 14 Planta Alta 
+  Col. Buena Vista Matamoros Tamaulipas`,106,29, 'center');
   
   
     doc.setFont("helvetica", "bold"); // set font
@@ -71,6 +72,9 @@ function guardarTicketAbono(abono_id){
     doc.text("Proyecto " +  data.datos.proyecto,70, 94);
     doc.text("Manzana " +  data.datos.manzana,70, 100);
     doc.text("Lote " +  data.datos.lote,70, 106);
+
+  doc.addImage(logo, "JPEG", 75, 140, 50, 23);
+
     
     var string = doc.output('datauristring');
     var blob = doc.output('blob');

@@ -2,6 +2,7 @@
 cargarDatosPagina()
 const currentYear = new Date().getFullYear();
 const select = document.querySelector("#year-abono");
+
 select.value = currentYear;
 
 function getParameterByName(name, url = window.location.href) {

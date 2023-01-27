@@ -1,5 +1,5 @@
 $(document).ready(function () {
-
+    const role = $('#role').attr("role");
     tabla = $('#example').DataTable({
         processing: true,
         serverSide: true,
@@ -19,6 +19,16 @@ $(document).ready(function () {
             { data:5, title:'Contacto' },
             { data:6, title:'Ingreso' },
             { data:null, title:'Opciones', render: function(row){
+
+              if(role == 'sales' || role == 'visitor'){
+                return `
+                <div class='row'>
+                    <div class='col-12 col-md-12'>
+                        <div class="btn btn-primary" onclick="editarCliente(${row[0]})"><i class="fa-solid fa-pen-to-square"></i></div>
+                    </div>
+                </div>
+                `
+              }else{
                 return `
                 <div class='row'>
                     <div class='col-12 col-md-12'>
@@ -27,6 +37,8 @@ $(document).ready(function () {
                     </div>
                 </div>
                 `
+              }
+                
             }}
         ],
         
