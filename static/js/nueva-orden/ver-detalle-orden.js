@@ -110,6 +110,7 @@ function verDetalleOrden(id){
              $("#body-contratos").empty();
              $("#select-abonos").empty();
 
+             let precio_total = 0;
              data.data.detalle_orden.forEach(element => {
                 let total_f = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(element.precio)
 
@@ -118,6 +119,8 @@ function verDetalleOrden(id){
                 }else{
                     clase_lista = ""
                 }
+
+                precio_total += parseFloat(element.precio);
 
                 if(role == "sales"  || role == "visitor"){
                     $("#body-estatus").append(`
@@ -201,6 +204,9 @@ function verDetalleOrden(id){
                 }
                 
              });
+
+             precio_total =  Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(precio_total)
+             $("#precio-neto").text(precio_total)
 
              //Contratos
              data.data.detalle_orden.forEach(element => {
@@ -460,6 +466,15 @@ function verDetalleOrden(id){
                         <span id="correo">natsu5679@gmail.com</span>
                         </div>
                     </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                        <label><b>Precio neto:</b></label><br/>
+                        <span id="precio-neto"></span>
+                        </div>
+                    </div>
+
+
               </div>
                
               <div class="col-6" id="area-grafico">
