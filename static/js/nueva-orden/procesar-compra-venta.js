@@ -1,4 +1,7 @@
 function realizarCompraVenta(){
+    let user_sucursal = $("#sucursal").val()
+    let user_project = localStorage.getItem("proyecto")
+    console.log(user_sucursal);
 
     let cliente = $("#nombre_cliente").attr("id_cliente")
     let fecha = $("#fecha").val()
@@ -6,7 +9,7 @@ function realizarCompraVenta(){
     let correo_cliente = $("#correo_cliente").val()
     let telefono_cliente = $("#telefono_cliente").val()
     let comentario = $("#comentario").val()
-
+    
 
     if(fecha == "" || fecha == null){
         Toast.fire({
@@ -20,13 +23,11 @@ function realizarCompraVenta(){
           })
     }else{
 
-    
-
         $.ajax({
             type: "POST",
             url: "../servidor/nueva-orden/procesar-compra-venta.php",
             data: {
-                cliente, fecha, comentario, direccion_cliente, correo_cliente, telefono_cliente
+                cliente, fecha, comentario, direccion_cliente, correo_cliente, telefono_cliente, user_project, user_sucursal
             },
             dataType: "JSON",
             success: function (response) {
@@ -61,6 +62,14 @@ function realizarCompraVenta(){
                                 `)
 
                             });
+
+                            console.log(response.abonos);
+                            if(response.abonos.length > 0){
+                                response.abonos.forEach(element => {
+                                    console.log(element);
+                                    guardarTicketAbono(element)
+                                });
+                            }
 
                             }else{
                                 $("#detalles-de-orden").append(`

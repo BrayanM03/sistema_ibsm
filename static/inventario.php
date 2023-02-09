@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (empty($_SESSION["id"]) || $_SESSION['rol'] !== 'manager') {
+if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor' || $_SESSION['rol'] == 'sales') {
     header("Location:login.php");
 } ?>
 <!DOCTYPE html>
@@ -30,6 +30,7 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] !== 'manager') {
     <link rel="stylesheet" href="./css/estilos-tabla.css">
   <!--   <link rel="stylesheet" href="css/contextual-menu.css"> -->
     <link rel="stylesheet" href="./css/form-field.css">
+
 </head>
 
 <body>
@@ -62,18 +63,53 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] !== 'manager') {
                             <div class="card">
                                 <div class="card-header">
                                     <div class="row">
-                                        <div class="col-12 col-md-6">
+                                        <div class="col-12 col-md-3">
                                              <h5 class="card-title mb-0">Inventario de terrenos</h1></h5>
                                        </div>
-                                        <div class="col-12 col-md-3 d-flex">
-                                        <i class="fa-solid fa-filter mt-2 ml-3"></i>
-                                            <select class="form-control" id="proyecto">
-                                                <option value="all">Monte Alto</option>
+                                       <div class="col-12 col-md-3">
+                                            <label for="sucursal">Sucursal</label>
+                                            <select onchange="setearProyectos(this.value, null)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                                <?php
+                                                    include "../servidor/database/conexion.php";
+                                                    date_default_timezone_set('America/Matamoros');
+                                                
+                                                    $select = "SELECT COUNT(*) FROM sucursal";
+                                                    $r = $con->prepare($select);
+                                                    $r->execute();
+                                                    $total = $r->fetchColumn();
+                                                    $r->closeCursor();
+
+                                                    if($total > 0) {
+                                                        $select2 = "SELECT * FROM sucursal";
+                                                        $re = $con->prepare($select2);
+                                                        $re->execute();
+                                                        while($row = $re->fetch()){
+                                                        ?>
+                                                            <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
+                                                        
+                                                        <?php 
+                                                        }
+                                                        $r->closeCursor();
+                                                    }else{
+                                                        
+                                                        
+                                                            ?>
+                                                            <option value="null">No hay proyectos registrados</option>
+                                                            <?php
+                                                    }
+                                                ?>
                                             </select>
                                         </div>
                                         <div class="col-12 col-md-3">
-                                            <select class="form-control" id="manzana">
-                                                <option value="all">Todas las manzanas</option>
+                                            <label for="proyecto">Proyecto</label>
+                                            <select onchange="setearManzanas();" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                                
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md-3">
+                                        <label for="manzana">Manzana</label>
+                                            <select class="form-field" id="manzana" onchange="inicializarDataTableInventario()">
+                                                
                                             </select>
                                         </div>
                                     </div>
@@ -82,7 +118,7 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] !== 'manager') {
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-12 col-md-12">
-                                            <table id="example" class="table table-hover nowrap" style="width:100%">
+                                            <table id="example" class="table table-hover nowrap" style="width:100%;">
                                             <!-- <thead>
                                                 <tr>
                                                     <th>Subscriber ID</th>
@@ -142,12 +178,15 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] !== 'manager') {
     <script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
 
     <!-- Mis scripts -->
+   
+    <script src="js/inventario/funciones-inventario.js"></script><!-- 
+    <script src="js/inventario/funciones-proyectos.js"></script>
+    <script src="js/inventario/funciones-manzanas.js"></script> -->
     <script src="js/inventario/traer-lista.js"></script>
-    <script src="js/contextual-menu/contextual-menu.js"></script>
     <script src="js/inventario/editar-terreno.js"></script>
-    <!-- <script src="js/clientes/traer-lista.js"></script>
+    
 
- -->
+
     <script>
         $(".sidebar-link").hover(
   function () {

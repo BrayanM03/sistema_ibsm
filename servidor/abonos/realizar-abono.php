@@ -109,7 +109,12 @@ if(is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $detal
     }
     $re->closeCursor();
     
-    $no_abono = intval($total_abonos_actuales) + 1;
+    if($tipo_recibido != "Enganche"){
+
+        $no_abono = intval($total_abonos_actuales) + 1;
+    }else{
+        $no_abono = 0;
+    }
    
     $nuevo_restante = floatval($restante) - floatval($monto_abono);
     $nuevo_pagado = floatval($pagado) + floatval($monto_abono);
@@ -130,10 +135,18 @@ if(is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $detal
         array_push($arreglo_folios, $last_id);
         $insert->closeCursor();
    
-        $updt = "UPDATE detalle_orden SET abonos =?, pagado = ?, restante = ? WHERE id = ?";
-               $ree = $con->prepare($updt);
-               $ree->execute([$no_abono, $nuevo_pagado, $nuevo_restante, $detalle_id]);
-               $ree->closeCursor();
+        if($tipo_recibido != "Enganche"){
+            $updt = "UPDATE detalle_orden SET abonos =?, pagado = ?, restante = ? WHERE id = ?";
+            $ree = $con->prepare($updt);
+            $ree->execute([$no_abono, $nuevo_pagado, $nuevo_restante, $detalle_id]);
+            $ree->closeCursor();
+        }else{
+            $updt = "UPDATE detalle_orden SET pagado = ?, restante = ? WHERE id = ?";
+            $ree = $con->prepare($updt);
+            $ree->execute([$nuevo_pagado, $nuevo_restante, $detalle_id]);
+            $ree->closeCursor();
+        }
+       
 
 
 

@@ -99,7 +99,7 @@ fetch("../servidor/database/traer-un-solo-dato.php", {
                 index_badge="${count_click}"
                 value="1">
                 <span class="badge bg-primary" style="height:23px; margin-right:7px;">${count_click}</span>
-                <span class="ml-3">${direccion_item.calle} ${direccion_item.numero_ext} ${direccion_item.colonia} ${direccion_item.cp} ${direccion_item.municipio} ${direccion_item.estado} ${direccion_item.pais}</span>
+                <span class="ml-3">${direccion_item.calle} ${direccion_item.numero_ext} ${direccion_item.colonia} CP:${direccion_item.cp} ${direccion_item.municipio} ${direccion_item.estado} ${direccion_item.pais}</span>
                 <div class="btn btn-sm btn-danger" id="I${id_trash}" onclick="eliminarDirList(${id_li}, 'Sin direcciones agregadas')" style="height:30px"><i class="fas fa-trash"></i></div>
                 </li>
             `);
@@ -202,3 +202,5 @@ function cambiandoDatos(id_cliente) {
     <div class="btn btn-success" tipo_cliente="empresa" onclick="actualizarCliente(${id_cliente});" id="bnt-reg-cliente">Actualizar</div>
     `);
 }
+
+

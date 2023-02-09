@@ -18,8 +18,17 @@ function clickNuevoProducto(){
      
 
           //Agregando eventos
-          setearManzanas()
+          setearSucursales(null)
+          setearProyectos("lote")
+
+          $("#sucursal").change(()=>{
+            setearProyectos("lote-codigo")
+          })
+
           $("#proyecto").change(()=>{
+            let codigo = $("#codigo").val();
+        
+            validarCodigo(codigo)
             setearManzanas()
           });
 
@@ -39,7 +48,6 @@ function clickNuevoProducto(){
                   
                   lote.empty()
                   for (let index = 0; index < cant_lotes; index++) {
-                    console.log(index + 1);
                     lote.append(`<option value="${index + 1}">${index + 1}</option>`)
                     
                   }
@@ -198,7 +206,15 @@ function clickagregarManzana(){
    
     main_content.empty().load(`vistas/inventario/registrar-manzana.php`, function() {
         
+      setearSucursales('manzanas')
+
+    $("#sucursal").on("change", function(){
+      setearProyectos()
       inicializarDataTable();
+    })
+    $("#proyecto").on("change", function(){
+      inicializarDataTable();
+    })
       });
 
 }
@@ -206,8 +222,15 @@ function clickagregarManzana(){
 function clickagregarProyecto(){
    
   main_content.empty().load(`vistas/inventario/registrar-proyecto.php`, function() {
-      
-    inicializarDataTableProyectos();
+
+    setearSucursales('proyectos')
+  
+     
+
+    $("#sucursal").on("change", function(){
+     
+      inicializarDataTableProyectos();
+    })
     });
 
 }
@@ -242,48 +265,7 @@ function getParameterByName(name) {
   }
 
 
-  function setearManzanas(){
-
-    let proyecto = $("#proyecto").val();
-
-    if(proyecto !== null){ 
-      $.ajax({
-        type: "post",
-        url: "../servidor/inventario/traer-manzanas.php",
-        data: {"proyecto_id": proyecto},
-        dataType: "JSON",
-        success: function (response) {
-          let manzana = $("#manzana")
-          if(response.arreglo_manzanas != null){
-            let cant_manzanas = parseInt(response.arreglo_manzanas.length);
-            manzana.empty().append(`
-            <option value="null">Selecciona una manzana</option>
-            `)
-
-            response.arreglo_manzanas.forEach(element => {
-             
-              manzana.append(`<option value="${element.no_manzana}">Manzana ${element.no_manzana}</option>`)
-            });
-
-            manzana.prop("disabled", false)
-            manzana.css("background-color", "white")
-          }else{
-            manzana.prop("disabled", true)
-            manzana.css("background-color", "rgb(231,227,227)")
-            manzana.empty().append(`
-            <option value="null">No hay manzanas registradas</option>
-            `)
-          }
-          
-        }
-      });
-    }else{
-      manzana.prop("disabled", true)
-      manzana.css("background-color", "rgb(231,227,227)")
-    }
-    
-  }
-
+  
  
 
 

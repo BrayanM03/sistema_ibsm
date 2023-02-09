@@ -40,10 +40,9 @@ $columns = array(
 	array( 'db' => 'manzana', 'dt' => 3 ),
 	array( 'db' => 'lote', 'dt' => 4 ),
 	array( 'db' => 'precio', 'dt' => 5 ),
-	array( 'db' => 'contrato', 'dt' => 6 ),
-	array( 'db' => 'plazo', 'dt' => 7 ),
-	array( 'db' => 'usuario_id',  'dt' => 8 ),
-	array( 'db' => 'area',  'dt' => 9 )
+	array( 'db' => 'plazo', 'dt' => 6 ),
+	array( 'db' => 'usuario_id',  'dt' => 7 ),
+	array( 'db' => 'area',  'dt' => 8 )
 /* 	array(
 		'db'        => 'start_date',
 		'dt'        => 4,

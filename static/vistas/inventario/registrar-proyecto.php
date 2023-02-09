@@ -1,3 +1,10 @@
+<?php 
+session_start();
+$sucursal_id = $_SESSION['sucursal_id'];
+$rol = $_SESSION['rol'];
+include "../../../servidor/database/conexion.php";
+date_default_timezone_set('America/Matamoros');
+?>
 <div class="row mb-2 justify-content-center">
     <div class="col-12 col-md-8">
         <div class="row">
@@ -43,6 +50,20 @@
                     <div class="col-12 col-md-4">
                         <span class="mb-2">Nombre del proyecto</span>
                         <input type="text" id="nombre_proyecto" class="form-field" placeholder="0">
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <span class="mb-2">Sucursal</span>
+                        <select id="sucursal" class="form-field
+                        <?php
+                                if($rol != 'manager'){
+                                    echo 'disabled'; }
+                                    ?>"
+                                <?php 
+                                if($rol != 'manager'){
+                                        echo 'disabled'; }
+                                ?>>
+                        </select>
                     </div>
 
 

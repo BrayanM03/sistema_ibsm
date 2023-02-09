@@ -1,4 +1,4 @@
-function guardarTicketAbono(abono_id){
+function guardarTicketAbono(abono_id){ 
     // Landscape export, 2×4 inches
     const doc = new jsPDF();
       

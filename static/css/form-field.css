@@ -19,6 +19,9 @@
     
     }
 
+    .disabled{
+      background-color: rgb(231,227,227) !important;
+    }
 
     .form-field {
         display: block;

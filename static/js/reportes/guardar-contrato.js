@@ -299,7 +299,7 @@ doc.addImage(logo_cb, "JPEG", 85, 275, 40, 13);
 
         $.ajax({
             type: "POST",
-            url: "../servidor/correo/enviar-correo.php",
+            url: "../servidor/correo/enviar-correo.php?folio=" +detalle_id,
             data: {"nombre_cliente": cliente_nombre, "correo_cliente": cliente_correo, "cliente_id": cliente_id},
             dataType: "JSON",
             success: function (response) {

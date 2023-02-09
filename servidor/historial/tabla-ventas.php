@@ -26,6 +26,11 @@ session_start();
 $primaryKey = 'id';
 $table = 'ordenes';
 
+$user_sucursal = $_GET["sucursal"];
+$user_project = $_GET["proyecto"];
+
+$where = "proyecto_id = " . $user_project . " AND sucursal_id = " . $user_sucursal;
+
 
 // Array of database columns which should be read and sent back to DataTables.
 // The `db` parameter represents the column name in the database, while the `dt`
@@ -73,7 +78,7 @@ $sql_details = $credenciales_db;
 require( '../database/ssp.class.php' );
 
 echo json_encode(
-	SSP::simple( $_GET, $sql_details, $table, $primaryKey, $columns)
+	SSP::simple( $_GET, $sql_details, $table, $primaryKey, $columns, $where)
 );
 
 

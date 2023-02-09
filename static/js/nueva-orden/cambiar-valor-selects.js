@@ -1,5 +1,12 @@
 
+//user params
+let user_sucursal = localStorage.getItem('sucursal');
+let user_project = localStorage.getItem('proyecto');
+let user_rol = localStorage.getItem('rol');
 
+$("#proyecto").val(user_project)
+
+console.log(user_sucursal, user_project, user_rol);
 // Obtener los elementos de los dos select
 const proyecto_select = document.getElementById('proyecto');
 const manzana_select = document.getElementById('manzana');
@@ -15,6 +22,7 @@ const area_colindancias = document.getElementById('area-colindancias');
 manzana_select.style.backgroundColor= '#f2f1f1'
 lote_select.style.backgroundColor= '#f2f1f1'
 
+updateSecondSelect()
 // Crear una función que se ejecutará cuando se cambie la opción seleccionada en el primer select
 function updateSecondSelect() {
   // Obtener el valor seleccionado en el primer select
@@ -37,7 +45,7 @@ function updateSecondSelect() {
       <option value="${element.no_manzana}">Manzana ${element.no_manzana}</option>
       `
     });
-    
+    console.log("Llegue aqui");
     manzana_select.disabled = false
     manzana_select.style.backgroundColor= 'white'
 

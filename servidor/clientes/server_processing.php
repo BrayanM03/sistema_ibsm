@@ -30,7 +30,7 @@ $primaryKey = 'id';
 // indexes
 $columns = array(
 	array( 'db' => 'id', 'dt' => 0 ),
-	array( 'db' => 'nombre',  'dt' => 1 ),
+	array( 'db' => 'nombre',  'dt' => 1 ), 
 	array( 'db' => 'telefono', 'dt' => 2 ),
 	array( 'db' => 'rfc', 'dt' => 3 ),
 	array( 'db' => 'contacto', 'dt' => 4 ),

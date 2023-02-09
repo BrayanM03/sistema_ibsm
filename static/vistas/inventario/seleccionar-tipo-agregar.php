@@ -16,7 +16,7 @@
 
                 </div>
                 <div class="col-12 col-md-11">
-                    <h5 class="card-title mb-0">Registra las manzanas que usaras despues al registrar un nuevo terreno</h5>
+                    <h5 class="card-title mb-0">Elige una opción que te permitira registrar un nuevo parametro de tu inventario</h5>
                 </div>
             </div>
 
@@ -36,7 +36,12 @@
 
                     </div>
 
-                    
+                    <?php
+                    if(empty($_SESSION)){
+                        session_start();
+                    }
+                    if ($_SESSION["rol"] == "manager") {
+                        ?>
 
                     <div class="col-12 col-md-4 mt-3">
                         <div class="option-card text-center" id="card-check" onclick="clickagregarManzana()">
@@ -57,6 +62,11 @@
 
                         </div>
                     </div>
+
+                    <?php
+
+}
+                    ?>
 
                 </div>
 

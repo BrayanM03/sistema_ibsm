@@ -1,13 +1,42 @@
-$(document).ready(function () {
+let user_sucursal = localStorage.getItem('sucursal');
+    let user_project = localStorage.getItem('proyecto');
+    let user_rol = localStorage.getItem('rol')
+    if(user_rol == "manager"){
+      user_sucursal = 1;
+      $("#sucursal").val(1)
+    }else{
+      $("#sucursal").val(user_sucursal)
+
+    }
+
+setearProyectos(user_sucursal, user_project);
+
+function inicializarDataTableInventario() {
+    let sucursal = $('#sucursal').val();
+    let proyecto = $("#proyecto").val();
+    let manzana = $("#manzana").val();
 
    
     tabla = $('#example').DataTable({
         processing: true,
         serverSide: true,
         ajax:{
-            url: '../servidor/inventario/server_processing.php',
+            url: '../servidor/inventario/server_processing.php?sucursal=' + sucursal + '&proyecto=' + proyecto + '&manzana=' + manzana,
             dataType: 'json'
         },
+        "createdRow": function( row, data, dataIndex){
+        
+          if( data[9] ==  `Disponible`){
+              $(row).addClass('fila-disponible');
+          }else if( data[9] == `Pagando`){
+            $(row).addClass('fila-pagando');
+
+          }else if( data[9] == `Pagado`){
+            $(row).addClass('fila-pagado');
+
+          }
+      },
+        destroy:true,
         responsive: true,
         order: [0, 'desc'],
         autoWidth: true,
@@ -16,10 +45,10 @@ $(document).ready(function () {
         ],
         columns:  [ 
             { data:0, title:'#' },
-            { data:null, title:'Codigo',
+            { data:1, title:'Codigo',
             render: function(row) {
               return `<div class='container-code'>
-                         ${row[1]}
+                         ${row}
                       </div>
                       `
             }
@@ -29,10 +58,10 @@ $(document).ready(function () {
             { data:3, title:'Lote' },
             { data:4, title:'Precio' },
             { data:11, title: 'Area'},
-            { data:null, title:'Estatus', render: (row, data)=>{
+            { data:9, title:'Estatus', render: (row, data)=>{
               /* console.log(row);
               console.log(data); */
-              let estatus = row[9]; 
+              let estatus = row; 
               if(estatus == "Disponible"){
                 var clase_pill = "estatus_disponible";
               }else if(estatus == "Pagando"){
@@ -92,7 +121,7 @@ $(document).ready(function () {
       contextualMenu(data[0])
       $("#ver-item").attr("onclick", `verRemision(${id_remision})`)
 });
-});
+};
 
 function editarProducto(id, categoria, subcategoria){
   let sucursal_id = getParameterByName("store_id")

@@ -22,12 +22,15 @@ function iniciarSesion(){
         data: datosSesion,
         dataType: "JSON",
         success: function (response) {
-            if(response == 2){
+            if(response.estado == 2){
                 animarError('user', 2);
-            }else if(response == 3){
+            }else if(response.estado == 3){
                 animarError('pass', 2);
-            }else if(response == 1){
-                window.location.href = 'index.php'
+            }else if(response.estado == 1){
+                localStorage.setItem('rol', response.rol);
+                localStorage.setItem('sucursal', response.sucursal);
+                localStorage.setItem('proyecto', response.proyecto);
+                window.location.href = 'index.php' 
             }
 
             $("#btn-login").empty().html("Entrar")

@@ -1,5 +1,7 @@
 <?php
     date_default_timezone_set('America/Matamoros');
+    
+    include "../servidor/database/conexion.php";
 ?>
 
 <div class="remision-salida-formulario">
@@ -69,15 +71,49 @@
     </div>
 
     <div class="row mb-3" style="border: 1px solid #CDD9ED; border-radius: 8px; padding:1rem; background-color:aliceblue">
-  
+        <div class="row mb-3">
+            <div class="col-12 col-md-3 <?php if($_SESSION["rol"] != "manager"){ ?> d-none <?php } ?>">
+            <label for="sucursal">Sucursal</label>
+            <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+            
+            <?php
+                                        
+                                    
+                                        $select = "SELECT COUNT(*) FROM sucursal";
+                                        $r = $con->prepare($select);
+                                        $r->execute();
+                                        $total = $r->fetchColumn();
+                                        $r->closeCursor();
+
+                                        if($total > 0) {
+                                            $select2 = "SELECT * FROM sucursal";
+                                            $re = $con->prepare($select2);
+                                            $re->execute();
+                                            while($row = $re->fetch()){
+                                               ?>
+                                                <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
+                                               
+                                               <?php 
+                                            }
+                                            $r->closeCursor();
+                                        }else{
+                                            
+                                            
+                                                ?>
+                                                <option value="null">No hay proyectos registrados</option>
+                                                <?php
+                                        }
+                                    ?>
+
+            </select>
+            </div>
+        </div>
         <div class="col-12 col-md-3">
             <label for="costo">Proyecto</label>
-            <select class="form-field" id="proyecto">
+            <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
                 <option value="null">Selecciona un proyecto</option>
                 <?php
-                                        session_start();
-                                        include "../servidor/database/conexion.php";
-                                        date_default_timezone_set('America/Matamoros');
+                                        
                                     
                                         $select = "SELECT COUNT(*) FROM proyectos";
                                         $r = $con->prepare($select);
@@ -109,7 +145,7 @@
 
         <div class="col-12 col-md-3">
             <label for="porcentaje">Manzana</label>
-            <select class="form-field disabled" id="manzana" disabled>
+            <select class="form-field" id="manzana" disabled>
                 <option value="null">Selecciona una manzana</option>
             </select>
         </div>
@@ -155,10 +191,10 @@
                 <label for="area"><b>Area</b></label>
                 <input class="form-field" id="area" placeholder="0" type="number">
             </div>
-            <div class="col-12 col-md-3">
+            <!-- <div class="col-12 col-md-3">
                 <label for="contrato"><b>Contrato not.</b></label>
                 <input class="form-field" id="contrato" placeholder="0.00" type="number">
-            </div>
+            </div> -->
             <div class="col-12 col-md-3">
                 <label for="plazo"><b>Plazo</b></label>
                 <input class="form-field" id="plazo" placeholder="0" type="number">

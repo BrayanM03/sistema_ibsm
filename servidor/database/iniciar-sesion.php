@@ -40,25 +40,45 @@ if($_POST){
                     $_SESSION['rol'] = $row['rol'];
                     $_SESSION['estatus'] = $row['estatus'];
                     $_SESSION["sucursal_id"] = $row['sucursal_id'];
+                    $_SESSION["proyecto_id"] = $row['proyecto_id'];
 
-                    print_r(1);
-    
+                    $consultasr = $con->prepare("SELECT * FROM sucursal WHERE id  = ?");
+                    $consultasr->execute([$row['sucursal_id']]);
+                    while ($rowx = $consultasr->fetch()) {
+                        $_SESSION["sucursal_name"] = $rowx['name'];
+                    }
+
+                    $estatus =1;
+                    $rol = $row['rol'];
+                    $sucursal = $row['sucursal_id'];
+                    $proyecto = $row['proyecto_id'];
                 }else{
-                    print_r(3);
+                    $estatus = 3;
+                    $rol = null;
+                    $sucursal = null;
+                    $proyecto = null;
                 }
             }else{
-                print_r(4);
+                $estatus = 4;
+                $rol = null;
+                $sucursal = null;
+                $proyecto = null;
+
             }
-
-           
-
             
         }
         
 
     }else{
-        print_r(2);
+        $estatus = 2;
+        $rol = null;
+        $sucursal = null;
+        $proyecto = null;
+
     }
+
+    $response = array("estado"=> $estatus, "rol"=> $rol, "sucursal"=> $sucursal, "proyecto"=> $proyecto);
+    echo json_encode($response, JSON_UNESCAPED_UNICODE);
 
 
 };

@@ -70,3 +70,21 @@
     border: 1px solid rgb(163, 158, 3);
     color:rgb(163, 158, 3);
  }
+
+ .fila-disponible{
+    background-color:rgba(148, 202, 246, 0.5) !important;   
+    border:1px solid rgb(50, 50, 50) !important; 
+ }
+
+ .fila-pagado{
+     background-color:rgba(70, 249, 112, 0.5) !important;
+    border:1px solid rgb(50, 50, 50) !important; 
+
+ }
+
+ .fila-pagando{
+    background-color:rgba(227, 241, 33, 0.5) !important;
+    border:1px solid rgb(50, 50, 50) !important; 
+
+     
+ }

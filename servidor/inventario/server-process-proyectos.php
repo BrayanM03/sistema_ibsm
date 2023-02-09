@@ -27,6 +27,7 @@ $table = 'proyectos';
 $primaryKey = 'id';
 $sucursal_id = $_GET['sucursal_id'];
 $usuario = $_SESSION['id'];
+$where = "sucursal_id = " . $sucursal_id;
 
 
 // Array of database columns which should be read and sent back to DataTables.
@@ -65,7 +66,7 @@ $sql_details = $credenciales_db;
 require( '../database/ssp.class.php' );
 
 echo json_encode(
-	SSP::simple( $_GET, $sql_details, $table, $primaryKey, $columns)
+	SSP::simple( $_GET, $sql_details, $table, $primaryKey, $columns, $where)
 );
 
 

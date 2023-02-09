@@ -16,6 +16,15 @@
 								<img src="./img/logo-cb.png" class="avatar img-fluid rounded me-1" alt="Charles Hall" /> <span class="text-dark" id="user-data" id_sucursal="<?php echo $_SESSION["sucursal_id"] ?>" id_user="<?php echo $_SESSION["id"] ?>"><?php echo $_SESSION["nombre"]. " ". $_SESSION["apellido"]?></span>
 							</a>
 							<div class="dropdown-menu dropdown-menu-end">
+								<div class="profile dropdown-item">
+									<div class="info" style="display:flex; flex-direction:column; justify-content:center; align-items:start;">
+										<p><b><?php echo $_SESSION["user"]; ?></b></p>
+										<small class="text-muted"><?php 
+										echo $_SESSION["sucursal_name"]; 
+										?></small>
+									</div>
+									
+								</div>
 								<!-- <a class="dropdown-item" href="pages-profile.html"><i class="align-middle me-1" data-feather="user"></i> Perfil</a>
 								<a class="dropdown-item" href="#"><i class="align-middle me-1" data-feather="pie-chart"></i> Analiticas</a>
 								<div class="dropdown-divider"></div>

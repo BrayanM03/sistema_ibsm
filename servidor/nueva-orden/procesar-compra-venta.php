@@ -4,6 +4,8 @@ session_start();
     include "../database/conexion.php";
     date_default_timezone_set('America/Matamoros');
 
+    $user_sucursal = intval($_POST['user_sucursal']);
+    $user_project = intval($_POST['user_project']);
 
     $cliente_id = $_POST['cliente'];
     $fecha = $_POST['fecha'];
@@ -52,8 +54,12 @@ session_start();
                                      correo,
                                      usuario_nombre, 
                                      usuario_id,
-                                     comentario)
-                             VALUES(null,?,?,?,?,?,?,?,?,?,?)";
+                                     comentario,
+                                     proyecto_id,
+                                     sucursal_id,
+                                     correo_id,
+                                     direccion_id)
+                             VALUES(null,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
     $resp = $con->prepare($insertar);
     $resp->execute([$fecha, 
                     $hora, 
@@ -64,7 +70,11 @@ session_start();
                     $cliente_correo, 
                     $usuario_nombre, 
                     $usuario_id,
-                    $comentario]); 
+                    $comentario,
+                    $user_project,
+                    $user_sucursal,
+                    $direccion_cliente,
+                    $correo_cliente]); 
     $resp->closeCursor();
     
     $last_id = $con->lastInsertId();
@@ -81,6 +91,7 @@ if ($total > 0) {
     $res->execute([$usuario_id]);
 
     $suma_importe = 0;
+    $abonos_folios = array();
     while ($row = $res->fetch()) {
 
         $id = $row['id'];
@@ -93,7 +104,6 @@ if ($total > 0) {
         $enganche_1 = floatval($row['enganche_1']);
         $enganche_2 = floatval($row["enganche_2"]);
         $enganche_3 = floatval($row["enganche_3"]); 
-        $contrato = floatval($row['contrato']);
         $plazo = $row["plazo"];
         $mensualidad = $row["mensualidad"];
         $norte = $row["norte"];
@@ -103,6 +113,8 @@ if ($total > 0) {
         $usuario_id = $row['usuario_id'];
         $area = $row["area"];
         $abonos = 0;
+
+       
 
         $no_abono = 0;
         $total_abonado = $enganche_1 + $enganche_2 + $enganche_3;
@@ -126,15 +138,14 @@ if ($total > 0) {
                                                             orden_id,
                                                             pagado,
                                                             restante,
-                                                            contrato,
                                                             fecha_vencimiento,
                                                             estatus,
                                                             area)
-                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         $respu = $con->prepare($insertar_detalle);
         $respu->execute([$codigo, $id_proyecto, $proyecto, $manzana, $lote, $precio,
                          $abonos, $plazo, $mensualidad, $norte, $sur, $este, $oeste, $usuario_id, $last_id,
-                        $total_abonado, $restante, $contrato, $fecha_vecimiento, $estatus_detalle, $area]);
+                        $total_abonado, $restante, $fecha_vecimiento, $estatus_detalle, $area]);
         $respu->closeCursor();
         $last_id_detalle_orden = $con->lastInsertId();
         $suma_importe += floatval($row["precio"]);
@@ -162,6 +173,7 @@ if ($total > 0) {
                 array("fecha"=> $fecha, "total"=> $enganche_3, "restante"=> $restante_3, "total_abonado"=> $total_abonado_3, "mes"=> $mes, "tipo" => "Enganche", "year"=> $year),
             );
 
+           
             foreach ($arreglo_enganche as $key => $value) {
 
             
@@ -186,6 +198,10 @@ if ($total > 0) {
                     $respux->execute([$no_abono, $value["fecha"], $value["total"], $value["restante"], 
                     $value["total_abonado"], $value["mes"],$last_id, $last_id_detalle_orden, $usuario_id, $value["tipo"],$hora, $value["year"]]);
                     $respux->closeCursor();
+
+                    $id_abono = $con->lastInsertId();
+                    array_push($abonos_folios, $id_abono);
+
                 }
             }
         }
@@ -203,7 +219,7 @@ if ($total > 0) {
         }
 
 
-        $response = array("estatus" => true, "post"=> $_POST, "mensaje" => "Orden realizado", "datos_cliente"=> $datos_clientes, "id_orden" => $last_id, "array_detalle"=>$array_detalle);
+        $response = array("estatus" => true, "post"=> $_POST,"abonos"=> $abonos_folios, "mensaje" => "Orden realizado", "datos_cliente"=> $datos_clientes, "id_orden" => $last_id, "array_detalle"=>$array_detalle);
 
         $truncate = "DELETE FROM detalle_preorden WHERE usuario_id = ?";
         $rrsp = $con->prepare($truncate);

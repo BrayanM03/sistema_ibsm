@@ -12,6 +12,7 @@
     $correo_cliente = $_POST["correo_cliente"];
     $nombre_cliente = $_POST["nombre_cliente"];
     $id_cliente = $_POST["cliente_id"];
+    $detalle_id = $_GET["folio"];
     // Crear una instancia de PHPMailer
     // Crear una nueva instancia de PHPMailer
 $mail = new PHPMailer(true);
@@ -35,7 +36,7 @@ try {
    
 
     //Attachments
-    $mail->addAttachment('../../static/docs/C'.$id_cliente.'/CONTRATO.pdf'); 
+    $mail->addAttachment('../../static/docs/C'.$id_cliente.'/CONTRATO-'. $detalle_id.'.pdf'); 
    /*  $mail->addAttachment('/var/tmp/file.tar.gz');         //Add attachments
     $mail->addAttachment('/tmp/image.jpg', 'new.jpg');    //Optional name */
 

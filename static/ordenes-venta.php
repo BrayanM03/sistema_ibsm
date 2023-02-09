@@ -15,10 +15,10 @@ if (empty($_SESSION["id"])) {
     <meta name="author" content="AdminKit">
     <meta name="keywords" content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
 
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <!-- <link rel="preconnect" href="https://fonts.gstatic.com"> -->
     <link rel="shortcut icon" href="img/icons/icon-48x48.png" />
 
-    <link rel="canonical" href="https://demo-basic.adminkit.io/pages-blank.html" />
+   <!--  <link rel="canonical" href="https://demo-basic.adminkit.io/pages-blank.html" /> -->
 
     <title>Ordenes de venta | ERP manager</title>
 
@@ -27,9 +27,36 @@ if (empty($_SESSION["id"])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css" />
     <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css" />
+    <link href="./css/bootstrap-select.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/detalle-orden.css">
-    
+    <link rel="stylesheet" href="./css/form-field.css">
 </head>
+<style>
+        .btn-light{
+            height: 43px !important;
+            border-radius: 6px !important;
+            border: 1px solid #CDD9ED !important;
+            background: #fff !important;
+            width: 70% !important;
+            margin-left: -80px;
+            color: #99A3BA !important;
+            padding: 8px 16px !important;
+            line-height: 25px !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            font-family: inherit !important;
+            transition: border 0.3s ease !important;
+        }
+
+        .btn-light:focus{
+            outline: none !important;
+        border-color: #4570f0 !important;
+        }
+
+        .dropdown-menu{
+            inset: inherit !important;
+        }
+    </style>
 
 <body>
     <div class="wrapper">
@@ -60,7 +87,61 @@ if (empty($_SESSION["id"])) {
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-header">
-                                    <h5 class="card-title mb-0">Ventas realizadas</h5>
+                                   
+                                    <div class="row">
+                                        <div class="col-12 col-md-3">
+                                          <h5 class="card-title mb-0">Ventas realizadas</h5>
+                                       </div>
+                                       <div class="col-12 col-md-3">
+                                          
+                                       </div>
+                                       <div class="col-12 col-md-3">
+                                            <label for="sucursal">Sucursal</label>
+                                            <select onchange="setearProyectos(1)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                                <?php
+                                                    include "../servidor/database/conexion.php";
+                                                    date_default_timezone_set('America/Matamoros');
+                                                
+                                                    $select = "SELECT COUNT(*) FROM sucursal";
+                                                    $r = $con->prepare($select);
+                                                    $r->execute();
+                                                    $total = $r->fetchColumn();
+                                                    $r->closeCursor();
+
+                                                    if($total > 0) {
+                                                        $select2 = "SELECT * FROM sucursal";
+                                                        $re = $con->prepare($select2);
+                                                        $re->execute();
+                                                        while($row = $re->fetch()){
+                                                        ?>
+                                                            <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
+                                                        
+                                                        <?php 
+                                                        }
+                                                        $r->closeCursor();
+                                                    }else{
+                                                        
+                                                        
+                                                            ?>
+                                                            <option value="null">No hay proyectos registrados</option>
+                                                            <?php
+                                                    }
+                                                ?>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md-3">
+                                            <label for="proyecto">Proyecto</label>
+                                            <select onchange="inicializarDataTableHistorial()" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                                
+                                            </select>
+                                        </div>
+                                        <!-- <div class="col-12 col-md-3">
+                                        <label for="manzana">Manzana</label>
+                                            <select class="form-field" id="manzana" onchange="inicializarDataTableInventario()">
+                                                
+                                            </select>
+                                        </div> -->
+                                    </div>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">
@@ -107,12 +188,13 @@ if (empty($_SESSION["id"])) {
 
     <script src="https://unpkg.com/jspdf-autotable@3.5.22/dist/jspdf.plugin.autotable.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+    <script src="./js/abonos/bootstrap-select.min.js"></script>
 
     <!-- Mis scripts -->
+    <script src="js/historial/funciones-proyecto.js"></script>
     <script src="js/reportes/numero_letras.js"></script>
     <script src="js/reportes/numero_letras_sin_moneda.js"></script>
     <script src="js/historial/lista-ordenes.js"></script>
-    <script src="js/contextual-menu/contextual-menu.js"></script>
     <script src="js/nueva-orden/ver-detalle-orden.js"></script>
     <script src="js/reportes/logo-monte-alto.js"></script>
     <script src="js/reportes/logo-cb.js"></script>

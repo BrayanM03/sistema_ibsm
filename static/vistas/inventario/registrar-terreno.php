@@ -1,5 +1,11 @@
 <!-- TESTE DE DESARROLLO DE PAGINA -->
-
+<?php 
+session_start();
+$sucursal_id = $_SESSION['sucursal_id'];
+$rol = $_SESSION['rol'];
+include "../../../servidor/database/conexion.php";
+date_default_timezone_set('America/Matamoros');
+?>
 <div class="row mb-2">
     <div class="col-12 col-md-12">
         <h1 class="h3 mb-3 text-center">Agregar terreno nuevo</h1>
@@ -43,21 +49,66 @@
                     <div class="card-body" id="card-body">
 
                         <div class="row mb-3">
-                            <div class="col-12 col-md-6">
+                            <div class="col-12 col-md-4">
 
                                 <label for="codigo">Codigo</label>
                                 <!-- <select name="proveedor" class="form-control" id="proveedor"></select> -->
                                 <input name="codigo" value="" class="form-field" id="codigo" placeholder="Escribe un codigo interno">
                                 <div class="col-12 text-end"><small class="d-none" valid="false" id="small_response">Codigo en uso</small></div>
                             </div>
-                            <div class="col-12 col-md-6">
+
+                            <div class="col-12 col-md-4">
+
+                                <label for="sucursal">Sucursal</label>
+                                <select id="sucursal" class="form-field 
+                                <?php
+                                if($rol != 'manager'){
+                                    echo 'disabled'; }
+                                    ?>"
+                                <?php 
+                                if($rol != 'manager'){
+                                        echo 'disabled'; }
+                                ?>
+                                >
+                                <?php
+                                     
+                                      
+                                    
+                                     $select = "SELECT COUNT(*) FROM sucursal";
+                                     $r = $con->prepare($select);
+                                     $r->execute();
+                                     $total = $r->fetchColumn();
+                                     $r->closeCursor();
+
+                                     if($total > 0) {
+                                         $select2 = "SELECT * FROM sucursal";
+                                         $re = $con->prepare($select2);
+                                         $re->execute();
+                                         while($row = $re->fetch()){
+                                            ?>
+                                             <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
+                                            
+                                            <?php 
+                                         }
+                                         $r->closeCursor();
+                                     }else{
+                                         
+                                         
+                                             ?>
+                                             <option value="null">No hay sucursales registradas</option>
+                                             <?php
+                                     }
+                                 ?>
+                                </select>
+                            </div>    
+
+                            <div class="col-12 col-md-4">
                             <label for="proyecto">Proyecto</label>
                         <select id="proyecto" class="form-field">
                         <?php
-                                        session_start();
-                                        include "../../../servidor/database/conexion.php";
-                                        date_default_timezone_set('America/Matamoros');
-                                    
+                                     
+                                      
+                                    /* 
                                         $select = "SELECT COUNT(*) FROM proyectos";
                                         $r = $con->prepare($select);
                                         $r->execute();
@@ -81,7 +132,7 @@
                                                 ?>
                                                 <option value="null">No hay proyectos registrados</option>
                                                 <?php
-                                        }
+                                        } */
                                     ?>
                             <!-- <option value="1">Monte alto</option> -->
                         </select>

@@ -1,12 +1,19 @@
-$(document).ready(function () {
+/* inicializarDataTableHistorial() */
+
+function inicializarDataTableHistorial() {
   const role = $('#role').attr("role");
 
-  let sucursal_id = $("#user-data").attr("id_sucursal")
+  let user_sucursal = $("#sucursal").val();
+  let user_project = $("#proyecto").val();
+
+  console.log(user_sucursal);
+  console.log(user_project);
     tabla = $('#example').DataTable({
         processing: true,
         serverSide: true,
+        destroy:true,
         ajax:{
-            url: '../servidor/historial/tabla-ventas.php',//
+            url: '../servidor/historial/tabla-ventas.php?proyecto=' + user_project + "&sucursal=" + user_sucursal,//
             
             dataType: 'json'
         },
@@ -65,7 +72,7 @@ $(document).ready(function () {
 
 
 
-});
+};
 
 
 function verTicket(id){

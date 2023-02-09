@@ -45,6 +45,7 @@ if (empty($_SESSION["id"])) {
             font-weight: 500 !important;
             font-family: inherit !important;
             transition: border 0.3s ease !important;
+      
         }
 
         .btn-light:focus{

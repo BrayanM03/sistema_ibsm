@@ -131,7 +131,13 @@ if(is_numeric($abono_id) && $abono_id !== 0){
             $nuevo_restante = floatval($restante_actual) + floatval($total_abono);
             $nuevo_pagado = floatval($pagado_actual) - floatval($total_abono);
 
-            $cant_nueva_abonos = $abonos_cant -1;
+            if($tipo_abono == "Enganche"){
+                $cant_nueva_abonos = $abonos_cant;
+
+            }else{
+                $cant_nueva_abonos = $abonos_cant -1;
+
+            }
             $updt = "UPDATE detalle_orden SET abonos = ?, pagado = ?, restante = ? WHERE id = ?";
             $ree = $con->prepare($updt);
             $ree->execute([$cant_nueva_abonos, $nuevo_pagado, $nuevo_restante, $detalle_id]);

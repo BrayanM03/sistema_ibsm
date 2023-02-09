@@ -7,13 +7,14 @@ if ($_POST) {
     $id_sesion = $_SESSION["id"];
     $nombre_proyecto = $_POST["nombre_proyecto"];
     $fecha = date("Y-m-d");
+    $sucursal_id = $_POST["sucursal_id"];
 
 
     if($nombre_proyecto !== ""){
-         $insert = "INSERT INTO proyectos(id, nombre, fecha)
-         VALUES(null, ?,?)";
+         $insert = "INSERT INTO proyectos(id, nombre, fecha, sucursal_id)
+         VALUES(null, ?,?,?)";
          $res = $con->prepare($insert);
-         $res->execute([$nombre_proyecto, $fecha]);
+         $res->execute([$nombre_proyecto, $fecha, $sucursal_id]);
          $res->closeCursor();
 
          $response = array("status"=>true, "mensaje"=> "Dato insertado correctamente");

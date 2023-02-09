@@ -122,6 +122,8 @@ if (empty($_SESSION["id"] || $_SESSION['rol'] !== 'manager')) {
     <script src="https://unpkg.com/jspdf-autotable@3.5.22/dist/jspdf.plugin.autotable.js"></script>
 
     <!-- Mis scripts -->
+    <script src="js/inventario/funciones-proyectos.js"></script>
+    <script src="js/inventario/funciones-manzanas.js"></script>
     <script src="js/inventario/opciones.js"></script>
     <script src="js/inventario/registrar-producto.js"></script>
     <script src="js/inventario/agregar-mercancia.js"></script>

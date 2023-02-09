@@ -2,7 +2,7 @@ function agregarProducto(){
 
     let codigo = document.getElementById("codigo").value
     let valid_codigo = document.getElementById("small_response").getAttribute("valid")
-  
+    let sucursal = document.getElementById("sucursal").value
     let manzana = document.getElementById("manzana").value
     let lote = document.getElementById("lote").value
     let precio = document.getElementById("precio-total").value
@@ -55,6 +55,7 @@ function agregarProducto(){
      datosForm.append("oeste", oeste);
      datosForm.append("area", area);
      datosForm.append("proyecto", proyecto);
+     datosForm.append("sucursal", sucursal);
      
   
      
@@ -119,9 +120,10 @@ async function validarCodigo(codigo) {
         $("#codigo").css("border", "1px solid red")
         $("#small_response").css("color", "red").removeClass("d-none").attr("valid", "false").text("No puede haber espacios en el codigo")
     }else{
-        let data = {"codigo": codigo};
-
-        console.log(data);
+        let sucursal = $("#sucursal").val()
+        let proyecto = $("#proyecto").val()
+       
+        let data = {"codigo": codigo, "sucursal": sucursal, "proyecto": proyecto};
          
         await fetch('../servidor/inventario/validar-codigo.php',{ 
          method: 'POST',

@@ -94,7 +94,7 @@ if ($rol != "visitor") {
                     <i class="align-middle" data-feather="book"></i> <span class="align-middle">Blank</span>
                 </a>
             </li> -->
-            <?php if ($rol == "manager") {?>
+            <?php if ($rol == "manager" || $rol == "storage") {?>
             <li class="sidebar-header">
                 Inventario
             </li>

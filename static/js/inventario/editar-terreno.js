@@ -241,6 +241,8 @@
       showConfirmButton: true,
       confirmButtonText: "Actualizar",
       cancelButtonText: "Cancelar",
+      denyButtonText: "Estado",
+      showDenyButton: true,
       showCancelButton: true
     }).then(function(re){
       if(re.isConfirmed){
@@ -311,6 +313,8 @@
             }
         });
         }
+      }else if(re.isDenied){
+        traerEstadoTerreno(id_terreno)
       }
     });
   }
@@ -390,6 +394,99 @@
  
 
 } 
+
+function traerEstadoTerreno(id_terreno){
+
+  Swal.fire({
+     
+    html: `
+    <div class="container">
+
+      <div class="row">
+          <div class="col-12">Estado del terreno</div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-12 col-md-6">
+            <label>Cliente</label>
+            <input type="cliente" class="form-field" id="cliente-estado" placeholder="cliente" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Fecha de compra</label>
+            <input type="date" class="form-field" id="fecha-estado" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Pagado</label>
+            <input type="number" class="form-field" id="pagado-estado" placeholder="0.00" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Restante</label>
+            <input type="number" class="form-field" id="restante-estado" placeholder="0.00" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Estatus</label>
+            <input type="text" class="form-field" id="estatus-estado" placeholder="estatus" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Estatus compra</label>
+            <input type="text" class="form-field" id="estatus-compra-estado" placeholder="estatus compra" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Mensualidad</label>
+            <input type="text" class="form-field" id="mensualidad-estado" placeholder="mensualidad" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Abonos</label>
+            <input type="text" class="form-field" id="abonos-estado" placeholder="abonos" disabled>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label>Abonos</label>
+            <input type="date" class="form-field" id="fecha-vencimiento-estado" disabled>
+        </div>
+
+
+    </div>
+
+    `,
+    didOpen: function(){
+
+      $.ajax({
+        type: "POST",
+        url: "../servidor/inventario/traer-terrenos-proyectos.php",
+        data: {"id_terreno": id_terreno},
+        dataType: "JSON",
+        success: function (response) {
+          if(response.estado != false){
+
+            $("#cliente-estado").val(response.estado.cliente)
+            $("#fecha-estado").val(response.estado.fecha_detalle)
+            $("#pagado-estado").val(response.estado.pagado)
+            $("#restante-estado").val(response.estado.restante)
+            $("#estatus-compra-estado").val(response.estado.estatus_compra)
+            $("#mensualidad-estado").val(response.estado.mensualidad)
+            $("#abonos-estado").val(response.estado.abonos)
+            $("#estatus-estado").val(response.terrenos.estatus)
+            $("#fecha-vencimiento-estado").val(response.estado.fecha_vencimiento)
+
+          }else{
+            $("#estatus-estado").val("Terreno disponible")
+          }
+        } 
+        })
+    },
+    confirmButtonText: "Entendido"
+
+
+})
+}
 
 
 

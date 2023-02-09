@@ -9,7 +9,6 @@ if ($_POST) {
     $manzana = intval($_POST["manzana"]);
     $lote = intval($_POST["lote"]);
     $precio = floatval($_POST["precio"]);
-    $contrato = floatval($_POST["contrato"]);
     $norte = $_POST["norte"];
     $sur = $_POST["sur"];
     $este = $_POST["este"];
@@ -69,7 +68,6 @@ if ($_POST) {
                                                      manzana, 
                                                      lote, 
                                                      precio,
-                                                     contrato,
                                                      plazo,
                                                      enganche_1,
                                                      enganche_2,
@@ -77,14 +75,15 @@ if ($_POST) {
                                                      mensualidad,
                                                      norte, sur, este, oeste,
                                                      usuario_id,
-                                                     area) VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                                                     area) VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
             $resps = $con->prepare($sel);
-            $resps->execute([$codigo_terreno, $proyecto, $nombre_proyecto, $manzana, $lote, $precio, $contrato, $plazo, $enganche_1, $enganche_2, $enganche_3,
-             $mensualidad, $norte, $sur, $este, $oeste, $usuario_id, $area]);
+            $exe = [$codigo_terreno, $proyecto, $nombre_proyecto, $manzana, $lote, $precio, $plazo, $enganche_1, $enganche_2, $enganche_3,
+            $mensualidad, $norte, $sur, $este, $oeste, $usuario_id, $area];
+            $resps->execute($exe);
             $resps->closeCursor();
     
-            $response = array("status"=>true, "post"=>$_POST, "message"=> "Terreno agregado correctamente");
+            $response = array("status"=>true, "post"=>$_POST, "message"=> "Terreno agregado correctamente","exe"=> $exe);
     
 
             }

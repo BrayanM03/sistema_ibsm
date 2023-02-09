@@ -111,6 +111,7 @@ function verDetalleOrden(id){
              $("#select-abonos").empty();
 
              let precio_total = 0;
+             let mensualidad_total = 0;
              data.data.detalle_orden.forEach(element => {
                 let total_f = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(element.precio)
 
@@ -121,6 +122,7 @@ function verDetalleOrden(id){
                 }
 
                 precio_total += parseFloat(element.precio);
+                mensualidad_total += parseFloat(element.mensualidad);
 
                 if(role == "sales"  || role == "visitor"){
                     $("#body-estatus").append(`
@@ -205,8 +207,11 @@ function verDetalleOrden(id){
                 
              });
 
+             $("#mens-total").val(mensualidad_total)
              precio_total =  Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(precio_total)
+             mensualidad_total = Intl.NumberFormat('es-MX',{style:'currency', currency:'MXN'}).format(mensualidad_total)
              $("#precio-neto").text(precio_total)
+             $("#mensualidad-total").text(mensualidad_total)
 
              //Contratos
              data.data.detalle_orden.forEach(element => {
@@ -426,6 +431,21 @@ function verDetalleOrden(id){
 
              })
 
+             opcionesAdelanto()
+             $("#mes-abono").val(null)
+             .selectpicker('destroy')
+             .prop("multiple", true)
+             .selectpicker('render');
+
+
+             for (let index = 1970; index < 2050; index++) {
+                $("#year-abono").append(`<option value="${index}">${index}</option>`)
+                
+             }
+             var fecha_a = new Date();
+             console.log(fecha_a);
+             $("#year-abono").val(fecha_a.getFullYear())
+
 
 
 
@@ -472,6 +492,11 @@ function verDetalleOrden(id){
                         <label><b>Precio neto:</b></label><br/>
                         <span id="precio-neto"></span>
                         </div>
+
+                        <div class="col-md-6 mt-2">
+                        <label><b>Mensualidad total:</b></label><br/>
+                        <span id="mensualidad-total"></span>
+                        </div>
                     </div>
 
 
@@ -493,6 +518,7 @@ function verDetalleOrden(id){
                     <a class="list-group-item list-group-item-action active" id="list-home-list" data-bs-toggle="list" href="#list-home" role="tab" aria-controls="list-home">Estatus</a>
                     <a class="list-group-item list-group-item-action" id="list-profile-list" data-bs-toggle="list" href="#list-profile" role="tab" aria-controls="list-profile">Contratos</a>
                     <a class="list-group-item list-group-item-action" id="list-messages-list" data-bs-toggle="list" href="#list-messages" role="tab" aria-controls="list-messages">Abonos</a>
+                    <!---<a class="list-group-item list-group-item-action" id="list-abono-list" data-bs-toggle="list" href="#list-abono-g" role="tab" aria-controls="list-abono-g">Abono general</a>-->
                     <a class="list-group-item list-group-item-action" id="list-settings-list" data-bs-toggle="list" href="#list-settings" role="tab" aria-controls="list-settings">Documentos</a>
                 </div>
                 </div>
@@ -501,7 +527,12 @@ function verDetalleOrden(id){
 
                     <div class="tab-pane fade show active" id="list-home" role="tabpanel" aria-labelledby="list-home-list">
                         <div class="container">
-                            <div class="row">
+                            <div class="row justify-content-end">
+                                <div class="col-12 col-md-3">
+                                    <a href="editar-orden.php?folio=${id}"><div class="btn btn-info">Agregar terreno</div></a>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
                                 <div class="col-12 col-md-12">
                                 <div class="list-group" id="list-terrenos" role="tablist">
                                     <a class="list-group-item list-group-item-action active" id="list-home-list">Terrenos vendidos</a>
@@ -589,6 +620,7 @@ function verDetalleOrden(id){
 
                         </div>
                     </div>
+
                     <div class="tab-pane fade" id="list-messages" role="tabpanel" aria-labelledby="list-messages-list">
                             <div class="container">
                                 <div class="row">
@@ -644,6 +676,66 @@ function verDetalleOrden(id){
                                 </div>
                             </div>
                     </div>
+                    <div class="tab-pane fade" id="list-abono-g" role="tabpanel" aria-labelledby="list-abono-list">
+                            <div class="container">
+                                <div class="row justify-content-center">
+                                    <div class="col-12 col-md-6">
+                                    <label>Agregar abono general</label>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-3">
+                                                    <div class="col-12 col-md-2">
+                                                        <label for="cant-abono">Cant a abonar</label>
+                                                        <input type="text" id="mens-total" class="form-field" placeholder="0.00">
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2">
+                                                        <label for="tipo-abono">Tipo</label>
+                                                        <select id="tipo-abono"  class="form-field">
+                                                            <option value="Abono">Abono</option>
+                                                            <option value="Adelanto">Adelanto</option>
+                                                            <option value="Enganche">Enganche</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2">
+                                                        <label for="year-abono">Año</label>
+                                                        <select id="year-abono" class="form-field">
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2">
+                                                        <label for="etiqueta" id="etiqueta-abono-mes">
+                                                            Mes a abonar
+                                                        </label>
+                                                        <select id="mes-abono" class="selectpicker" data-live-search="true">
+                                                            <option value="Enero">Enero</option>
+                                                            <option value="Febrero">Febrero</option>
+                                                            <option value="Marzo">Marzo</option>
+                                                            <option value="Abril">Abril</option>
+                                                            <option value="Mayo">Mayo</option>
+                                                            <option value="Junio">Junio</option>
+                                                            <option value="Julio">Julio</option>
+                                                            <option value="Agosto">Agosto</option>
+                                                            <option value="Septiembre">Septiembre</option>
+                                                            <option value="Octubre">Octubre</option>
+                                                            <option value="Noviembre">Noviembre</option>
+                                                            <option value="Diciembre">Diciembre</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-12 col-md-2">
+                                                        <label for="cant-abono">Fecha del pago</label>
+                                                        <input type="date" class="form-field" id="fecha-abono">
+                                                    </div>
+
+                                                   
+
+                                                </div>
+                            </div>
+                    </div>        
+
                     <div class="tab-pane fade" id="list-settings" role="tabpanel" aria-labelledby="list-settings-list">Documentos</div>
                 </div>
                 </div>
@@ -685,3 +777,31 @@ function setGraph(total_abonado, restante){
         }
     });
 }
+
+function opcionesAdelanto(){
+
+    $("#tipo-abono").change(function(e){
+      e.preventDefault();
+      if($("#tipo-abono").val() == "Adelanto"){
+        console.log("ok");
+        $("#etiqueta-abono-mes").text("Meses a adelantar")
+        $("#mes-abono").val(null)
+        .selectpicker('destroy')
+        .prop("multiple", true)
+        .selectpicker('render');
+      }else if($("#tipo-abono").val() == "Abono"){
+        console.log("ok");
+        $("#etiqueta-abono-mes").text("Mes a abonar")
+        $("#mes-abono").val(null)
+        .selectpicker('destroy')
+        .prop("multiple", false)
+        .selectpicker('render');
+      }else if($("#tipo-abono").val() == "Enganche"){
+        $("#etiqueta-abono-mes").text("Mes a enganchar")
+        $("#mes-abono").val(null)
+        .selectpicker('destroy')
+        .prop("multiple", false)
+        .selectpicker('render');
+      }
+    })
+  }

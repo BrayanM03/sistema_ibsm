@@ -56,7 +56,7 @@ function agregarDireccion(type) {
       index_badge="${count_click}"
       value="1">
       <span class="badge bg-primary" style="height:23px; margin-right:7px;">${count_click}</span>
-      <span class="ml-3">${calle} ${num_ext} ${colonia} ${cp} ${municipio} ${estado} ${pais}</span>
+      <span class="ml-3">${calle} ${num_ext} ${colonia} CP:${cp} ${municipio} ${estado} ${pais}</span>
       <div class="btn btn-sm btn-danger" id="I${id_trash}" onclick="eliminarDirList(${id_li}, 'Sin direcciones agregadas')" style="height:30px"><i class="fas fa-trash"></i></div>
       </li>
   `);

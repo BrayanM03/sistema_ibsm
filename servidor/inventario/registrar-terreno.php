@@ -15,13 +15,14 @@ if ($_POST) {
     $usuario_id = $_SESSION["id"];
     $area = floatval($_POST["area"]);
     $proyecto = $_POST["proyecto"];
+    $sucursal = $_POST["sucursal"];
 
     $estatus = "Disponible";
     $fecha_ingreso = date("Y-m-d");
 
-    $select = "SELECT COUNT(*) FROM terrenos WHERE manzana = ? AND lote = ? AND proyecto = ?";
+    $select = "SELECT COUNT(*) FROM terrenos WHERE manzana = ? AND lote = ? AND proyecto = ? AND sucursal = ?";
     $re = $con->prepare($select);
-    $re->execute([$manzana, $lote, $proyecto]);
+    $re->execute([$manzana, $lote, $proyecto, $sucursal]);
     $total = $re->fetchColumn();
 
     if($total ==0){
@@ -36,10 +37,11 @@ if ($_POST) {
                 oeste,
                 estatus,
                 proyecto,
-                area) VALUES(null,?,?,?,?,?,?,?,?,?,?,?)";
+                area,
+                sucursal) VALUES(null,?,?,?,?,?,?,?,?,?,?,?,?)";
         $resp = $con->prepare($insercion);
 
-        $resp->execute([$codigo, $manzana, $lote, $precio, $norte, $sur, $este, $oeste, $estatus, $proyecto, $area]);
+        $resp->execute([$codigo, $manzana, $lote, $precio, $norte, $sur, $este, $oeste, $estatus, $proyecto, $area, $sucursal]);
 
         $resp->closeCursor();
 

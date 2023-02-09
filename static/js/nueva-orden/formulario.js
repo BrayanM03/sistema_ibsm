@@ -1,6 +1,7 @@
 
 
 let producto_buscador = $("#producto");
+$("#sucursal").val(localStorage.getItem("sucursal"))
 seleccionarProducto()
 function seleccionarProducto(){
 //Select2 clientes
@@ -135,6 +136,7 @@ function formatSelection(repo){
 
   }else{
     var response = repo.text
+    
   }
 
   return response
@@ -151,7 +153,6 @@ function agregarATabla(){
   let oeste = $("#oeste").val()
   let area = $("#area").val()
 
-  let contrato = $("#contrato").val()
   let enganche_1 = $("#enganche_1").val()
   let enganche_2 = $("#enganche_2").val()
   let enganche_3 = $("#enganche_3").val()
@@ -180,8 +181,7 @@ function agregarATabla(){
     })
   } else{
 
-    console.log(contrato);
-    $.ajax({
+     $.ajax({
       type: "POST",
       url: "../servidor/nueva-orden/registrar-preorden.php",
       data: {
@@ -195,7 +195,6 @@ function agregarATabla(){
         oeste,
         plazo,
         mensualidad,
-        contrato,
         enganche_1,
         enganche_2,
         enganche_3,
@@ -217,7 +216,7 @@ function agregarATabla(){
           })
         }
         tabla.ajax.reload(null, false)
-        traerTotales(0)
+      
       }
     });
 

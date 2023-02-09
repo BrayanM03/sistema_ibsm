@@ -112,6 +112,7 @@ if (empty($_SESSION["id"])) {
     <script src="js/reportes/logo-cb.js"></script>
     <script src="js/reportes/plantilla-contrato.js"></script>
     <script src="js/reportes/guardar-contrato.js"></script>
+    <script src="js/reportes/guardar-ticket-abono.js"></script>
   
     <script>
          window.jsPDF = window.jspdf.jsPDF;
