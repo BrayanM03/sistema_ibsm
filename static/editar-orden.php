@@ -20,7 +20,7 @@ if (empty($_SESSION["id"])) {
 
     <link rel="canonical" href="https://demo-basic.adminkit.io/pages-blank.html" />
 
-    <title>Nueva orden | PSC manager</title>
+    <title>Editar orden | PSC manager</title>
 
     <link href="css/app.css" rel="stylesheet">
     <link href="css/estilos-agregar-producto.css" rel="stylesheet">

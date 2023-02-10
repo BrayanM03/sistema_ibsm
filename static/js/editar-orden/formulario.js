@@ -87,7 +87,7 @@ function actualizarDetalle(folio){
 }
 
 
-function eliminarProducto(id_prod){
+function eliminarDetalle(id_prod){
 
   Swal.fire({
     icon: "question",
@@ -100,12 +100,12 @@ function eliminarProducto(id_prod){
 
       let dato = {
         type: "eliminacion",
-        id_producto: id_prod
+        detalle_id: id_prod
     };
 
       $.ajax({
         type: "POST",
-        url: "../servidor/nueva-orden/eliminar-preorden.php",
+        url: "../servidor/historial/eliminar-detalle.php",
         data: dato,
         dataType: "JSON",
         success: function (response) {
@@ -114,7 +114,7 @@ function eliminarProducto(id_prod){
         traerTotales()
         Toast.fire({
           icon: 'success',
-          title: response.mensj
+          title: "Eliminado correctamente"
         })
           
         }

@@ -40,6 +40,8 @@ if ($total > 0) {
     $select = "SELECT * FROM detalle_orden WHERE id =?";
     $re = $con->prepare($select);
     $re->execute([$detalle_id]);
+
+    $penalizacion = 0;
     while ($row = $re->fetch()) {
          $detalle_id = $row['id'];
          $row["porcentaje_pago"] = floatval( number_format(floatval($row['pagado']) / floatval($row['precio']), 2));
@@ -67,8 +69,6 @@ $resps->closeCursor();
 }else{
     $row["abonos"] = null;
 }
-
-
 
         $data["detalle_orden"][] = $row; 
     }

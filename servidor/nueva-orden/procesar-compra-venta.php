@@ -73,8 +73,9 @@ session_start();
                     $comentario,
                     $user_project,
                     $user_sucursal,
-                    $direccion_cliente,
-                    $correo_cliente]); 
+                    $correo_cliente,
+                    $direccion_cliente
+                    ]); 
     $resp->closeCursor();
     
     $last_id = $con->lastInsertId();
@@ -138,14 +139,15 @@ if ($total > 0) {
                                                             orden_id,
                                                             pagado,
                                                             restante,
+                                                            fecha_detalle,
                                                             fecha_vencimiento,
                                                             estatus,
                                                             area)
-                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         $respu = $con->prepare($insertar_detalle);
         $respu->execute([$codigo, $id_proyecto, $proyecto, $manzana, $lote, $precio,
                          $abonos, $plazo, $mensualidad, $norte, $sur, $este, $oeste, $usuario_id, $last_id,
-                        $total_abonado, $restante, $fecha_vecimiento, $estatus_detalle, $area]);
+                        $total_abonado, $restante, $fecha,$fecha_vecimiento, $estatus_detalle, $area]);
         $respu->closeCursor();
         $last_id_detalle_orden = $con->lastInsertId();
         $suma_importe += floatval($row["precio"]);

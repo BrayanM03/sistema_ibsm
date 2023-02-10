@@ -12,6 +12,7 @@ if ($_POST) {
     $norte = $_POST["norte"];
     $sur = $_POST["sur"];
     $este = $_POST["este"];
+    $hora = date('h:i a');
     $oeste = $_POST["oeste"];
     $enganche_1 = floatval($_POST["enganche_1"]);
     $enganche_2 = floatval($_POST["enganche_2"]);
@@ -100,6 +101,13 @@ if ($_POST) {
             $plazo, $mensualidad, $norte, $sur, $este, $oeste, $usuario_id, $folio, $total_abonado, $restante,
             $fecha_vencimiento_, $fecha_detalle, $estatus, $area]);
             $resps->closeCursor();
+            $last_id_detalle_orden = $con->lastInsertId();
+
+             //Actualiando
+             $estatus_nuevo = "Pagando";
+        $upt = "UPDATE terrenos SET estatus = ? WHERE proyecto = ? AND manzana = ? AND lote =?";
+        $upt = $con->prepare($upt);
+        $upt->execute([$estatus_nuevo, $proyecto, $manzana, $lote]);
 
             //Agrenado abonos
         if ($total_abonado > 0) {
@@ -140,7 +148,7 @@ if ($_POST) {
                                 VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)";
                     $respux = $con->prepare($insertar_abono);
                     $respux->execute([$no_abono, $value["fecha"], $value["total"], $value["restante"], 
-                    $value["total_abonado"], $value["mes"],$last_id, $last_id_detalle_orden, $usuario_id, $value["tipo"],$hora, $value["year"]]);
+                    $value["total_abonado"], $value["mes"], $folio, $last_id_detalle_orden, $usuario_id, $value["tipo"],$hora, $value["year"]]);
                     $respux->closeCursor();
                 }
             }

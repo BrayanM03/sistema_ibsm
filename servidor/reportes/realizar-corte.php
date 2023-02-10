@@ -96,7 +96,7 @@ if($tipo_corte == "normal"){
           $hoja_activa->mergeCells("A2:I2");
           $hoja_activa->getStyle('A2:I2')->getAlignment()->setHorizontal('center');
           $hoja_activa->getStyle('A2:I2')->getAlignment()->setVertical('center');
-          $hoja_activa->setCellValue('A2', 'Reporte de terrenos vendidos este mes de los cuales la fecha de vencimiento a vencido');
+          $hoja_activa->setCellValue('A2', 'Reporte de corte del ' . $fecha);
 
           $hoja_activa->getColumnDimension('A')->setWidth(5);
           $hoja_activa->setCellValue('A3', '#');
@@ -123,7 +123,7 @@ if($tipo_corte == "normal"){
           $hoja_activa->getRowDimension('3')->setRowHeight(20);
 
             $hoja_activa->mergeCells("A4:H4");
-            $hoja_activa->setCellValue('A4', 'Sin terrenos vencidos por el momento');
+            $hoja_activa->setCellValue('A4', 'Sin datos por el momento');
            
             
            

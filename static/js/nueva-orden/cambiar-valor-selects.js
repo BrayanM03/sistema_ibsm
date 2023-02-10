@@ -121,15 +121,18 @@ area_colindancias.classList.add('d-none')
 
 function updatePrice() {
 
-  const lote_value = lote_select.value;
+  const lote = lote_select.value;
+  let manzana = document.getElementById('manzana').value;
+  let proyecto = document.getElementById('proyecto').value;
 
-  fetch('../servidor/nueva-orden/traer-datos-select.php', {
+
+  fetch('../servidor/nueva-orden/traer-datos-terreno.php', {
     method: 'POST',
-    body: JSON.stringify({indicador:'lote', dato:lote_value, tabla: 'terrenos'}),
+    body: JSON.stringify({lote:lote, manzana:manzana, proyecto:proyecto}),
     headers: {
       'Content-Type': 'application/json'
     }
-  })
+  }) 
   .then(response => response.json())
   .then(resultado => { 
     if(resultado.estatus == true) {

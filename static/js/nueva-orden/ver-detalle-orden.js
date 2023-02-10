@@ -443,12 +443,13 @@ function verDetalleOrden(id){
                 
              }
              var fecha_a = new Date();
-             console.log(fecha_a);
-             $("#year-abono").val(fecha_a.getFullYear())
-
-
-
-
+             const offset = fecha_a.getTimezoneOffset()
+             yourDate = new Date(fecha_a.getTime() - (offset*60*1000))
+             fecha_form = yourDate.toISOString().split('T')[0]
+            
+            $("#year-abono").val(fecha_a.getFullYear())
+            $("#fecha-descargar").val(fecha_form)
+            
             })
             .catch(error => console.error(error))
 
@@ -518,7 +519,7 @@ function verDetalleOrden(id){
                     <a class="list-group-item list-group-item-action active" id="list-home-list" data-bs-toggle="list" href="#list-home" role="tab" aria-controls="list-home">Estatus</a>
                     <a class="list-group-item list-group-item-action" id="list-profile-list" data-bs-toggle="list" href="#list-profile" role="tab" aria-controls="list-profile">Contratos</a>
                     <a class="list-group-item list-group-item-action" id="list-messages-list" data-bs-toggle="list" href="#list-messages" role="tab" aria-controls="list-messages">Abonos</a>
-                    <!---<a class="list-group-item list-group-item-action" id="list-abono-list" data-bs-toggle="list" href="#list-abono-g" role="tab" aria-controls="list-abono-g">Abono general</a>-->
+                    <a class="list-group-item list-group-item-action" id="list-abono-list" data-bs-toggle="list" href="#list-abono-g" role="tab" aria-controls="list-abono-g">Ticket global</a>
                     <a class="list-group-item list-group-item-action" id="list-settings-list" data-bs-toggle="list" href="#list-settings" role="tab" aria-controls="list-settings">Documentos</a>
                 </div>
                 </div>
@@ -684,55 +685,20 @@ function verDetalleOrden(id){
                                     </div>
                                 </div>
 
-                                <div class="row mt-3">
-                                                    <div class="col-12 col-md-2">
-                                                        <label for="cant-abono">Cant a abonar</label>
-                                                        <input type="text" id="mens-total" class="form-field" placeholder="0.00">
-                                                    </div>
+                                <div class="row mt-3 justify-content-center">
+                                    <div class="col-12 col-md-4">
+                                        <label for="cant-abono">Fecha del pago</label>
+                                        <input type="date" class="form-field" id="fecha-descargar">
+                                    </div>
+                                </div>    
+                                <div class="row mt-3 justify-content-center">
+                                    <div class="col-12 col-md-4">
+                                        <div onclick="reporteAbonosGlobal(${id})" class="btn btn-success">
+                                            Descargar reporte global
+                                        </div>
+                                    </div>
+                                </div>
 
-                                                    <div class="col-12 col-md-2">
-                                                        <label for="tipo-abono">Tipo</label>
-                                                        <select id="tipo-abono"  class="form-field">
-                                                            <option value="Abono">Abono</option>
-                                                            <option value="Adelanto">Adelanto</option>
-                                                            <option value="Enganche">Enganche</option>
-                                                        </select>
-                                                    </div>
-
-                                                    <div class="col-12 col-md-2">
-                                                        <label for="year-abono">Año</label>
-                                                        <select id="year-abono" class="form-field">
-                                                        </select>
-                                                    </div>
-
-                                                    <div class="col-12 col-md-2">
-                                                        <label for="etiqueta" id="etiqueta-abono-mes">
-                                                            Mes a abonar
-                                                        </label>
-                                                        <select id="mes-abono" class="selectpicker" data-live-search="true">
-                                                            <option value="Enero">Enero</option>
-                                                            <option value="Febrero">Febrero</option>
-                                                            <option value="Marzo">Marzo</option>
-                                                            <option value="Abril">Abril</option>
-                                                            <option value="Mayo">Mayo</option>
-                                                            <option value="Junio">Junio</option>
-                                                            <option value="Julio">Julio</option>
-                                                            <option value="Agosto">Agosto</option>
-                                                            <option value="Septiembre">Septiembre</option>
-                                                            <option value="Octubre">Octubre</option>
-                                                            <option value="Noviembre">Noviembre</option>
-                                                            <option value="Diciembre">Diciembre</option>
-                                                        </select>
-                                                    </div>
-
-                                                    <div class="col-12 col-md-2">
-                                                        <label for="cant-abono">Fecha del pago</label>
-                                                        <input type="date" class="form-field" id="fecha-abono">
-                                                    </div>
-
-                                                   
-
-                                                </div>
                             </div>
                     </div>        
 

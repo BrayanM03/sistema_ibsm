@@ -197,13 +197,17 @@ if (empty($_SESSION["id"])) {
     <script src="js/historial/lista-ordenes.js"></script>
     <script src="js/nueva-orden/ver-detalle-orden.js"></script>
     <script src="js/reportes/logo-monte-alto.js"></script>
-    <script src="js/reportes/logo-cb.js"></script>
+    <script src="js/reportes/logo-letras-abajo.js"></script>
+    <script src="js/reportes/logo-whatsapp.js"></script>
+    <script src="js/reportes/logo-address.js"></script>
     <script src="js/reportes/plantilla-contrato.js"></script>
     <script src="js/historial/eliminar-orden.js"></script>
     <script src="js/historial/eliminar-abono.js"></script>
     <script src="js/historial/eliminar-detalle.js"></script>
     <script src="js/historial/documentos.js"></script>
     <script src="js/reportes/ticket-abono-pdf.js"></script>
+    <script src="js/reportes/reporte-abonos-global.js"></script>
+
 
     <script>
         window.jsPDF = window.jspdf.jsPDF;
