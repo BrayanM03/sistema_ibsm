@@ -48,6 +48,19 @@ $(document).ready(function () {
         
     });
 
+     //Traer total
+     $.ajax({
+      type: "POST",
+      url: "../servidor/nueva-orden/setear-datos.php",
+      data: {"tipo":0},
+      dataType: "JSON",
+      success: function (response) {
+        let importee = parseFloat(response.importe)
+        let importe =  importee.toLocaleString("en");
+        $("#total_final").text("$"+importe)
+      }
+    });
+
    
 });
 

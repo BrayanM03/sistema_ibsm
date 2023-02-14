@@ -1,7 +1,7 @@
 function realizarCompraVenta(){
     let user_sucursal = $("#sucursal").val()
     let user_project = localStorage.getItem("proyecto")
-    console.log(user_sucursal);
+    
 
     let cliente = $("#nombre_cliente").attr("id_cliente")
     let fecha = $("#fecha").val()
@@ -66,7 +66,7 @@ function realizarCompraVenta(){
                             console.log(response.abonos);
                             if(response.abonos.length > 0){
                                 response.abonos.forEach(element => {
-                                    console.log(element);
+                                  
                                     guardarTicketAbono(element)
                                 });
                             }

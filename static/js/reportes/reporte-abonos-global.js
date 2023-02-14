@@ -3,6 +3,7 @@ function reporteAbonosGlobal(orden_id){
   
     const doc = new jsPDF();
     let fecha = document.getElementById("fecha-descargar").value
+    console.log(fecha);
     
     fetch('../servidor/abonos/traer-abonos-cliente.php', {
       method: 'POST',
