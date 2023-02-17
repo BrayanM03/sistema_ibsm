@@ -48,6 +48,7 @@ if ($total > 0) {
                $detalle_id = $rowxz["id"];
                $estatus_vigencia = $rowxz['estatus'];
                 if($estatus_vigencia == "Vencido"){
+                    
                     $penalizacion += 250;
                 }else{
                     $penalizacion += 0;

@@ -17,15 +17,13 @@ function capturarDatos(orden_id, detalle_id){
             icon: 'error',
             title:  "Escribe una fecha" 
           })
-    }if(mes_abono.length <= 0){
+    }if(mes_abono.length == null){
         Toast.fire({
             icon: 'error',
             title:  "Selecciona un mes de abono o adelanto" 
           })
     }else{
 
-        console.log(tipo_abono);
-        console.log(mes_abono);
         if(tipo_abono == "Adelanto"){
 
             let mensualidad = parseFloat($("#mensualidad-label").attr("mensualidad"))

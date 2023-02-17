@@ -176,9 +176,9 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor' || $_SESSION['rol'] 
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
-
     <!-- Mis scripts -->
-   
+    
+    <script src="js/inventario/sorting-natural.js"></script>
     <script src="js/inventario/funciones-inventario.js"></script><!-- 
     <script src="js/inventario/funciones-proyectos.js"></script>
     <script src="js/inventario/funciones-manzanas.js"></script> -->

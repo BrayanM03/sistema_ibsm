@@ -1,4 +1,5 @@
 $(document).ready(function () {
+    let role = localStorage.getItem('rol');
 
     let folio = getParameterByName('folio')
     tabla = $('#example').DataTable({
@@ -31,6 +32,11 @@ $(document).ready(function () {
             { data:6, title:'Plazo'},
            
             { data:null, title:'Opciones', render: function(row){
+              if(role == 'sales' || role == 'visitor'){
+
+                return '';
+
+              }else{
                 return `
                 <div class='row'>
                     <div class='col-12 col-md-12'>
@@ -38,6 +44,8 @@ $(document).ready(function () {
                     </div>
                 </div>
                 `
+              }
+                
             }}
 
           

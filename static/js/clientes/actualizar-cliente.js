@@ -166,7 +166,7 @@ function actualizarCliente(id){
       formData.append('cuentas', JSON.stringify(cuentas));
       formData.append('correos', JSON.stringify(correos));
    
-     console.log(formData);
+     
       $.ajax({ 
           type: "POST",
           url: "../servidor/clientes/actualizar-cliente.php",

@@ -72,12 +72,19 @@ function cargarDatosPagina(){
                             flag += 1
                         }
 
+                        const fechaObj = new Date(element.fecha);
+                        const dia = fechaObj.getDate().toString().padStart(2, '0');
+                        const mes = (fechaObj.getMonth() + 1).toString().padStart(2, '0');
+                        const anio = fechaObj.getFullYear();
+                        const fechaFormateada = `${dia}/${mes}/${anio}`;
+                        
+
                         if(role == 'sales' || role == 'visitor'){
                             $("#tbody-abonos").append(`
                             <tr>
                             <td>${element.id}</td>
                             <td>${element.no_abono}</td>
-                            <td>${element.fecha}</td>
+                            <td>${fechaFormateada}</td>
                             <td>${element.hora}</td>
                             <td>${element.total}</td>
                             <td>${element.mes}</td>
@@ -94,7 +101,7 @@ function cargarDatosPagina(){
                             <tr>
                             <td>${element.id}</td>
                             <td>${element.no_abono}</td>
-                            <td>${element.fecha}</td>
+                            <td>${fechaFormateada}</td>
                             <td>${element.hora}</td>
                             <td>${element.total}</td>
                             <td>${element.mes}</td>

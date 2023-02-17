@@ -52,6 +52,7 @@ if ($total > 0) {
             $select = "SELECT * FROM detalle_orden WHERE id =?";
             $rexz = $con->prepare($select);
             $rexz->execute([$detalle_id]);
+            $penalizacion = 0;
             while($rowxz = $rexz->fetch()){
                 $pagado = $rowxz["pagado"];
                 $saldo = $rowxz["restante"];
@@ -59,13 +60,20 @@ if ($total > 0) {
                 $manzana = $rowxz["manzana"];
                 $lote = $rowxz["lote"];
                 $precio = $rowxz["precio"];
-
+                
+                if($rowxz["estatus"] == "Vencido"){
+                    
+                    $penalizacion += 250;
+                }else{
+                    $penalizacion += 0;
+                }
                 $data["pagado"] = $pagado;
                 $data["saldo"] = $saldo;
                 $data["proyecto"] = $proyecto;
                 $data["manzana"] = $manzana;
                 $data["lote"] = $lote;
                 $data["precio"] = $precio;
+                $data["penalizacion"] = $penalizacion;
             }
             $rexz->closeCursor();
          }

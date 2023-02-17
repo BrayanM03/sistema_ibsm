@@ -29,6 +29,7 @@ if ($_POST) {
                 if($total_detalles > 0){
                     $consultar_de = $con->prepare("SELECT * FROM detalle_orden WHERE id_proyecto=? AND manzana=? AND lote =?");
                     $consultar_de->execute([$proyecto, $manzana, $lote]);
+                    
                     while ($detalle_row = $consultar_de->fetch()) {
                         $pagado = $detalle_row['pagado'];
                         $restante = $detalle_row['restante'];

@@ -148,7 +148,7 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
 
             $nuevo_pagado = $pagado + floatval($mensualidad);
             $nuevo_restante = $restante - floatval($mensualidad);
-            $no_abono =  $total_abonos_actuales + 1;
+            $no_abono = 0; //$total_abonos_actuales;
 
             $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
         total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year)
@@ -162,7 +162,7 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
         //Actualizando restantes del detealle
         $updt = "UPDATE detalle_orden SET abonos =?, pagado = ?, restante = ? WHERE id = ?";
         $ree = $con->prepare($updt);
-        $ree->execute([$no_abono, $nuevo_pagado, $nuevo_restante, $detalle_id]);
+        $ree->execute([$total_abonos_actuales, $nuevo_pagado, $nuevo_restante, $detalle_id]);
         $ree->closeCursor();
 
         calcularFechaVencimiento($con, $detalle_id, $orden_id);
@@ -178,7 +178,7 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
 
             $nuevo_pagado = $pagado + floatval($diferencia);
             $nuevo_restante = $restante - floatval($diferencia);
-            $no_abono =  $total_abonos_actuales + 1;
+            $no_abono = 0;//$total_abonos_actuales;// + 1;
 
             $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
         total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year)
@@ -192,7 +192,7 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
         //Actualizando restantes del detealle
         $updt = "UPDATE detalle_orden SET abonos =?, pagado = ?, restante = ? WHERE id = ?";
         $ree = $con->prepare($updt);
-        $ree->execute([$no_abono, $nuevo_pagado, $nuevo_restante, $detalle_id]);
+        $ree->execute([$total_abonos_actuales, $nuevo_pagado, $nuevo_restante, $detalle_id]);
         $ree->closeCursor();
 
         calcularFechaVencimiento($con, $detalle_id, $orden_id);

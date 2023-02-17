@@ -15,7 +15,6 @@ function inicializarDataTableInventario() {
     let sucursal = $('#sucursal').val();
     let proyecto = $("#proyecto").val();
     let manzana = $("#manzana").val();
-
    
     tabla = $('#example').DataTable({
         processing: true,
@@ -38,10 +37,10 @@ function inicializarDataTableInventario() {
       },
         destroy:true,
         responsive: true,
-        order: [0, 'desc'],
+        order: [3, 'desc'],
         autoWidth: true,
         columnsDefs: [
-          {width: '340px', target: 2}
+          {type: 'num-fmt', targets: [3]}
         ],
         columns:  [ 
             { data:0, title:'#' },
@@ -55,7 +54,10 @@ function inicializarDataTableInventario() {
            },
             { data:2, title:'Manzana'
             },
-            { data:3, title:'Lote' },
+            { data:3, title:'Lote', type: 'num-fmt', render: function(row) {
+              let lote = parseInt(row);
+              return lote;
+            }},
             { data:4, title:'Precio' },
             { data:11, title: 'Area'},
             { data:9, title:'Estatus', render: (row, data)=>{
@@ -431,3 +433,4 @@ let language_options = {
       toast.addEventListener('mouseleave', Swal.resumeTimer)
     }
   })
+

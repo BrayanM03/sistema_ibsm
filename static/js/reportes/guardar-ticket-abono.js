@@ -66,8 +66,8 @@ function guardarTicketAbono(abono_id){
   
     doc.setFontSize(11)
     doc.text("Precio total $" +  data.datos.precio,129, 94);
-    doc.text("Pagado $" +  data.datos.pagado,129, 100);
-    doc.text("Saldo pendiente $" +  data.datos.saldo,129, 106);
+    /* doc.text("Pagado $" +  data.datos.pagado,129, 100);
+    doc.text("Saldo pendiente $" +  data.datos.saldo,129, 106); */
   
     doc.text("Proyecto " +  data.datos.proyecto,70, 94);
     doc.text("Manzana " +  data.datos.manzana,70, 100);

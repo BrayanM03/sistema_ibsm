@@ -131,7 +131,7 @@ if(is_numeric($abono_id) && $abono_id !== 0){
             $nuevo_restante = floatval($restante_actual) + floatval($total_abono);
             $nuevo_pagado = floatval($pagado_actual) - floatval($total_abono);
 
-            if($tipo_abono == "Enganche"){
+            if($tipo_abono == "Enganche" || $tipo_abono == "Adelanto"){
                 $cant_nueva_abonos = $abonos_cant;
 
             }else{

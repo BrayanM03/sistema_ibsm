@@ -19,7 +19,7 @@ if (empty($_SESSION["id"] || $_SESSION['rol'] !== 'manager')) {
 
 	<link rel="canonical" href="https://demo-basic.adminkit.io/pages-sign-up.html" />
 
-	<title>Sign Up | AdminKit Demo</title>
+	<title>Registrar usuario |ERP Manager</title>
 
 	<link href="css/app.css" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -58,13 +58,13 @@ if (empty($_SESSION["id"] || $_SESSION['rol'] !== 'manager')) {
 										</div>
 										<div class="mb-3">
 											<label class="form-label">Contraseña</label>
-											<input class="form-control form-control-lg animate__animated" type="password" id="pass" name="password" placeholder="Ingresa una contraseña" />
+											<input class="form-control form-control-lg animate__animated" type="password" id="pass" name="password" placeholder="Ingresa una contraseña" autocomplete="new-password" />
 										</div>
 										<div class="mb-3">
 											<label class="form-label">Sucursal</label>
 											<select name="" class="form-control animate__animated"id="sucursal">
-												<option value="1">Aire_Express</option>
-												<option value="2">Serviclima</option>
+												<option value="1">Oficina CB</option>
+												<option value="2">Oficina ALCE</option>
 											</select>
 										</div>
 										<div class="mb-3">
@@ -77,6 +77,8 @@ if (empty($_SESSION["id"] || $_SESSION['rol'] !== 'manager')) {
 										</div>
 
 										<div class="text-center mt-3">
+									      	<a href="usuarios.php" class="btn btn-lg btn-secondary">Volver</a>
+
 											<a href="#" class="btn btn-lg btn-primary" onclick="Registrar()">Registrar</a>
 											<!-- <button type="submit" class="btn btn-lg btn-primary">Sign up</button> -->
 										</div>

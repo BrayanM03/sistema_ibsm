@@ -448,7 +448,7 @@ function traerEstadoTerreno(id_terreno){
         </div>
 
         <div class="col-12 col-md-6">
-            <label>Abonos</label>
+            <label>Fecha vencimiento</label>
             <input type="date" class="form-field" id="fecha-vencimiento-estado" disabled>
         </div>
 

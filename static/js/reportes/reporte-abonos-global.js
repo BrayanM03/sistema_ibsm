@@ -42,9 +42,9 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
   
   
     cliente_mayus = data.cliente_etiqueta.toUpperCase();
-
+/* 
     let pagado = data.pagado
-    let saldo = data.saldo
+    let saldo = data.saldo */
 
     doc.text("Nombre del titular: ",10, 35);
     doc.text(cliente_mayus,40, 35);
@@ -95,7 +95,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
         { header: 'total', dataKey: 'total' },
       ],
       didDrawPage: (d) => { 
-         alturaPartidas  = d.cursor.y // Calcular altura
+         alturaPartidas  = d.cursor.y // Calcular altura 
     },
     }))
   
