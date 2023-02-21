@@ -72,10 +72,15 @@ function cargarDatosPagina(){
                             flag += 1
                         }
 
-                        const fechaObj = new Date(element.fecha);
-                        const dia = fechaObj.getDate().toString().padStart(2, '0');
-                        const mes = (fechaObj.getMonth() + 1).toString().padStart(2, '0');
-                        const anio = fechaObj.getFullYear();
+                       
+                        const fechaObj = new Date(Date.UTC(
+                            Number(element.fecha.substr(0,4)), 
+                            Number(element.fecha.substr(5,2))-1, 
+                            Number(element.fecha.substr(8,2))
+                          ));
+                        const dia = fechaObj.getUTCDate().toString().padStart(2, '0');
+                        const mes = (fechaObj.getUTCMonth() + 1).toString().padStart(2, '0');
+                        const anio = fechaObj.getUTCFullYear();
                         const fechaFormateada = `${dia}/${mes}/${anio}`;
                         
 

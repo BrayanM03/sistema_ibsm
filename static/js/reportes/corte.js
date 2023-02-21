@@ -2,6 +2,9 @@ function corteSwal(){
     Swal.fire({
         icon: "question",
         didOpen: function(){
+
+
+
             var hoy = new Date();
 
             $("#fecha-corte").val(hoy.getFullYear() + "-" +  ("0" + (hoy.getMonth() + 1)).slice(-2)  + "-" + hoy.getDate());
@@ -49,6 +52,13 @@ function corteSwal(){
                             <option value="range">Rango de fechas</option>
                         </select>
                   </div>
+                  <div class="col-12 col-md-6">
+                        <label>Sucursal</label>
+                        <select id="sucursal" class="form-field mt-1">
+                                <option value="1">Oficina CB</option>
+								<option value="2">Oficina ALCE</option>
+                        </select>
+                  </div>
                   </div>
 
                   <div class="row mt-3 justify-content-center" id="area-fechas">
@@ -81,24 +91,27 @@ function corteSwal(){
 
 function realizarCorte() {
     let tipo_corte = $("#tipo-corte").val();
+    let sucursal = $("#sucursal").val();
     if(tipo_corte == "normal"){
         let fecha = $("#fecha-corte").val();
         data = { 
+            sucursal,
             tipo_corte,
             "fecha": fecha 
         }
-        ruta = "../servidor/reportes/realizar-corte.php?fecha=" + fecha + "&tipo_corte=" + tipo_corte
+        ruta = "../servidor/reportes/realizar-corte.php?fecha=" + fecha + "&tipo_corte=" + tipo_corte  + "&sucursal=" + sucursal
 
     }else{
         let fecha_inicial = $("#fecha-inicial").val();
         let fecha_final = $("#fecha-final").val();
         data = { 
             tipo_corte,
+            sucursal,
             "fecha_inicial": fecha_inicial,
             "fecha_final": fecha_final
         }
 
-        ruta = "../servidor/reportes/realizar-corte.php?fecha_inicial=" + fecha_inicial + "&fecha_final=" + fecha_final + "&tipo_corte=" + tipo_corte
+        ruta = "../servidor/reportes/realizar-corte.php?fecha_inicial=" + fecha_inicial + "&fecha_final=" + fecha_final + "&tipo_corte=" + tipo_corte + "&sucursal=" + sucursal
     }
 
     window.open(ruta, '_blank');

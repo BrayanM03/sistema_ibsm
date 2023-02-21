@@ -23,6 +23,7 @@ $count = 0;
 
 
 $tipo_corte = $_GET["tipo_corte"];
+$sucursal_elegida = $_GET["sucursal"];
 
 if($tipo_corte == "normal"){
     $fecha_corte = $_GET["fecha"];
@@ -223,23 +224,26 @@ if($tipo_corte == "normal"){
                     while ($row2 = array_shift($datos_de_ordenes)) {
                         $cliente_etiqueta = $row2['cliente_etiqueta'];
                         $telefono = $row2["telefono"];
+                        $sucursal_id = $row2["sucursal_id"];
+                        $index = 1;
+                        if ($sucursal_id == $sucursal_elegida) {
+                            $index = $fila + 1;
+                            $indicador = $fila - 1;
+                            $hoja_activa->setCellValue('A' . $index, $id);
+                            $hoja_activa->setCellValue('B' . $index, $cliente_etiqueta);
+                            $hoja_activa->setCellValue('C' . $index, $telefono);
+                            $hoja_activa->setCellValue('D' . $index, $proyecto);
+                            $hoja_activa->setCellValue('E' . $index, $manzana);
+                            $hoja_activa->setCellValue('F' . $index, $lote);
+                            $hoja_activa->setCellValue('G' . $index, $fecha);
+                            $hoja_activa->setCellValue('H' . $index, $hora);
+                            $monto_dado = number_format($monto, 2, '.', ',');
+                            $hoja_activa->setCellValue('I' . $index, "$".$monto_dado);
+                            $hoja_activa->getStyle('A' .$index. ':I' .$index)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->setColor(new Color('6495ed'));
+                            $fila++;
 
-                        $index = $fila + 1;
-                        $indicador = $fila - 1;
-                        $hoja_activa->setCellValue('A' . $index, $id);
-                        $hoja_activa->setCellValue('B' . $index, $cliente_etiqueta);
-                        $hoja_activa->setCellValue('C' . $index, $telefono);
-                        $hoja_activa->setCellValue('D' . $index, $proyecto);
-                        $hoja_activa->setCellValue('E' . $index, $manzana);
-                        $hoja_activa->setCellValue('F' . $index, $lote);
-                        $hoja_activa->setCellValue('G' . $index, $fecha);
-                        $hoja_activa->setCellValue('H' . $index, $hora);
-                        $monto_dado = number_format($monto, 2, '.', ',');
-                        $hoja_activa->setCellValue('I' . $index, "$".$monto_dado);
-                        $hoja_activa->getStyle('A' .$index. ':I' .$index)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->setColor(new Color('6495ed'));
-                        $fila++;
-
-                        $monto_abonado_total += floatval($monto); 
+                            $monto_abonado_total += floatval($monto);
+                        }
                     }
                }else{
 

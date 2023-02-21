@@ -23,7 +23,17 @@ function verDetalleOrden(id){
                 //Setando datos orden
 
                 $("#cliente").text(data.data.cliente_etiqueta);
-                $("#fecha").text(data.data.fecha);
+
+                const fechaObj = new Date(Date.UTC(
+                    Number(data.data.fecha.substr(0,4)), 
+                    Number(data.data.fecha.substr(5,2))-1, 
+                    Number(data.data.fecha.substr(8,2))
+                  ));
+                const diax = fechaObj.getUTCDate().toString().padStart(2, '0');
+                const mesx = (fechaObj.getUTCMonth() + 1).toString().padStart(2, '0');
+                const aniox = fechaObj.getUTCFullYear();
+                const fechaFormatead = `${diax}/${mesx}/${aniox}`;
+                $("#fecha").text(fechaFormatead);
                 $("#direccion").text(data.data.direccion);
                 $("#correo").text(data.data.correo);
 
@@ -124,6 +134,16 @@ function verDetalleOrden(id){
                 precio_total += parseFloat(element.precio);
                 mensualidad_total += parseFloat(element.mensualidad);
 
+                const fechaObj = new Date(Date.UTC(
+                    Number(element.fecha_vencimiento.substr(0,4)), 
+                    Number(element.fecha_vencimiento.substr(5,2))-1, 
+                    Number(element.fecha_vencimiento.substr(8,2))
+                  ));
+                const dia = fechaObj.getUTCDate().toString().padStart(2, '0');
+                const mes = (fechaObj.getUTCMonth() + 1).toString().padStart(2, '0');
+                const anio = fechaObj.getUTCFullYear();
+                const fechaVenFormateada = `${dia}/${mes}/${anio}`;
+
                 if(role == "sales"  || role == "visitor"){
                     $("#body-estatus").append(`
                     <a class="list-group-item list-group-item-action ${clase_lista}" id="list-profile-list">
@@ -148,7 +168,7 @@ function verDetalleOrden(id){
        
                             </div>
                             <div class="col-2"> 
-                            ${element.fecha_vencimiento}
+                            ${fechaVenFormateada}
      
                           </div>
                             <div class="col-1"> 
@@ -187,7 +207,7 @@ function verDetalleOrden(id){
        
                             </div>
                             <div class="col-2"> 
-                            ${element.fecha_vencimiento}
+                            ${fechaVenFormateada}
      
                           </div>
                             <div class="col-1"> 
@@ -269,6 +289,16 @@ function verDetalleOrden(id){
                     let restante = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(el.restante)
                     let total_abonado = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(el.total_abonado)
 
+                    const fechaObj = new Date(Date.UTC(
+                        Number(el.fecha.substr(0,4)), 
+                        Number(el.fecha.substr(5,2))-1, 
+                        Number(el.fecha.substr(8,2))
+                      ));
+                    const dia = fechaObj.getUTCDate().toString().padStart(2, '0');
+                    const mes = (fechaObj.getUTCMonth() + 1).toString().padStart(2, '0');
+                    const anio = fechaObj.getUTCFullYear();
+                    const fechaFormateada = `${dia}/${mes}/${anio}`;
+
                     if(role == 'sales'  || role == 'visitor'){
                         $("#body-abonos").append(`
                         <a class="list-group-item list-group-item-action">
@@ -278,7 +308,7 @@ function verDetalleOrden(id){
                                         ${el.no_abono}
                                     </div>
                                     <div class="col-2">
-                                        ${el.fecha}
+                                        ${fechaFormateada}
                                     </div>
                                     <div class="col-1">
                                         ${total}
@@ -309,7 +339,7 @@ function verDetalleOrden(id){
                                         ${el.no_abono}
                                     </div>
                                     <div class="col-2">
-                                        ${el.fecha}
+                                        ${fechaFormateada}
                                     </div>
                                     <div class="col-1">
                                         ${total}
@@ -376,6 +406,16 @@ function verDetalleOrden(id){
                             let restante = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(el.restante)
                             let total_abonado = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(el.total_abonado)
 
+                            const fechaObj = new Date(Date.UTC(
+                                Number(el.fecha.substr(0,4)), 
+                                Number(el.fecha.substr(5,2))-1, 
+                                Number(el.fecha.substr(8,2))
+                              ));
+                            const dia = fechaObj.getUTCDate().toString().padStart(2, '0');
+                            const mes = (fechaObj.getUTCMonth() + 1).toString().padStart(2, '0');
+                            const anio = fechaObj.getUTCFullYear();
+                            const fechaFormateada = `${dia}/${mes}/${anio}`;
+
                             $("#body-abonos").append(`
                             <a class="list-group-item list-group-item-action ${clase_lista}">
                                     <div class="row">
@@ -384,7 +424,7 @@ function verDetalleOrden(id){
                                             ${el.no_abono}
                                         </div>
                                         <div class="col-2">
-                                            ${el.fecha}
+                                            ${fechaFormateada}
                                         </div>
                                         <div class="col-1">
                                             ${total}
