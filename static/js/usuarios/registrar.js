@@ -5,6 +5,7 @@ function Registrar(){
     let user = document.getElementById("usuario").value;
     let pass = document.getElementById("pass").value;
     let store = document.getElementById("sucursal").value;
+    let proyecto = document.getElementById("project").value;
     let rol = document.getElementById("rol").value;
 
     let validacion = validarDatos(username, lastname, user, pass, store, rol);
@@ -17,6 +18,7 @@ function Registrar(){
         datosForm.append("user", user);
         datosForm.append("pass", pass); 
         datosForm.append("store", store);
+        datosForm.append("project", proyecto);
         datosForm.append("rol", rol);
     
     $.ajax({
@@ -144,5 +146,46 @@ const Toast = Swal.mixin({
       toast.addEventListener('mouseleave', Swal.resumeTimer)
     }
   })
+
+setearProyecto()
+function setearProyecto() {
+    let sucursal = $("#sucursal").val();
+
+    if(sucursal !== null){ 
+      $.ajax({
+        type: "post",
+        url: "../servidor/inventario/traer-datos-en-base-uno.php",
+        data: {"id": sucursal, "tabla": "proyectos", "indicador": "sucursal_id"},
+        dataType: "JSON",
+        success: function (response) {
+          let proyecto = $("#project")
+          if(response.data != null){
+            proyecto.empty()/* .append(`
+            <option value="null">Selecciona una manzana</option>
+            `) */
+
+            response.data.forEach(element => {
+             
+              proyecto.append(`<option value="${element.id}">${element.nombre}</option>`)
+            });
+
+            proyecto.prop("disabled", false)
+            proyecto.css("background-color", "white")
+
+          }else{
+            proyecto.prop("disabled", true)
+            proyecto.css("background-color", "rgb(231,227,227)")
+            proyecto.empty().append(`
+            <option value="null">No proyectos registrados</option>
+            `)
+          }
+          
+        }
+      });
+    }else{
+      proyecto.prop("disabled", true)
+      proyecto.css("background-color", "rgb(231,227,227)")
+    }
+}
   
   

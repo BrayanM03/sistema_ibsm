@@ -11,12 +11,13 @@ if($_POST){
     $user = $_POST['user'];
     $pass = $_POST['pass'];
     $store = $_POST['store'];
+    $project = $_POST['project'];
     $rol = $_POST['rol'];
     $estatus = "Activo";
     $fecha = date("Y-m-d");
     $hash = password_hash($pass, PASSWORD_DEFAULT, [15]);
     $datos = array(
-        $username, $lastname, $rol, $estatus, $fecha, $user, $hash
+        $username, $lastname, $rol, $estatus, $fecha, $user, $hash, $project, $store
     );
 
    
@@ -34,7 +35,9 @@ if($_POST){
                                                         estatus,
                                                         fecha_ingreso,
                                                         usuario,
-                                                        contraseña) VALUES(null,?,?,?,?,?,?,?)");
+                                                        contraseña,
+                                                        proyecto_id,
+                                                        sucursal_id) VALUES(null,?,?,?,?,?,?,?,?,?)");
          $ingresar->execute($datos);
          $ingresar->closeCursor();
          print_r(1);                                                  

@@ -62,11 +62,19 @@ if (empty($_SESSION["id"] || $_SESSION['rol'] !== 'manager')) {
 										</div>
 										<div class="mb-3">
 											<label class="form-label">Sucursal</label>
-											<select name="" class="form-control animate__animated"id="sucursal">
+											<select name="" onchange="setearProyecto()" class="form-control animate__animated"id="sucursal">
 												<option value="1">Oficina CB</option>
 												<option value="2">Oficina ALCE</option>
 											</select>
 										</div>
+
+
+										<div class="mb-3">
+											<label class="form-label">Proyecto</label>
+											<select name="" class="form-control animate__animated" id="project">
+											</select>
+										</div>
+
 										<div class="mb-3">
 											<label class="form-label">Rol</label>
 											<select name="" class="form-control animate__animated"id="rol">
