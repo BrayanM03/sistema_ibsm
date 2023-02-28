@@ -2,6 +2,8 @@
 
 // Incluimos el archivo de conexión a la base de datos
 include '../database/conexion.php';
+date_default_timezone_set('America/Matamoros');
+setlocale(LC_ALL, 'es_MX.UTF-8');
 
 $_post = json_decode(file_get_contents('php://input'),true);
 
@@ -14,13 +16,21 @@ $re->execute([$folio]);
 $total = $re->fetchColumn();
 $re->closeCursor();
 
+
 if ($total > 0) {
     $select = "SELECT * FROM ordenes WHERE id =?";
     $re = $con->prepare($select);
     $re->execute([$folio]);
     while ($rows = $re->fetch()) {
         $id_cliente = $rows["id_cliente"];
+
         $datos_cliente = traerDatoCliente($id_cliente, $con);
+        $fecha_obj = new DateTime($rows["fecha"]);
+        $locale = 'es_ES';
+        $formatter = new IntlDateFormatter($locale, IntlDateFormatter::LONG, IntlDateFormatter::NONE);
+        $formatter->setPattern('d \'de\' MMMM \'del\' y');
+        $fecha_formateada = $formatter->format($fecha_obj);
+        $rows["fecha_formateada"] = $fecha_formateada;
         $rows["datos_cliente"] = $datos_cliente;
 
         $data = $rows;
@@ -107,6 +117,12 @@ function traerDatoCliente($id, $con)
         $resp = $con->prepare($consultar);
         $resp->execute([$id]);
         while ($row = $resp->fetch()) {
+            $fecha_obj = new DateTime($row["fecha_nacimiento"]);
+            $locale = 'es_ES';
+            $formatter = new IntlDateFormatter($locale, IntlDateFormatter::LONG, IntlDateFormatter::NONE);
+            $formatter->setPattern('d \'de\' MMMM \'del\' y');
+            $fecha_formateada = $formatter->format($fecha_obj);
+            $row["fecha_nacimiento_formateada"] = $fecha_formateada;
             $response = $row;
         }
         return $response;

@@ -17,19 +17,9 @@ fetch('../servidor/abonos/traer-datos-abonos.php', {
 
 
     console.log(data);
-    fecha = new Date(data.data.fecha);
-    fecha_nac = new Date(data.data.fecha_nacimiento);
-    const fechaFormateada = fecha.toLocaleDateString('es-ES', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-
-    const fechaNacFormateada = fecha_nac.toLocaleDateString('es-ES', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
+const fechaFormateada = data.data.fecha_formateada;
+const fechaNacFormateada = data.data.datos_cliente.fecha_nacimiento_formateada;
+     
   
 
 logo = data_logo_montealto.replace(/[\s"\\]/gm, "");
