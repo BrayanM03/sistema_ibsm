@@ -3,7 +3,7 @@ function reporteAbonosGlobal(orden_id){
   
     const doc = new jsPDF();
     let fecha = document.getElementById("fecha-descargar").value
-    console.log(fecha);
+   
     
     fetch('../servidor/abonos/traer-abonos-cliente.php', {
       method: 'POST',
@@ -14,7 +14,7 @@ function reporteAbonosGlobal(orden_id){
       })
       .then(response => response.json())
       .then((data) =>{
-
+        console.log(data);
     logo = data_logo_montealto.replace(/[\s"\\]/gm, "");
     logo_cb = logo_letras_abajo.replace(/[\s"\\]/gm, "");
 
@@ -52,6 +52,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
     DatosGenerales = []
     total_neto = 0;
     if(data.abonos != null){
+      penalizacion_sumatoria = 0;
     for (let key in data.abonos) {
         let element1 = data.abonos[key];
         element1.forEach(abono_arreglo => {
@@ -63,6 +64,8 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
             tipo = abono_arreglo.tipo
             mes = abono_arreglo.mes
             no_abono = abono_arreglo.no_abono
+            penalizacion_monto = parseFloat(abono_arreglo.penalizacion_monto)
+            penalizacion_sumatoria += penalizacion_monto
 
             total_neto += parseFloat(total)
            
@@ -100,7 +103,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
     }))
   
     doc.setFontSize(11)
-    penalizacion = parseFloat(data.penalizacion);
+    penalizacion = penalizacion_sumatoria;//parseFloat(data.penalizacion);
     const formateado_total_neto = total_neto.toLocaleString("en");
     const for_penalizacion = penalizacion.toLocaleString("en");
     neto = total_neto + penalizacion

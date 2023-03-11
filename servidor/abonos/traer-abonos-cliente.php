@@ -73,8 +73,9 @@ if ($total > 0) {
                        $mes = $rowx["mes"];
                        $cantidad = $rowx["total"];
                        $tipo = $rowx["tipo"];
+                       $penalizacion_monto = $rowx["penalizacion_monto"];
                        $data["abonos"][$detalle_id][] = array("manzana"=> $manzana, "lote"=> $lote, "no_abono"=> $no_abono,
-                       "mes"=> $mes, "cantidad"=> $cantidad, "tipo"=> $tipo);
+                       "mes"=> $mes, "cantidad"=> $cantidad, "tipo"=> $tipo, "penalizacion_monto"=> $penalizacion_monto);
                    }
                }else{
                 

@@ -57,11 +57,13 @@ function calcularFechaVencimiento($con, $detalle_id, $orden_id){
         $estatus = "Vigente";
     }else if(strtotime($fecha1) < strtotime($fecha2)){
         $estatus = "Vencido";
+    }else if(strtotime($fecha1) == strtotime($fecha2)){
+        $estatus = "Vigente";
     }else{
         $estatus = "Vencido";
       
     }
-
+   
   
 
     $updt = "UPDATE detalle_orden SET estatus = ?, fecha_vencimiento = ? WHERE id = ?";
@@ -126,11 +128,13 @@ if(is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $detal
 
     }else{
 
+        $penalizacion = 'false';
+        $penalizacion_monto = 0.00;
         $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
-        total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year)
-        VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)");
+        total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year, penalizacion, penalizacion_monto)
+        VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
         $insert->execute([$no_abono, $fecha_abono, $monto_abono,
-        $nuevo_restante, $nuevo_pagado, $mes_abono, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year]);
+        $nuevo_restante, $nuevo_pagado, $mes_abono, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year, $penalizacion, $penalizacion_monto]);
         $last_id = $con->lastInsertId();
         array_push($arreglo_folios, $last_id);
         $insert->closeCursor();

@@ -86,10 +86,12 @@ function verTicketAbono(abono_id){
  /*  doc.text("Pagado $" +  data.datos.pagado,129, 76);
   doc.text("Saldo pendiente $" +  data.datos.saldo,129, 82); */
 
-  penalizacion = parseFloat(data.datos.penalizacion);
+  /* penalizacion = parseFloat(data.datos.penalizacion); */
+  let penalizacion = data.datos.datos_abono.penalizacion_monto;
 
   total = parseFloat(total);
   const formateado_total_neto = total.toLocaleString("en");
+  console.log(penalizacion);
   const for_penalizacion = penalizacion.toLocaleString("en");
   neto = total + penalizacion
   const neto_form = neto.toLocaleString("en");

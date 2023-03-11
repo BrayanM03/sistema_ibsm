@@ -282,7 +282,12 @@ if (empty($_SESSION["id"])) {
     <script src="js/abonos/reload.js"></script>
     <script src="js/abonos/nuevo-abono.js"></script>
     <script src="js/abonos/realizar-abono.js"></script>
+    <script src="js/abonos/penalizaciones.js"></script>
+
     <script src="js/reportes/logo-monte-alto.js"></script>
+    <script src="js/reportes/logo-letras-abajo.js"></script>
+    <script src="js/reportes/logo-whatsapp.js"></script>
+    <script src="js/reportes/logo-address.js"></script>
     <script src="js/reportes/logo-cb.js"></script>
     <script src="js/reportes/guardar-ticket-abono.js"></script>
     <script src="js/reportes/ticket-abono-pdf.js"></script>

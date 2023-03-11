@@ -180,7 +180,8 @@ if ($total > 0) {
 
             
                 if ($value["total"] > 0) {
-
+                    $penalizacion = 'false';
+                    $penalizacion_monto = 0.00;
                     $insertar_abono = "INSERT INTO abonos (id, 
                                                             no_abono, 
                                                             fecha,
@@ -193,12 +194,14 @@ if ($total > 0) {
                                                             usuario_id,
                                                             tipo,
                                                             hora,
-                                                            year
+                                                            year,
+                                                            penalizacion,
+                                                            penalizacion_monto
                                                             )
-                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)";
+                                VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
                     $respux = $con->prepare($insertar_abono);
                     $respux->execute([$no_abono, $value["fecha"], $value["total"], $value["restante"], 
-                    $value["total_abonado"], $value["mes"],$last_id, $last_id_detalle_orden, $usuario_id, $value["tipo"],$hora, $value["year"]]);
+                    $value["total_abonado"], $value["mes"],$last_id, $last_id_detalle_orden, $usuario_id, $value["tipo"],$hora, $value["year"], $penalizacion, $penalizacion_monto]);
                     $respux->closeCursor();
 
                     $id_abono = $con->lastInsertId();

@@ -149,12 +149,13 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
             $nuevo_pagado = $pagado + floatval($mensualidad);
             $nuevo_restante = $restante - floatval($mensualidad);
             $no_abono = 0; //$total_abonos_actuales;
-
+            $penalizacion = 'false';
+        $penalizacion_monto = 0.00;
             $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
-        total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year)
-        VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)");
+        total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year, penalizacion, penalizacion_monto)
+        VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
         $insert->execute([$no_abono, $fecha_abono, $mensualidad,
-        $nuevo_restante, $nuevo_pagado, $mes, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year]);
+        $nuevo_restante, $nuevo_pagado, $mes, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year, $penalizacion, $penalizacion_monto]);
         $last_id = $con->lastInsertId();
         array_push($arreglo_folios, $last_id);
         $insert->closeCursor();
@@ -179,12 +180,13 @@ if (is_numeric($orden_id) && is_numeric($detalle_id) && $orden_id !== 0 && $deta
             $nuevo_pagado = $pagado + floatval($diferencia);
             $nuevo_restante = $restante - floatval($diferencia);
             $no_abono = 0;//$total_abonos_actuales;// + 1;
-
+            $penalizacion = 'false';
+            $penalizacion_monto = 0.00;
             $insert = $con->prepare("INSERT INTO abonos(id, no_abono, fecha, total, restante,
-        total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year)
-        VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?)");
+        total_abonado, mes, orden_id, detalle_id, usuario_id, tipo, hora, year, penalizacion, penalizacion_monto)
+        VALUES(null, ?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
         $insert->execute([$no_abono, $fecha_abono, $diferencia,
-        $nuevo_restante, $nuevo_pagado, $mes, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year]);
+        $nuevo_restante, $nuevo_pagado, $mes, $orden_id, $detalle_id, $usuario_id, $tipo_recibido, $hora, $year, $penalizacion, $penalizacion_monto]);
         $last_id = $con->lastInsertId();
         array_push($arreglo_folios, $last_id);
         $insert->closeCursor();

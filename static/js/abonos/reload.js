@@ -68,6 +68,7 @@ function cargarDatosPagina(){
                     $("#tbody-abonos").empty();
                      flag = 0
                     datos_terreno.abonos.forEach(element => {
+                     
                         if(element.tipo == "Abono"){
                             flag += 1
                         }
@@ -102,6 +103,7 @@ function cargarDatosPagina(){
                         </tr>
                             `)
                         }else{
+
                             $("#tbody-abonos").append(`
                             <tr>
                             <td>${element.id}</td>
@@ -115,6 +117,7 @@ function cargarDatosPagina(){
                             <td>
                             <div class="btn btn-danger" onclick="verTicketAbono( ${element.id})"><i class="fa-solid fa-file-pdf"></i></div>
                             <div class="btn btn-warning" onclick="borrarTicketABono( ${element.id})"><i class="fa-solid fa-trash"></i></div>
+                            <div class="btn ${element.penalizacion == 'true' ? 'btn-info':'btn-secondary'}" onclick="penalizacionModal( ${element.id},  ${element.penalizacion})"><i class="fa-solid fa-bomb"></i></div>
                             </td>
                         </tr>
                             `)
