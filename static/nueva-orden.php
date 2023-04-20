@@ -111,7 +111,13 @@ if (empty($_SESSION["id"])) {
    <script src="js/reportes/logo-monte-alto.js"></script>
     <script src="js/reportes/logo-cb.js"></script>
     <script src="js/reportes/plantilla-contrato.js"></script>
-    <script src="js/reportes/guardar-contrato.js"></script>
+    <script src="js/reportes/guardar-contrato.js"></script> 
+
+    <script src="js/reportes/logo-letras-abajo.js"></script>
+    <script src="js/reportes/logo-whatsapp.js"></script>
+    <script src="js/reportes/logo-address.js"></script>
+    <script src="js/reportes/ticket-abono-pdf.js"></script>
+
     <script src="js/reportes/guardar-ticket-abono.js"></script>
   
     <script>

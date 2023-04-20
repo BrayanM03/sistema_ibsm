@@ -106,7 +106,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
     penalizacion = penalizacion_sumatoria;//parseFloat(data.penalizacion);
     const formateado_total_neto = total_neto.toLocaleString("en");
     const for_penalizacion = penalizacion.toLocaleString("en");
-    neto = total_neto + penalizacion
+    neto = parseFloat(total_neto) + parseFloat(penalizacion)
     const neto_form = neto.toLocaleString("en");
     doc.text("Total: $" +  formateado_total_neto ,149, alturaPartidas + 6);
     doc.text("Penalizacion: $" +  for_penalizacion,149,alturaPartidas + 12);
