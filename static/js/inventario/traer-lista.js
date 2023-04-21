@@ -15,6 +15,7 @@ function inicializarDataTableInventario() {
     let sucursal = $('#sucursal').val();
     let proyecto = $("#proyecto").val();
     let manzana = $("#manzana").val();
+    const role = $('#role').attr("role");
    
     tabla = $('#example').DataTable({
         processing: true,
@@ -90,14 +91,26 @@ function inicializarDataTableInventario() {
            },
 
            { data:null, title:'Config', render: (row)=>{
-            return `
-            <div class='row'>
-            <div class='col-12 col-md-12'>
-                <div class="btn btn-primary" onclick="editarTerreno(${row[0]})"><i class="fa-solid fa-edit"></i></div>
-                <div class="btn btn-warning" onclick="eliminarTerreno(${row[0]})"><i class="fa-solid fa-trash"></i></div>
-            </div>
-        </div>
-            `;
+            if(role == 'sales' || role == 'visitor'){
+              return `
+              <div class='row'>
+              <div class='col-12 col-md-12'>
+                  <div class="btn btn-primary" onclick="editarTerreno(${row[0]})"><i class="fa-solid fa-edit"></i></div>
+             
+              </div>
+          </div>
+              `;
+            }else{
+              return `
+              <div class='row'>
+              <div class='col-12 col-md-12'>
+                  <div class="btn btn-primary" onclick="editarTerreno(${row[0]})"><i class="fa-solid fa-edit"></i></div>
+                  <div class="btn btn-warning" onclick="eliminarTerreno(${row[0]})"><i class="fa-solid fa-trash"></i></div>
+              </div>
+          </div>
+              `;
+            }
+            
           }}
             /* { data:null, title:'Opciones', render: function(row){
                 return `

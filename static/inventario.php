@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor' || $_SESSION['rol'] == 'sales') {
+if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor') {
     header("Location:login.php");
 } ?>
 <!DOCTYPE html>
@@ -52,7 +52,14 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor' || $_SESSION['rol'] 
                             
                         </div>
                         <div class="col-12 col-md-6 text-end">
+                            <?php
+                            //if (isset($_SESSION["id"]) && $_SESSION['rol'] == 'manager') {
+                                
+                            ?>
                             <a href="registrar-terreno.php"><div class="btn btn-success">Agregar nuevo</div></a>
+                            <?php
+                           // }
+                            ?>
                         </div>
                     </div>
 

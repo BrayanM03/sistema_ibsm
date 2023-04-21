@@ -76,13 +76,16 @@ if (empty($_SESSION["id"])) {
                         <div class="col-12 col-md-6">
                             <h1 class="h3 mb-3">Registro de ventas realizadas</h1>
                         </div>
+                        <div class="col-3">
+                            <div class="btn btn-success" onclick="corteSwal()">Descargar corte</div>
+                        </div>
                         <!-- <div class="col-12 col-md-6 text-end">
                             <a href="agregar-cliente.php"><div class="btn btn-success">Agregar nuevo</div></a>
                         </div> -->
                     </div>
 
 
-
+                    
                     <div class="row">
                         <div class="col-12">
                             <div class="card">
@@ -208,6 +211,7 @@ if (empty($_SESSION["id"])) {
     <script src="js/historial/documentos.js"></script>
     <script src="js/reportes/ticket-abono-pdf.js"></script>
     <script src="js/reportes/reporte-abonos-global.js"></script>
+    <script src="js/reportes/corte.js"></script>
 
 
     <script>

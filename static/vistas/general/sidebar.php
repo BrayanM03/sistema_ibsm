@@ -114,6 +114,22 @@ if ($rol != "visitor") {
             </li>
 
             <?php
+            }else if($rol == "sales"){
+                ?>
+                <li class="sidebar-header">
+                    Inventario
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link" href="registrar-terreno.php">
+                        <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">Registrar terreno</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link" href="inventario.php">
+                        <i class="align-middle" data-feather="plus-circle"></i> <span class="align-middle">Inventario</span>
+                    </a>
+                </li>
+                <?php
             }
     ?>
 
