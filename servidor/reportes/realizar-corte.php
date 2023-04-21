@@ -49,7 +49,13 @@ if($tipo_corte == "normal"){
             
             $spreadsheet->setActiveSheetIndex(0);
             $hoja_activa = $spreadsheet->getActiveSheet();
-            $hoja_activa->setTitle("Reporte de vencidos " . $fecha);
+            if($tipo_corte == "normal"){
+
+                $hoja_activa->setTitle("Reporte de corte " . $fecha_corte);
+            }else{
+                $hoja_activa->setTitle("Reporte de corte del " . $fecha_inicial . " al " . $fecha_final);
+
+            }
 
             //$categoria = 'computadorascat';
 
@@ -63,7 +69,11 @@ if($tipo_corte == "normal"){
            //Combinar y centrar
            $hoja_activa->mergeCells("A1:B1");
            $hoja_activa->mergeCells("C1:H1");
-           $hoja_activa->setCellValue('C1', 'Reporte de corte ' . $fecha);
+            if($tipo_corte == "normal") {
+                $hoja_activa->setCellValue('C1', 'Reporte de corte: '. $fecha_corte);
+            }else{
+                $hoja_activa->setCellValue('C1', 'Reporte de corte: '. $fecha_inicial . " al " . $fecha_final);
+            }
            $hoja_activa->getStyle('C1')->getFont()->setBold(true);
            $hoja_activa->getStyle('C1')->getFont()->setSize(16);
            $hoja_activa->getRowDimension('1')->setRowHeight(50);
@@ -282,7 +292,13 @@ if($tipo_corte == "normal"){
         
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="Reporte de '.$fecha .'.xlsx"');
+        if($tipo_corte == "normal"){
+
+            header('Content-Disposition: attachment;filename="Reporte de '.$fecha_corte .'.xlsx"');
+        }else{
+            header('Content-Disposition: attachment;filename="Reporte de '.$fecha_inicial.'-'. $fecha_final .'.xlsx"');
+
+        }
         header('Cache-Control: max-age=0');
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
