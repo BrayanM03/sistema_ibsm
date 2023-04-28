@@ -1,4 +1,5 @@
 function guardarContrato(detalle_id, orden_id, cliente_correo, cliente_nombre,cliente_id){
+
     // Landscape export, 2×4 inches
     const doc = new jsPDF();
       
@@ -14,7 +15,6 @@ function guardarContrato(detalle_id, orden_id, cliente_correo, cliente_nombre,cl
       .then((data) =>{
     
     
-        console.log(data);
         const fechaFormateada = data.data.fecha_formateada;
         const fechaNacFormateada = data.data.fecha_nacimiento_formateada;
       
@@ -60,7 +60,6 @@ Continúa declarando "EL VENDEDOR" que le fue conferido Poder para pleitos y cob
   let detalle_orden = data.data.detalle_orden[0];
   let myConverter = new Converter();
   let area_letras = myConverter.convertToText(detalle_orden.area);
-  console.log(area_letras);
   
   
   let tercera_declaracion = `TERCERA:
@@ -114,7 +113,7 @@ abonos.forEach(element => {
   if(element.tipo == "Enganche"){
     let monto_abono = parseFloat(element.total)
     total_enganche += monto_abono
-    console.log(total_enganche);
+
   }
 })
 }else{
@@ -273,7 +272,7 @@ doc.addImage(logo_cb, "JPEG", 85, 275, 40, 13);
     var blob = doc.output('blob');
     var formData = new FormData();
     formData.append('pdf', blob);
-    formData.append('cliente', cliente);
+    formData.append('cliente', cliente_id);
     formData.append('detalle_id', detalle_id)
     
     $.ajax({
@@ -284,7 +283,6 @@ doc.addImage(logo_cb, "JPEG", 85, 275, 40, 13);
       processData: false,
                     contentType: false,
       success: function(response) {
-        console.log('Archivo guardado en el servidor');
 
         $.ajax({
             type: "POST",
@@ -317,8 +315,7 @@ doc.addImage(logo_cb, "JPEG", 85, 275, 40, 13);
     
     }
     
-    /* 
-    console.log(doc.getFontList()); */
+   
     
     
     

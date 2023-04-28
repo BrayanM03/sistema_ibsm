@@ -258,6 +258,7 @@ function verDetalleOrden(id){
                         </div>
                         <div class="col-2">
                           <div class="btn btn-danger" onclick="verContrato( ${element.id},${element.orden_id})"><i class="fa-solid fa-file-pdf"></i></div>
+                          <div class="btn btn-info" onclick="EnviarContrato( ${element.id}, ${data.data.id_cliente}, ${id})"><i class="fa-solid fa-envelope"></i></div>
                         </div>
                 </div>
    

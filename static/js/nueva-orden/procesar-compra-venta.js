@@ -65,7 +65,7 @@ function realizarCompraVenta(){
 
                             });
 
-                            console.log(response.abonos);
+                         
                             if(response.abonos.length > 0){
                                 response.abonos.forEach(element => {
                                     guardarTicketAbono(element)

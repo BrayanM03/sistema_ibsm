@@ -215,6 +215,8 @@ if (empty($_SESSION["id"])) {
     <script src="js/reportes/reporte-abonos-global.js"></script>
     <script src="js/reportes/corte.js"></script>
     <script src="js/historial/enviar-correo.js"></script>
+    <script src="js/reportes/guardar-contrato.js"></script>
+    <script src="js/reportes/guardar-ticket-abono.js"></script>
 
 
     <script>
