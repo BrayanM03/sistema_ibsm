@@ -114,7 +114,7 @@ if ($rol != "visitor") {
             </li>
 
             <?php
-            }else if($rol == "sales"){
+            } elseif($rol == "sales") {
                 ?>
                 <li class="sidebar-header">
                     Inventario
@@ -143,14 +143,17 @@ if ($rol != "visitor") {
                 </a>
             </li>
 
-            
+            <?php
+            if($rol == "manager") {      
+        ?>
             <li class="sidebar-item">
                 <a class="sidebar-link" href="usuarios.php">
                     <i class="align-middle" data-feather="user"></i> <span class="align-middle">Usuarios</span>
                 </a>
             </li>
             <?php
-}
+            }
+            }
             ?>
 <!-- 
             <li class="sidebar-item">

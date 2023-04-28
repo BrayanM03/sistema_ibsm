@@ -92,7 +92,7 @@ function guardarTicketAbono(abono_id){
   
     total = parseFloat(total);
     const formateado_total_neto = total.toLocaleString("en");
-    console.log(penalizacion);
+ 
     const for_penalizacion = penalizacion.toLocaleString("en");
     neto = parseFloat(total) + parseFloat(penalizacion)
     const neto_form = neto.toLocaleString("en");
@@ -157,12 +157,12 @@ function guardarTicketAbono(abono_id){
     doc.text("Neto $" +  neto_form,129, 220);
   
   
-    var string = doc.output('datauristring');
+    /* var string = doc.output('datauristring');
     var embed = "<embed width='100%' height='100%' src='" + string + "'/>"
   var x = window.open();
   x.document.open();
   x.document.write(embed);
-  x.document.close();
+  x.document.close(); */
 
   var blob = doc.output('blob');
     var formData = new FormData();
@@ -179,6 +179,7 @@ function guardarTicketAbono(abono_id){
       processData: false,
                     contentType: false,
       success: function(response) {
+        console.log(response)
         console.log('Archivo guardado en el servidor');
 
         $.ajax({

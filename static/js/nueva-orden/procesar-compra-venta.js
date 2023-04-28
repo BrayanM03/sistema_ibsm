@@ -47,6 +47,8 @@ function realizarCompraVenta(){
                                 guardarContrato(element.id,element.orden_id, response.datos_cliente.correo, response.datos_cliente.nombre, cliente)
 
                                 $("#detalles-de-orden").append(`
+                                <h3>Venta realiza</h3>
+                                Comprobantes enviados
                                 <a href="#" class="list-group-item list-group-item-action">
 
                                     <div class="row">
@@ -66,7 +68,6 @@ function realizarCompraVenta(){
                             console.log(response.abonos);
                             if(response.abonos.length > 0){
                                 response.abonos.forEach(element => {
-                                  
                                     guardarTicketAbono(element)
                                 });
                             }

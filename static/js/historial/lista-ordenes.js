@@ -6,8 +6,7 @@ function inicializarDataTableHistorial() {
   let user_sucursal = $("#sucursal").val();
   let user_project = $("#proyecto").val();
 
-  console.log(user_sucursal);
-  console.log(user_project);
+
     tabla = $('#example').DataTable({
         processing: true,
         serverSide: true,

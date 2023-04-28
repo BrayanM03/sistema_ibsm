@@ -191,6 +191,8 @@ if (empty($_SESSION["id"])) {
 
     <script src="https://unpkg.com/jspdf-autotable@3.5.22/dist/jspdf.plugin.autotable.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
     <script src="./js/abonos/bootstrap-select.min.js"></script>
 
     <!-- Mis scripts -->
@@ -212,6 +214,7 @@ if (empty($_SESSION["id"])) {
     <script src="js/reportes/ticket-abono-pdf.js"></script>
     <script src="js/reportes/reporte-abonos-global.js"></script>
     <script src="js/reportes/corte.js"></script>
+    <script src="js/historial/enviar-correo.js"></script>
 
 
     <script>

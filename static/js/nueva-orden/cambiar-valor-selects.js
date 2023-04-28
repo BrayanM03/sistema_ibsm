@@ -6,7 +6,6 @@ let user_rol = localStorage.getItem('rol');
 
 $("#proyecto").val(user_project)
 
-console.log(user_sucursal, user_project, user_rol);
 // Obtener los elementos de los dos select
 const proyecto_select = document.getElementById('proyecto');
 const manzana_select = document.getElementById('manzana');
@@ -45,7 +44,7 @@ function updateSecondSelect() {
       <option value="${element.no_manzana}">Manzana ${element.no_manzana}</option>
       `
     });
-    console.log("Llegue aqui");
+   
     manzana_select.disabled = false
     manzana_select.style.backgroundColor= 'white'
 

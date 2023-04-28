@@ -30,13 +30,13 @@ if($total > 0){
 
 
     $mensaje = array("mensaje"=> "Si existe este cliente", "data"=>$data, "related"=> $related);
-    
-    if($related == true) {
+    $related = boolval($related);
+   
+    if($related == 1) {
 
         foreach ($tablas_relacionadas as $key => $value) {
             $nombre_tabla_relacionada = $value["nombre"];
             $data_relacionada = array();
-
             $query = "SELECT COUNT(*) FROM $nombre_tabla_relacionada WHERE id_usuario = ?";
             $consultar = $con->prepare($query);
             $consultar->execute([$id_cliente]);
@@ -54,7 +54,7 @@ if($total > 0){
             }else{
                 $mensaje[$nombre_tabla_relacionada] = "Sin registros";
             }
-
+          
             $consultar->closeCursor();
            
         }

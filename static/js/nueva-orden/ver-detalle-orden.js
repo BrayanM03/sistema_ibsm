@@ -320,11 +320,12 @@ function verDetalleOrden(id){
                                         ${total_abonado}
         
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-1">
                                      ${el.mes}
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-3">
                                     <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                                    <div class="btn btn-info" onclick="EnviarTicketAbono( ${el.id}, ${data.data.id_cliente})"><i class="fa-solid fa-envelope"></i></div>
                                     </div>
                                 </div>
         
@@ -351,13 +352,13 @@ function verDetalleOrden(id){
                                         ${total_abonado}
         
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-1">
                                      ${el.mes}
                                     </div>
-                                    <div class="col-2">
+                                    <div class="col-3">
                                     <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                                    <div class="btn btn-info" onclick="EnviarTicketAbono( ${el.id}, ${data.data.id_cliente})"><i class="fa-solid fa-envelope"></i></div>
                                     <div class="btn btn-warning" onclick="eliminarAbono(${el.id}, ${id})"><i class="fa-solid fa-trash"></i></div>
-                                   
                                     </div>
                                 </div>
         
@@ -415,37 +416,75 @@ function verDetalleOrden(id){
                             const mes = (fechaObj.getUTCMonth() + 1).toString().padStart(2, '0');
                             const anio = fechaObj.getUTCFullYear();
                             const fechaFormateada = `${dia}/${mes}/${anio}`;
-
-                            $("#body-abonos").append(`
-                            <a class="list-group-item list-group-item-action ${clase_lista}">
-                                    <div class="row">
-    
-                                        <div class="col-1">
-                                            ${el.no_abono}
+                            if(role == 'sales'  || role == 'visitor'){
+                                $("#body-abonos").append(`
+                                <a class="list-group-item list-group-item-action ${clase_lista}">
+                                        <div class="row">
+        
+                                            <div class="col-1">
+                                                ${el.no_abono}
+                                            </div>
+                                            <div class="col-2">
+                                                ${fechaFormateada}
+                                            </div>
+                                            <div class="col-1">
+                                                ${total}
+                                            </div>
+                                            <div class="col-2">
+                                                ${restante}
+                                            </div>
+                                            <div class="col-2">
+                                                ${total_abonado}
+        
+                                            </div>
+                                            <div class="col-1">
+                                             ${el.mes}
+                                            </div>
+                                            <div class="col-3">
+                                            <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                                            <div class="btn btn-info" onclick="EnviarTicketAbono( ${el.id}, ${data.data.id_cliente})"><i class="fa-solid fa-envelope"></i></div>
+                                           
+                                            </div>
                                         </div>
-                                        <div class="col-2">
-                                            ${fechaFormateada}
+        
+                                    </a>
+                                    `);
+                            }else{
+                                $("#body-abonos").append(`
+                                <a class="list-group-item list-group-item-action ${clase_lista}">
+                                        <div class="row">
+        
+                                            <div class="col-1">
+                                                ${el.no_abono}
+                                            </div>
+                                            <div class="col-2">
+                                                ${fechaFormateada}
+                                            </div>
+                                            <div class="col-1">
+                                                ${total}
+                                            </div>
+                                            <div class="col-2">
+                                                ${restante}
+                                            </div>
+                                            <div class="col-2">
+                                                ${total_abonado}
+        
+                                            </div>
+                                            <div class="col-1">
+                                             ${el.mes}
+                                            </div>
+                                            <div class="col-3">
+                                            <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
+                                            <div class="btn btn-info" onclick="EnviarTicketAbono( ${el.id}, ${data.data.id_cliente})"><i class="fa-solid fa-envelope"></i></div>
+                                            <div class="btn btn-warning" onclick="eliminarAbono(${el.id}, ${id})"><i class="fa-solid fa-trash"></i></div>
+                                           
+                                            </div>
                                         </div>
-                                        <div class="col-1">
-                                            ${total}
-                                        </div>
-                                        <div class="col-2">
-                                            ${restante}
-                                        </div>
-                                        <div class="col-2">
-                                            ${total_abonado}
-    
-                                        </div>
-                                        <div class="col-2">
-                                         ${el.mes}
-                                        </div>
-                                        <div class="col-2">
-                                        <div class="btn btn-danger" onclick="verTicketAbono( ${el.id})"><i class="fa-solid fa-file-pdf"></i></div>
-                                        </div>
-                                    </div>
-    
-                                </a>
-                                `);
+        
+                                    </a>
+                                    `);
+                            }
+                          
                         })
 
                         let total =    parseFloat(elemento.precio)
