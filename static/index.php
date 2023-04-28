@@ -1,0 +1,673 @@
+<?php
+session_start();
+
+if (empty($_SESSION["id"])) {
+	header("Location:login.php");
+}else{
+	$rol =$_SESSION["rol"];
+	if($rol == "sales"){
+   header("Location:nueva-orden.php");
+
+   }else if($rol == "storage"){
+	   header("Location:registrar-terreno.php");
+
+   }
+}
+
+if(!isset($_SESSION)) 
+	{ 
+		session_start(); 
+	} 
+	include './../servidor/database/conexion.php';
+	date_default_timezone_set('America/Matamoros');
+
+	$year = date('Y');
+	$mes = date('m');
+	$fecha = date('Y-m-d');
+	//Terrenos totales
+	$select_count = "SELECT COUNT(*) FROM terrenos";
+	$res = $con->prepare($select_count);
+	$res->execute();
+	$total_terrenos = $res->fetchColumn();
+	$res->closeCursor();
+
+	//Terrenos vendidos
+	$select_count = "SELECT COUNT(*) FROM terrenos WHERE estatus = 'Pagando' OR estatus = 'Pagado'";
+	$res = $con->prepare($select_count);
+	$res->execute();
+	$total_terrenos_vendidos = $res->fetchColumn();
+	$res->closeCursor();
+
+	//Terrenos pagados
+	$select_count = "SELECT COUNT(*) FROM terrenos WHERE estatus = 'Pagado'";
+	$res = $con->prepare($select_count);
+	$res->execute();
+	$total_terrenos_pagados = $res->fetchColumn();
+	$res->closeCursor();
+
+	//Terrenos pendientes
+	$select_count = "SELECT COUNT(*) FROM terrenos WHERE estatus = 'Pagando'";
+	$res = $con->prepare($select_count);
+	$res->execute();
+	$total_terrenos_pendientes = $res->fetchColumn();
+	$res->closeCursor();
+
+	//Total de terrenos disponibles
+	$select_count = "SELECT COUNT(*) FROM terrenos WHERE estatus = 'Disponible'";
+	$res = $con->prepare($select_count);
+	$res->execute();
+	$total_terrenos_disponibles = $res->fetchColumn();
+	$res->closeCursor();
+
+	//Total de clientes
+	$select_count = "SELECT COUNT(*) FROM clientes";
+	$res = $con->prepare($select_count);
+	$res->execute();
+	$total_clientes = $res->fetchColumn();
+	$res->closeCursor();
+
+	//Abonos del mes
+	$select_count = "SELECT COUNT(*) FROM abonos WHERE MONTH(fecha) = ?  AND YEAR(fecha) = ?";
+	$res = $con->prepare($select_count);
+	$res->execute([$mes, $year]);
+	$total_abonos_mes = $res->fetchColumn();
+	$res->closeCursor();
+
+	if($total_abonos_mes > 0){
+		$select_count = "SELECT SUM(total) FROM abonos WHERE MONTH(fecha) = ?  AND YEAR(fecha) = ?";
+		$res = $con->prepare($select_count);
+		$res->execute([$mes, $year]);
+		$abonado_este_mes= $res->fetchColumn();
+		$res->closeCursor();
+		$abonado_este_mes = number_format($abonado_este_mes, 2);
+
+
+	}else{
+		$abonado_este_mes = 0.00;
+		$abonado_este_mes = number_format($abonado_este_mes, 2);
+	}
+	
+
+	//Clientes con atrasos
+
+	$select_count = "SELECT COUNT(*) FROM detalle_orden WHERE restante != 0 AND fecha_vencimiento <= ?";
+    $res = $con->prepare($select_count);
+    $res->execute([$fecha]);
+    $total_atrasos = $res->fetchColumn();
+    $res->closeCursor();
+	
+?>
+<!DOCTYPE html> 
+<html lang="es">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Responsive Admin &amp; Dashboard Template based on Bootstrap 5">
+	<meta name="author" content="AdminKit">
+	<meta name="keywords" content="adminkit, bootstrap, bootstrap 5, admin, dashboard, template, responsive, css, sass, html, theme, front-end, ui kit, web">
+
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link rel="shortcut icon" href="img/icons/icon-48x48.png" />
+
+	<link rel="canonical" href="https://demo-basic.adminkit.io/" />
+
+	<title>Inicio | ERP manager</title>
+
+	<link href="css/app.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="./css/form-field.css">
+
+</head>
+
+<body>
+	<div class="wrapper">
+	<?php
+		include "vistas/general/sidebar.php"
+		?>
+		<div class="main">
+		<?php
+		include "vistas/general/navbar.php"
+		?>
+
+			<main class="content">
+				<div class="container-fluid p-0">
+
+				<div class="row">
+					<div class="col-5 justify-content-between">
+					<h1 class="h3 mb-3"><strong>Analiticas</strong> panel</h1>
+					</div>
+					<div class="col-3">
+						<div class="btn btn-success" onclick="corteSwal()">Descargar corte</div>
+					</div>
+				</div>
+					
+
+					<div class="row">
+						<div class="col-xl-6 col-xxl-5 d-flex">
+							<div class="w-100">
+								<div class="row">
+									<div class="col-sm-6">
+										<div class="card">
+											<div class="card-body">
+												<div class="row">
+													<div class="col mt-0">
+														<h5 class="card-title">Terrenos vendidos</h5>
+													</div>
+
+													<div class="col-auto">
+														<div class="stat text-primary">
+															<i class="align-middle" data-feather="home"></i>
+														</div>
+													</div>
+												</div>
+												<h1 class="mt-1 mb-3"><?php echo $total_terrenos_vendidos . '/' . $total_terrenos?></h1>
+												<div class="mb-0">
+													<span class="text-warning"> <i class="mdi mdi-arrow-bottom-right"></i><?php echo $total_terrenos_pendientes?> </span>
+													<span class="text-muted">Terrenos pagando</span><br>
+
+													<span class="text-primary"> <i class="mdi mdi-arrow-bottom-right"></i><?php echo $total_terrenos_disponibles?> </span>
+													<span class="text-muted">Terrenos disponibles</span><br>
+
+													<span class="text-success"> <i class="mdi mdi-arrow-bottom-right"></i><?php echo $total_terrenos_pagados?>  </span>
+													<span class="text-muted">Terrenos pagados</span><br>
+												</div>
+											</div>
+										</div>
+										<div class="card">
+											<div class="card-body">
+												<div class="row">
+													<div class="col mt-0">
+														<h5 class="card-title">Clientes</h5>
+													</div>
+
+													<div class="col-auto">
+														<div class="stat text-primary">
+															<i class="align-middle" data-feather="users"></i>
+														</div>
+													</div>
+												</div>
+												<h1 class="mt-1 mb-3"><?php echo $total_clientes ?></h1>
+												
+											</div>
+										</div>
+									</div>
+									<div class="col-sm-6">
+										<div class="card">
+											<div class="card-body">
+												<div class="row">
+													<div class="col mt-0">
+														<h5 class="card-title">Abonado este mes</h5>
+													</div>
+
+													<div class="col-auto">
+														<div class="stat text-primary">
+															<i class="align-middle" data-feather="dollar-sign"></i>
+														</div>
+													</div>
+												</div>
+												<h1 class="mt-1 mb-3"><?php echo "$".$abonado_este_mes ?></h1>
+												<div class="mb-0">
+													<span class="text-success"> <i class="mdi mdi-arrow-bottom-right"></i><?php echo $total_abonos_mes ?> </span>
+													<span class="text-muted">Abonos realizados</span>
+												</div>
+											</div>
+										</div>
+										<div class="card">
+											<div class="card-body">
+												<div class="row">
+													<div class="col mt-0">
+														<h5 class="card-title">Mensualidad vencidas</h5>
+													</div>
+
+													<div class="col-auto">
+														<div class="stat text-primary">
+															<i class="align-middle" data-feather="watch"></i>
+														</div>
+													</div>
+												</div>
+												<h1 class="mt-1 mb-3"><?php echo $total_atrasos ?></h1>
+												<div class="mb-0">
+													<a class="text-success" href="../servidor/reportes/excel-vencidos.php"> <i class="mdi mdi-arrow-bottom-right"></i>Descargar reporte </a>
+													<!-- <span class="text-muted">Since last week</span> -->
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-xl-6 col-xxl-7">
+							<div class="card flex-fill w-100">
+								<div class="card-header">
+
+									<h5 class="card-title mb-0">Ventas por mes</h5>
+								</div>
+								<div class="card-body py-3">
+									<div class="chart chart-sm">
+										<canvas id="chartjs-dashboard-line"></canvas>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+<!-- 
+					<div class="row">
+						<div class="col-12 col-md-6 col-xxl-3 d-flex order-2 order-xxl-3">
+							<div class="card flex-fill w-100">
+								<div class="card-header">
+
+									<h5 class="card-title mb-0">Browser Usage</h5>
+								</div>
+								<div class="card-body d-flex">
+									<div class="align-self-center w-100">
+										<div class="py-3">
+											<div class="chart chart-xs">
+												<canvas id="chartjs-dashboard-pie"></canvas>
+											</div>
+										</div>
+
+										<table class="table mb-0">
+											<tbody>
+												<tr>
+													<td>Chrome</td>
+													<td class="text-end">4306</td>
+												</tr>
+												<tr>
+													<td>Firefox</td>
+													<td class="text-end">3801</td>
+												</tr>
+												<tr>
+													<td>IE</td>
+													<td class="text-end">1689</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-12 col-md-12 col-xxl-6 d-flex order-3 order-xxl-2">
+							<div class="card flex-fill w-100">
+								<div class="card-header">
+
+									<h5 class="card-title mb-0">Real-Time</h5>
+								</div>
+								<div class="card-body px-4">
+									<div id="world_map" style="height:350px;"></div>
+								</div>
+							</div>
+						</div>
+						<div class="col-12 col-md-6 col-xxl-3 d-flex order-1 order-xxl-1">
+							<div class="card flex-fill">
+								<div class="card-header">
+
+									<h5 class="card-title mb-0">Calendar</h5>
+								</div>
+								<div class="card-body d-flex">
+									<div class="align-self-center w-100">
+										<div class="chart">
+											<div id="datetimepicker-dashboard"></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div> -->
+
+					<div class="row">
+						<div class="col-12 col-lg-12 col-xxl-12 d-flex">
+							<div class="card flex-fill">
+								<div class="card-header">
+
+									<h5 class="card-title mb-0">Ultimos abonos</h5>
+								</div>
+								<table class="table table-hover my-0">
+									<thead>
+										<tr>
+											<th>Cliente</th>
+											<th class="d-none d-xl-table-cell">Fecha</th>
+											<th class="d-none d-md-table-cell">Proyecto</th>
+											<th class="d-none d-md-table-cell">Manzana</th>
+											<th class="d-none d-md-table-cell">lote</th>
+											<th class="d-none d-md-table-cell">Abonado</th>
+											<th class="d-none d-md-table-cell">Vendedor</th>
+										</tr>
+									</thead>
+									<tbody>
+										<?php
+
+										if ($total_abonos_mes > 0) {
+									
+											$select_abonos = "SELECT * FROM abonos WHERE MONTH(fecha) = ?  AND YEAR(fecha) = ?";
+											$resk = $con->prepare($select_abonos);
+											$resk->execute([$mes, $year]);
+											
+											while ($row = $resk->fetch()) {
+												$orden_id = $row['orden_id'];
+												$detalle_id = $row['detalle_id']; 
+												$fecha_abono = $row['fecha'];
+												$monto_abono = $row['total'];
+											
+												$select_abonos = "SELECT * FROM ordenes WHERE id = ?";
+												$resh = $con->prepare($select_abonos);
+												$resh->execute([$orden_id]);
+												while ($rown = $resh->fetch()) {
+													$cliente_etiqueta = $rown["cliente_etiqueta"];
+												}
+												$resh->closeCursor();
+
+												$select_detalle = "SELECT * FROM detalle_orden WHERE id = ?";
+												$reshf = $con->prepare($select_detalle);
+												$reshf->execute([$detalle_id]);
+												while ($rowm = $reshf->fetch()) {
+													$proyecto = $rowm["proyecto"];
+													$manzana = $rowm["manzana"];
+													$lote = $rowm["lote"];
+													$usuario_id = $rowm["usuario_id"];
+													
+													$select_user = "SELECT * FROM usuarios WHERE id = ?";
+													$rx = $con->prepare($select_user);
+													$rx->execute([$usuario_id]);
+													while ($fil = $rx->fetch()) {
+														$vendedor = $fil["nombre"] . " " . $fil["apellido"];
+													}
+													$rx->closeCursor();
+													
+													
+												}
+												$reshf->closeCursor();
+												
+
+												echo "
+												
+												<tr>
+											<td>$cliente_etiqueta</td>
+											<td class='d-none d-xl-table-cell'>$fecha_abono</td>
+											<td class='d-none d-md-table-cell'>$proyecto</td>
+											<td class='d-none d-md-table-cell'>$manzana</td>
+											<td class='d-none d-md-table-cell'>$lote</td>
+											<td class='d-md-table-cell'>$monto_abono</td>
+											<td class='d-none d-md-table-cell'>$vendedor</td>
+										</tr>
+												";
+
+											}
+											$resk->closeCursor();
+										}else{
+
+											echo "
+												
+											<tr colspan='7'>
+												<td class='text-center'>No hay abonos realizados</td>
+											</tr>
+												";
+
+										}
+
+										?>
+										
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</main>
+
+			<?php
+        include "vistas/general/footer.php"
+        ?>
+		</div>
+	</div>
+
+	<script src="js/app.js"></script>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function() {
+			var ctx = document.getElementById("chartjs-dashboard-line").getContext("2d");
+			var gradient = ctx.createLinearGradient(0, 0, 0, 225);
+			gradient.addColorStop(0, "rgba(215, 227, 244, 1)");
+			gradient.addColorStop(1, "rgba(215, 227, 244, 0)");
+			// Line chart
+
+			$.ajax({
+				type: "POST",
+				url: "../servidor/panel/terrenos-vendidos-pormes.php",
+				data: "data",
+				dataType: "JSON",
+				success: function (response) {
+					new Chart(document.getElementById("chartjs-dashboard-line"), {
+				type: "line",
+				data: {
+					labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+					datasets: [{
+						label: "Total:",
+						fill: true,
+						backgroundColor: gradient,
+						borderColor: window.theme.primary,
+						data: [
+							parseInt(response.Enero),
+							parseInt(response.Febrero),
+							parseInt(response.Marzo),
+							parseInt(response.Abril),
+							parseInt(response.Mayo),
+							parseInt(response.Junio),
+							parseInt(response.Julio),
+							parseInt(response.Agosto),
+							parseInt(response.Septiembre),
+							parseInt(response.Octubre),
+							parseInt(response.Noviembre),
+							parseInt(response.Diciembre)
+						]
+					}]
+				},
+				options: {
+					maintainAspectRatio: false,
+					legend: {
+						display: false
+					},
+					tooltips: {
+						intersect: false
+					},
+					hover: {
+						intersect: true
+					},
+					plugins: {
+						filler: {
+							propagate: false
+						}
+					},
+					scales: {
+						xAxes: [{
+							reverse: true,
+							gridLines: {
+								color: "rgba(0,0,0,0.0)"
+							}
+						}],
+						yAxes: [{
+							ticks: {
+								stepSize: 1000
+							},
+							display: true,
+							borderDash: [3, 3],
+							gridLines: {
+								color: "rgba(0,0,0,0.0)"
+							}
+						}]
+					}
+				}
+			});
+				}
+			});
+
+			
+		});
+	</script>
+	<script>
+		/* document.addEventListener("DOMContentLoaded", function() {
+			// Pie chart
+			new Chart(document.getElementById("chartjs-dashboard-pie"), {
+				type: "pie",
+				data: {
+					labels: ["Chrome", "Firefox", "IE"],
+					datasets: [{
+						data: [4306, 3801, 1689],
+						backgroundColor: [
+							window.theme.primary,
+							window.theme.warning,
+							window.theme.danger
+						],
+						borderWidth: 5
+					}]
+				},
+				options: {
+					responsive: !window.MSInputMethodContext,
+					maintainAspectRatio: false,
+					legend: {
+						display: false
+					},
+					cutoutPercentage: 75
+				}
+			});
+		}); */
+	</script>
+	<script>
+		/* 	document.addEventListener("DOMContentLoaded", function() {
+			// Bar chart
+			new Chart(document.getElementById("chartjs-dashboard-bar"), {
+				type: "bar",
+				data: {
+					labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+					datasets: [{
+						label: "This year",
+						backgroundColor: window.theme.primary,
+						borderColor: window.theme.primary,
+						hoverBackgroundColor: window.theme.primary,
+						hoverBorderColor: window.theme.primary,
+						data: [54, 67, 41, 55, 62, 45, 55, 73, 60, 76, 48, 79],
+						barPercentage: .75,
+						categoryPercentage: .5
+					}]
+				},
+				options: {
+					maintainAspectRatio: false,
+					legend: {
+						display: false
+					},
+					scales: {
+						yAxes: [{
+							gridLines: {
+								display: false
+							},
+							stacked: false,
+							ticks: {
+								stepSize: 20
+							}
+						}],
+						xAxes: [{
+							stacked: false,
+							gridLines: {
+								color: "transparent"
+							}
+						}]
+					}
+				}
+			});
+		}); */
+	</script>
+	<script>
+		/* document.addEventListener("DOMContentLoaded", function() {
+			var markers = [{
+					coords: [31.230391, 121.473701],
+					name: "Shanghai"
+				},
+				{
+					coords: [28.704060, 77.102493],
+					name: "Delhi"
+				},
+				{
+					coords: [6.524379, 3.379206],
+					name: "Lagos"
+				},
+				{
+					coords: [35.689487, 139.691711],
+					name: "Tokyo"
+				},
+				{
+					coords: [23.129110, 113.264381],
+					name: "Guangzhou"
+				},
+				{
+					coords: [40.7127837, -74.0059413],
+					name: "New York"
+				},
+				{
+					coords: [34.052235, -118.243683],
+					name: "Los Angeles"
+				},
+				{
+					coords: [41.878113, -87.629799],
+					name: "Chicago"
+				},
+				{
+					coords: [51.507351, -0.127758],
+					name: "London"
+				},
+				{
+					coords: [40.416775, -3.703790],
+					name: "Madrid "
+				}
+			];
+			var map = new jsVectorMap({
+				map: "world",
+				selector: "#world_map",
+				zoomButtons: true,
+				markers: markers,
+				markerStyle: {
+					initial: {
+						r: 9,
+						strokeWidth: 7,
+						stokeOpacity: .4,
+						fill: window.theme.primary
+					},
+					hover: {
+						fill: window.theme.primary,
+						stroke: window.theme.primary
+					}
+				},
+				zoomOnScroll: false
+			});
+			window.addEventListener("resize", () => {
+				map.updateSize();
+			});
+		}); */
+	</script>
+	<script>
+		/* 	document.addEventListener("DOMContentLoaded", function() {
+			var date = new Date(Date.now() - 5 * 24 * 60 * 60 * 1000);
+			var defaultDate = date.getUTCFullYear() + "-" + (date.getUTCMonth() + 1) + "-" + date.getUTCDate();
+			document.getElementById("datetimepicker-dashboard").flatpickr({
+				inline: true,
+				prevArrow: "<span title=\"Previous month\">&laquo;</span>",
+				nextArrow: "<span title=\"Next month\">&raquo;</span>",
+				defaultDate: defaultDate
+			});
+		}); */
+	</script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+	
+
+	<!-- Librerias -->
+	<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script src="js/usuarios/registrar.js"></script>
+	<script src="js/reportes/corte.js"></script>
+
+</body>
+
+</html>
