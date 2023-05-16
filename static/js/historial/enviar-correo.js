@@ -63,12 +63,58 @@ function EnviarTicketAbono(documento_id, usuario_id, orden_id) {
                 </div>
                 `,
         showConfirmButton: false,
-      }).then(() => {
+      }).then((r) => {
         let path = "../../static/docs/C" + usuario_id;
-        $.ajax({
+            var data_post = {
+            id_doc: documento_id, prefix: "TICKET", 'path': path
+          };
+          fetch("../servidor/database/validar-documentos.php", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data_post),
+          }).then(response => response.json())
+            .then(data => {
+                console.log(data);
+                if(!data.estatus){
+                    guardarTicketAbono(documento_id)
+                }else{
+                    $.ajax({
+                        type: "POST",
+                        url: "../servidor/correo/enviar-correo-ticket.php",
+                        data: {
+                          nombre_cliente: nombre_cliente,
+                          correo_cliente: correo,
+                          cliente_id: usuario_id,
+                          abono_id: documento_id,
+                        },
+                        dataType: "JSON",
+                        success: function (response2) {
+                          if (response2.estatus == false) {
+                            Swal.fire({
+                              icon: "error",
+                              html: `<h3>${response2.mensaje}</h3>`,
+                            });
+                          } else {
+                            Swal.fire({
+                              icon: "success",
+                              html: `<h3>${response2.mensaje}</h3>`,
+                            });
+                          }
+                        },
+                      }).fail( function() {
+
+                        alert( 'Error al mandar correo!!' );
+                    
+                    });
+                }
+            })
+      
+        /*$.ajax({
             type: "POST",
-            url: "../servidor/database/validar-documento.php",
-            data: { id_doc: documento_id, prefix: "TICKET", path: path },
+            url: "../servidor/database/validar-documentos.php",
+            data: { id_doc: documento_id, prefix: "TICKET", 'path': path },
             dataType: "JSON",
             success: function (validacion) {
                 if(!validacion.estatus){
@@ -97,9 +143,17 @@ function EnviarTicketAbono(documento_id, usuario_id, orden_id) {
                             });
                           }
                         },
-                      });
+                      }).fail( function() {
+
+                        alert( 'Error al mandar correo!!' );
+                    
+                    });
                 }
-            }})
+            }}).fail( function() {
+
+                        alert( 'Error al validar documentos!!' );
+                    
+                    });*/
         
       });
     }
@@ -174,7 +228,60 @@ function EnviarContrato(documento_id, usuario_id, orden_id) {
       }).then(() => {
         //Validacion de documento
         let path = "../../static/docs/C" + usuario_id;
-        $.ajax({
+        var data_post = {
+          id_doc: documento_id, prefix: "CONTRATO", 'path': path
+        };
+        fetch("../servidor/database/validar-documentos.php", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data_post),
+        }).then(response => response.json())
+          .then(data => {
+            if (!data.estatus) {
+              guardarContrato(
+                documento_id,
+                orden_id,
+                correo,
+                nombre_cliente,
+                usuario_id
+              );
+
+              Swal.fire({
+                icon: "success",
+                html: `<h3>Correo enviado</h3>`,
+              });
+
+            } else {
+              $.ajax({
+                type: "POST",
+                url:
+                  "../servidor/correo/enviar-correo.php?folio=" + documento_id,
+                data: {
+                  nombre_cliente: nombre_cliente,
+                  correo_cliente: correo,
+                  cliente_id: usuario_id,
+                  abono_id: documento_id,
+                },
+                dataType: "JSON",
+                success: function (response2) {
+                  if (response2.estatus == false) {
+                    Swal.fire({
+                      icon: "error",
+                      html: `<h3>${response2.mensaje}</h3>`,
+                    });
+                  } else {
+                    Swal.fire({
+                      icon: "success",
+                      html: `<h3>${response2.mensaje}</h3>`,
+                    });
+                  }
+                },
+              });
+            }
+          });
+        /* $.ajax({
           type: "POST",
           url: "../servidor/database/validar-documento.php",
           data: { id_doc: documento_id, prefix: "CONTRATO", path: path },
@@ -222,7 +329,7 @@ function EnviarContrato(documento_id, usuario_id, orden_id) {
               });
             }
           },
-        });
+        }); */
       });
     }
   });

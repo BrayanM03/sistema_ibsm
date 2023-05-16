@@ -117,11 +117,16 @@ function traerDatoCliente($id, $con)
         $resp = $con->prepare($consultar);
         $resp->execute([$id]);
         while ($row = $resp->fetch()) {
-            $fecha_obj = new DateTime($row["fecha_nacimiento"]);
+            if($row["fecha_nacimiento"]== "Sin definir"){
+                $fecha_formateada = $row["fecha_nacimiento"];
+            }else{
+                $fecha_obj = new DateTime($row["fecha_nacimiento"]);
             $locale = 'es_ES';
             $formatter = new IntlDateFormatter($locale, IntlDateFormatter::LONG, IntlDateFormatter::NONE);
             $formatter->setPattern('d \'de\' MMMM \'del\' y');
-            $fecha_formateada = $formatter->format($fecha_obj);
+            $fecha_formateada = $formatter->format($fecha_obj); 
+            }
+           
             $row["fecha_nacimiento_formateada"] = $fecha_formateada;
             $response = $row;
         }

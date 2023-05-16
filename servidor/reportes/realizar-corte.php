@@ -104,9 +104,9 @@ if($tipo_corte == "normal"){
           // $autofilter = $hoja_activa->getAutofilter();
            
 
-          $hoja_activa->mergeCells("A2:I2");
-          $hoja_activa->getStyle('A2:I2')->getAlignment()->setHorizontal('center');
-          $hoja_activa->getStyle('A2:I2')->getAlignment()->setVertical('center');
+          $hoja_activa->mergeCells("A2:N2");
+          $hoja_activa->getStyle('A2:N2')->getAlignment()->setHorizontal('center');
+          $hoja_activa->getStyle('A2:N2')->getAlignment()->setVertical('center');
           $hoja_activa->setCellValue('A2', 'Reporte de corte del ' . $fecha);
 
           $hoja_activa->getColumnDimension('A')->setWidth(5);
@@ -123,14 +123,24 @@ if($tipo_corte == "normal"){
           $hoja_activa->getColumnDimension('F')->setWidth(10);
           $hoja_activa->setCellValue('F3', 'Lote');
           $hoja_activa->getColumnDimension('G')->setWidth(25);
-          $hoja_activa->setCellValue('G3', 'Fecha');     
-          $hoja_activa->getColumnDimension('H')->setWidth(15);
-          $hoja_activa->setCellValue('H3', 'Hora');     
-          $hoja_activa->getColumnDimension('I')->setWidth(15);
-          $hoja_activa->setCellValue('I3', 'Abonado');
-          $hoja_activa->getStyle('A3:I3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
-          $hoja_activa->getStyle('A3:I3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
-          $hoja_activa->getStyle('A3:I3')->getFont()->setBold(true);
+          $hoja_activa->setCellValue('G3', 'Mes');
+          $hoja_activa->getColumnDimension('H')->setWidth(25);
+          $hoja_activa->setCellValue('H3', 'Año');
+          $hoja_activa->getColumnDimension('I')->setWidth(25);
+          $hoja_activa->setCellValue('I3', 'Fecha');     
+          $hoja_activa->getColumnDimension('J')->setWidth(15);
+          $hoja_activa->setCellValue('J3', 'Hora');     
+          $hoja_activa->getColumnDimension('K')->setWidth(15);
+          $hoja_activa->setCellValue('K3', 'Abonado');
+          $hoja_activa->getColumnDimension('L')->setWidth(15);
+          $hoja_activa->setCellValue('L3', 'Penalización');
+          $hoja_activa->getColumnDimension('M')->setWidth(15);
+          $hoja_activa->setCellValue('M3', 'Numero abono');
+          $hoja_activa->getColumnDimension('N')->setWidth(15);
+          $hoja_activa->setCellValue('N3', 'Tipo abono');
+          $hoja_activa->getStyle('A3:N3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
+          $hoja_activa->getStyle('A3:N3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
+          $hoja_activa->getStyle('A3:N3')->getFont()->setBold(true);
           $hoja_activa->getRowDimension('3')->setRowHeight(20);
 
             $hoja_activa->mergeCells("A4:H4");
@@ -154,9 +164,9 @@ if($tipo_corte == "normal"){
           // $autofilter = $hoja_activa->getAutofilter();
            
 
-          $hoja_activa->mergeCells("A2:I2");
-          $hoja_activa->getStyle('A2:I2')->getAlignment()->setHorizontal('center');
-          $hoja_activa->getStyle('A2:I2')->getAlignment()->setVertical('center');
+          $hoja_activa->mergeCells("A2:N2");
+          $hoja_activa->getStyle('A2:N2')->getAlignment()->setHorizontal('center');
+          $hoja_activa->getStyle('A2:N2')->getAlignment()->setVertical('center');
           $hoja_activa->setCellValue('A2', 'Ingresos');
 
           $hoja_activa->getColumnDimension('A')->setWidth(5);
@@ -173,14 +183,24 @@ if($tipo_corte == "normal"){
           $hoja_activa->getColumnDimension('F')->setWidth(10);
           $hoja_activa->setCellValue('F3', 'Lote');
           $hoja_activa->getColumnDimension('G')->setWidth(25);
-          $hoja_activa->setCellValue('G3', 'Fecha');     
-          $hoja_activa->getColumnDimension('H')->setWidth(15);
-          $hoja_activa->setCellValue('H3', 'Hora');     
-          $hoja_activa->getColumnDimension('I')->setWidth(15);
-          $hoja_activa->setCellValue('I3', 'Abonado');
-          $hoja_activa->getStyle('A3:I3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
-          $hoja_activa->getStyle('A3:I3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
-          $hoja_activa->getStyle('A3:I3')->getFont()->setBold(true);
+          $hoja_activa->setCellValue('G3', 'Mes');
+          $hoja_activa->getColumnDimension('H')->setWidth(25);
+          $hoja_activa->setCellValue('H3', 'Año');
+          $hoja_activa->getColumnDimension('I')->setWidth(25);
+          $hoja_activa->setCellValue('I3', 'Fecha');     
+          $hoja_activa->getColumnDimension('J')->setWidth(15);
+          $hoja_activa->setCellValue('J3', 'Hora');     
+          $hoja_activa->getColumnDimension('K')->setWidth(15);
+          $hoja_activa->setCellValue('K3', 'Abonado');
+          $hoja_activa->getColumnDimension('L')->setWidth(15);
+          $hoja_activa->setCellValue('L3', 'Penalización');
+          $hoja_activa->getColumnDimension('M')->setWidth(15);
+          $hoja_activa->setCellValue('M3', 'Numero abono');
+          $hoja_activa->getColumnDimension('N')->setWidth(15);
+          $hoja_activa->setCellValue('N3', 'Tipo abono');
+          $hoja_activa->getStyle('A3:N3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
+          $hoja_activa->getStyle('A3:N3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
+          $hoja_activa->getStyle('A3:N3')->getFont()->setBold(true);
           $hoja_activa->getRowDimension('3')->setRowHeight(20);
          
            $fila = 3;
@@ -214,8 +234,13 @@ if($tipo_corte == "normal"){
                $orden_id= $row["orden_id"];
                $detalle_id = $row["detalle_id"];
                $monto = $row["total"];
-            $fecha = $row["fecha"];
-            $hora = $row["hora"];
+               $fecha = $row["fecha"];
+               $mes = $row["mes"];
+               $anio = $row["year"];
+               $tipo_abono = $row["tipo"];
+               $penalizacion = floatval($row["penalizacion"]);
+               $hora = $row["hora"];
+               $no_abono = $row["no_abono"];
                $datos_de_detalle = traerDetalles($con, $detalle_id);
 
                if($datos_de_detalle > 0) {
@@ -245,11 +270,17 @@ if($tipo_corte == "normal"){
                             $hoja_activa->setCellValue('D' . $index, $proyecto);
                             $hoja_activa->setCellValue('E' . $index, $manzana);
                             $hoja_activa->setCellValue('F' . $index, $lote);
-                            $hoja_activa->setCellValue('G' . $index, $fecha);
-                            $hoja_activa->setCellValue('H' . $index, $hora);
+                            $hoja_activa->setCellValue('G' . $index, $mes);
+                            $hoja_activa->setCellValue('H' . $index, $anio);
+                            $hoja_activa->setCellValue('I' . $index, $fecha);
+                            $hoja_activa->setCellValue('J' . $index, $hora);
                             $monto_dado = number_format($monto, 2, '.', ',');
-                            $hoja_activa->setCellValue('I' . $index, "$".$monto_dado);
-                            $hoja_activa->getStyle('A' .$index. ':I' .$index)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->setColor(new Color('6495ed'));
+                            $penalizacion = number_format($penalizacion, 2, '.', ',');
+                            $hoja_activa->setCellValue('K' . $index, "$".$monto_dado);
+                            $hoja_activa->setCellValue('L' . $index, "$".$penalizacion);
+                            $hoja_activa->setCellValue('M' . $index, $no_abono);
+                            $hoja_activa->setCellValue('N' . $index, $tipo_abono);
+                            $hoja_activa->getStyle('A' .$index. ':N' .$index)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->setColor(new Color('6495ed'));
                             $fila++;
 
                             $monto_abonado_total += floatval($monto);
@@ -281,8 +312,8 @@ if($tipo_corte == "normal"){
            $num = $monto_abonado_total;
             $moneda = number_format($num, 2, '.', ',');
           
-           $hoja_activa->setCellValue('H' . $index + 3, "Total:");
-           $hoja_activa->setCellValue('I' . $index + 3, "$". $moneda);
+           $hoja_activa->setCellValue('M' . $index + 3, "Total:");
+           $hoja_activa->setCellValue('N' . $index + 3, "$". $moneda);
 
 
            
