@@ -14,7 +14,6 @@ function reporteAbonosGlobal(orden_id){
       })
       .then(response => response.json())
       .then((data) =>{
-        console.log(data);
     logo = data_logo_montealto.replace(/[\s"\\]/gm, "");
     logo_cb = logo_letras_abajo.replace(/[\s"\\]/gm, "");
 
@@ -55,8 +54,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
       penalizacion_sumatoria = 0;
     for (let key in data.abonos) {
         let element1 = data.abonos[key];
-        element1.forEach(abono_arreglo => {
-            console.log(abono_arreglo);         
+        element1.forEach(abono_arreglo => {        
             proyecto = abono_arreglo.proyecto 
             manzana = abono_arreglo.manzana
             lote = abono_arreglo.lote  
@@ -75,12 +73,23 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
             DatosGenerales.push(obj_abono)
         });    
     };
-  }else{
-    obj_abono = {"manzana": "NA", "lote": "NA", "tipo": "NA", "no_abono": "NA", "mes": "NA", "total": "NA"}
-    DatosGenerales.push(obj_abono)
-  }
     
+    
+  }else{
+    obj_abono = {'tipo': 'Sin datos'}
+    penalizacion_sumatoria = 0;
+    DatosGenerales.push(obj_abono)
+    
+  }
 
+  var column_header = [
+    { header: 'Manzana', dataKey: 'sin_data' },
+    { header: 'Lote', dataKey: 'lote' },
+    { header: 'Tipo', dataKey: 'tipo'},
+    { header: 'No. abono', dataKey: 'no_abono'},
+    { header: 'mes', dataKey: 'mes' },
+    { header: 'total', dataKey: 'total' }
+  ]
     //Tabla autotable
     doc.autoTable(({
       headStyles: { fillColor: [211, 211, 211], textColor: [54, 69, 79], halign: 'justify'},
@@ -89,14 +98,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
       styles: { cellPadding: 4, fontSize: 11 },
       margin: { left: 8, top: 8},
       tableWidth: 190,
-      columns: [
-        { header: 'Manzana', dataKey: 'manzana' },
-        { header: 'Lote', dataKey: 'lote' },
-        { header: 'Tipo', dataKey: 'tipo'},
-        { header: 'No. abono', dataKey: 'no_abono'},
-        { header: 'mes', dataKey: 'mes' },
-        { header: 'total', dataKey: 'total' },
-      ],
+      columns: column_header,
       didDrawPage: (d) => { 
          alturaPartidas  = d.cursor.y // Calcular altura 
     },
@@ -123,12 +125,6 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
       })
     
     }
-    
-    /* 
-    console.log(doc.getFontList()); */
-    
-    
-    
     
     function getParameterByName(name) {
         name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");

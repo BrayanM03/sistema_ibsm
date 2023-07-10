@@ -92,7 +92,9 @@ function verTicketAbono(abono_id){
   total = parseFloat(total);
   const formateado_total_neto = total.toLocaleString("en");
   console.log(penalizacion);
-  const for_penalizacion = penalizacion.toLocaleString("en");
+  
+    const for_penalizacion = !penalizacion ? 0 : penalizacion.toLocaleString("en");
+  
   neto = parseFloat(total) + parseFloat(penalizacion)
   const neto_form = neto.toLocaleString("en");
   doc.text("Total: $" +  formateado_total_neto ,129, 82);

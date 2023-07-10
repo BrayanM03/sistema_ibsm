@@ -79,7 +79,7 @@ if ($total > 0) {
                    }
                }else{
                 
-                  $data["abonos"] = null;
+                  $data["abonos"] = !empty($data["abonos"]) ? $data["abonos"] : null;
                }
            }
            $rexz->closeCursor();
