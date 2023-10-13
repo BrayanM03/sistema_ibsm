@@ -101,10 +101,14 @@ $count = 0;
           $hoja_activa->getColumnDimension('G')->setWidth(25);
           $hoja_activa->setCellValue('G3', 'Fecha vencimiento');     
           $hoja_activa->getColumnDimension('H')->setWidth(15);
-          $hoja_activa->setCellValue('H3', 'Pagado');
-          $hoja_activa->getStyle('A3:H3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
-          $hoja_activa->getStyle('A3:H3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
-          $hoja_activa->getStyle('A3:H3')->getFont()->setBold(true);
+          $hoja_activa->setCellValue('H3', 'Abonado');   
+          $hoja_activa->getColumnDimension('I')->setWidth(15);
+          $hoja_activa->setCellValue('I3', 'Meses atrasados');   
+          $hoja_activa->getColumnDimension('J')->setWidth(15);
+          $hoja_activa->setCellValue('J3', 'Saldo vencido');
+          $hoja_activa->getStyle('A3:J3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
+          $hoja_activa->getStyle('A3:J3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
+          $hoja_activa->getStyle('A3:J3')->getFont()->setBold(true);
           $hoja_activa->getRowDimension('3')->setRowHeight(20);
 
             $hoja_activa->mergeCells("A4:H4");
@@ -128,9 +132,9 @@ $count = 0;
           // $autofilter = $hoja_activa->getAutofilter();
            
 
-          $hoja_activa->mergeCells("A2:H2");
-          $hoja_activa->getStyle('A2:H2')->getAlignment()->setHorizontal('center');
-          $hoja_activa->getStyle('A2:H2')->getAlignment()->setVertical('center');
+          $hoja_activa->mergeCells("A2:J2");
+          $hoja_activa->getStyle('A2:J2')->getAlignment()->setHorizontal('center');
+          $hoja_activa->getStyle('A2:J2')->getAlignment()->setVertical('center');
           $hoja_activa->setCellValue('A2', 'Ingresos');
 
           $hoja_activa->getColumnDimension('A')->setWidth(5);
@@ -146,13 +150,23 @@ $count = 0;
           $hoja_activa->setCellValue('E3', 'Manzana');
           $hoja_activa->getColumnDimension('F')->setWidth(10);
           $hoja_activa->setCellValue('F3', 'Lote');
-          $hoja_activa->getColumnDimension('G')->setWidth(25);
-          $hoja_activa->setCellValue('G3', 'Fecha vencimiento');     
-          $hoja_activa->getColumnDimension('H')->setWidth(15);
-          $hoja_activa->setCellValue('H3', 'Abonado');
-          $hoja_activa->getStyle('A3:H3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
-          $hoja_activa->getStyle('A3:H3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
-          $hoja_activa->getStyle('A3:H3')->getFont()->setBold(true);
+          $hoja_activa->getColumnDimension('G')->setWidth(10);
+          $hoja_activa->setCellValue('G3', 'Mensualidad');
+          $hoja_activa->getColumnDimension('H')->setWidth(10);
+          $hoja_activa->setCellValue('H3', 'Precio total');
+          $hoja_activa->getColumnDimension('I')->setWidth(10);
+          $hoja_activa->setCellValue('I3', 'Restante');     
+          $hoja_activa->getColumnDimension('J')->setWidth(15);
+          $hoja_activa->setCellValue('J3', 'Abonado');
+          $hoja_activa->getColumnDimension('K')->setWidth(25);
+          $hoja_activa->setCellValue('K3', 'Fecha vencimiento');
+          $hoja_activa->getColumnDimension('L')->setWidth(15);
+          $hoja_activa->setCellValue('L3', 'Meses atrasados');
+          $hoja_activa->getColumnDimension('M')->setWidth(15);
+          $hoja_activa->setCellValue('M3', 'Saldo vencido');
+          $hoja_activa->getStyle('A3:M3')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setRGB('007bcc');
+          $hoja_activa->getStyle('A3:M3')->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_WHITE);
+          $hoja_activa->getStyle('A3:M3')->getFont()->setBold(true);
           $hoja_activa->getRowDimension('3')->setRowHeight(20);
          
            $fila = 3;
@@ -181,14 +195,19 @@ $count = 0;
            while ($row = array_shift($arreglo)) {
                # trabajos con los datos
           
-               $id= $row["id"];
-               $orden_id= $row["orden_id"];
-              
-               $proyecto= $row["proyecto"];
-               $manzana= $row["manzana"];
-               $lote= $row["lote"];
-               $fecha_vencimiento = $row["fecha_vencimiento"];
-               $abonado = $row["pagado"];
+               $id= $row['id'];
+               $orden_id= $row['orden_id'];
+               $proyecto= $row['proyecto'];
+               $manzana= $row['manzana'];
+               $lote= $row['lote'];
+               $mensualidad = $row['mensualidad'];
+               $precio = $row['precio'];
+               $restante = $row['restante'];
+               $pagado = $row['pagado'];
+               $fecha_vencimiento = $row['fecha_vencimiento'];
+               $abonado = $row['pagado'];
+               $meses_vencidos = $row['meses_nombres'];
+               $saldo_vencido = $row['saldo_vencido'];
                $datos_de_ordenes = traerDatosOrdenes($con, $orden_id);
 
                $total_ordenes = count($datos_de_ordenes);
@@ -197,7 +216,7 @@ $count = 0;
                
                     while ($row2 = array_shift($datos_de_ordenes)) {
                         $cliente_etiqueta = $row2['cliente_etiqueta'];
-                        $telefono = $row2["telefono"];
+                        $telefono = $row2['telefono'];
 
                         $index = $fila + 1;
                         $indicador = $fila - 1;
@@ -207,9 +226,14 @@ $count = 0;
                         $hoja_activa->setCellValue('D' . $index, $proyecto);
                         $hoja_activa->setCellValue('E' . $index, $manzana);
                         $hoja_activa->setCellValue('F' . $index, $lote);
-                        $hoja_activa->setCellValue('G' . $index, $fecha_vencimiento);
-                        $hoja_activa->setCellValue('H' . $index, $abonado);
-                        $hoja_activa->getStyle('A' .$index. ':H' .$index)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->setColor(new Color('6495ed'));
+                        $hoja_activa->setCellValue('G' . $index, $mensualidad);
+                        $hoja_activa->setCellValue('H' . $index, $precio);
+                        $hoja_activa->setCellValue('I' . $index, $restante);     
+                        $hoja_activa->setCellValue('J' . $index, $pagado);
+                        $hoja_activa->setCellValue('K' . $index, $fecha_vencimiento);
+                        $hoja_activa->setCellValue('L' . $index, $meses_vencidos);
+                        $hoja_activa->setCellValue('M' . $index, $saldo_vencido);
+                        $hoja_activa->getStyle('A' .$index. ':M' .$index)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN)->setColor(new Color('6495ed'));
                         $fila++;
                     }
                }else{
@@ -243,19 +267,57 @@ $count = 0;
 
     
         //Funcion que traera los datos de la base de datos
-        function traerDetalles($con, $fecha){
-           
+        function traerDetalles($con, $fecha_actual_str){
+            $fecha_actual = DateTime::createFromFormat('Y-m-d', $fecha_actual_str);
+            //$fecha_actual = new DateTime($fecha_actual_str);
+
+            $arreglo_meses = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
             $consulta = "SELECT COUNT(*) FROM detalle_orden WHERE fecha_vencimiento <= ? AND estatus != 'Pagado'";
             $res = $con->prepare($consulta);
-            $res->execute([$fecha]);
+            $res->execute([$fecha_actual_str]);
             $total = $res->fetchColumn();
 
             if($total > 0){
                 $consulta = "SELECT * FROM detalle_orden WHERE fecha_vencimiento <= ? AND estatus != 'Pagado'";
                 $res = $con->prepare($consulta);
-                $res->execute([$fecha]);
+                $res->execute([$fecha_actual_str]);
 
                   while ($row = $res->fetch()) {
+                        $fecha_vencimiento_str = $row['fecha_vencimiento'];
+                        $fecha_vencimiento = DateTime::createFromFormat('Y-m-d', $fecha_vencimiento_str);
+
+                        //$fecha_vencimiento = new DateTime($fecha_vencimiento_str);
+
+                        $precio = $row['precio'];
+                        $mensualidad = $row['mensualidad'];
+                        $interval = $fecha_actual->diff($fecha_vencimiento);
+                        $total_meses = ($interval->y * 12) + $interval->m;
+                        $row['total_meses'] = $total_meses;
+                        
+                        if ($total_meses > 0) {
+                            $meses_nombres = '';
+                            $total_meses++;
+                            $saldo_vencido = $mensualidad * $total_meses;
+                            $row['saldo_vencido'] = $saldo_vencido;
+                            $currentMonth = $fecha_vencimiento->format('n');
+                            for ($i = 0; $i < $total_meses; $i++) {
+                                $monthName = DateTime::createFromFormat('!m', $currentMonth)->format('F');
+                                $nombreMes = $arreglo_meses[$currentMonth];
+                                $meses_nombres .= ' ' .$nombreMes . ", \n";
+                                $currentMonth++;
+                                if ($currentMonth > 12) {
+                                    $currentMonth = 1;
+                                }
+                            }
+                            //
+                        } else {
+                            $currentMonth = $fecha_vencimiento->format('n');
+                            $saldo_vencido = $mensualidad * $total_meses;
+                            $row['saldo_vencido'] = $mensualidad;
+                            $nombreMes = $arreglo_meses[$currentMonth];
+                            $meses_nombres= $nombreMes;
+                        }
+                        $row['meses_nombres']=$meses_nombres;
                         $data[] = $row;
 
                     }

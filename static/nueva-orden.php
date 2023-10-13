@@ -30,10 +30,12 @@ if (empty($_SESSION["id"])) {
     <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css" />
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.rtl.min.css" />
-	<link href="../vendor/nice-select/css/nice-select.css">
+	<link rel="stylesheet" type="text/css" href="./css/jquery.svg.css"> 
+  <link href="../vendor/nice-select/css/nice-select.css">
     <link href="../vendor/nice-select/css/style.css">
     <link rel="stylesheet" href="./css/form-field.css">
     <link rel="stylesheet" href="./css/punto-venta.css">
+    <link rel="stylesheet" href="./css/croquis.css">
 
 
     <style>
@@ -99,6 +101,7 @@ if (empty($_SESSION["id"])) {
     <script src="//cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
 
     <!-- Mis scripts -->
+    <script type="text/javascript" src="js/jquery.svg.js"></script>
     <script src="js/reportes/numero_letras.js"></script>
     <script src="js/reportes/numero_letras_sin_moneda.js"></script>
     <script src="./js/nueva-orden/seleccionar-cliente.js"></script>
@@ -119,6 +122,7 @@ if (empty($_SESSION["id"])) {
     <script src="js/reportes/ticket-abono-pdf.js"></script>
 
     <script src="js/reportes/guardar-ticket-abono.js"></script>
+    <script src="js/nueva-orden/croquis-interactivo.js"></script>
   
     <script>
          window.jsPDF = window.jspdf.jsPDF;

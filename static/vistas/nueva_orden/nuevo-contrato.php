@@ -58,54 +58,51 @@
     </div>
 
     <div class="row mb-3">
-       <!--  <div class="col-12 col-md-7">
-            <label for="producto">Buscar producto</label>
-            <select type="text" class="form-field" id="producto">
-        </select>
-        </div>
-        <div class="col-6 col-md-3">
-             <label class="cantidad">Cantidad</label>
-             <input type="number" class="form-field" id="cantidad" placeholder="0">
-        </div> -->
-        
     </div>
 
     <div class="row mb-3" style="border: 1px solid #CDD9ED; border-radius: 8px; padding:1rem; background-color:aliceblue">
         <div class="row mb-3">
             <div class="col-12 col-md-3 <?php if($_SESSION["rol"] != "manager"){ ?> d-none <?php } ?>">
-            <label for="sucursal">Sucursal</label>
-            <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
-            
-            <?php
+                <label for="sucursal">Sucursal</label>
+                <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                
+                <?php
+                                            
                                         
-                                    
-                                        $select = "SELECT COUNT(*) FROM sucursal";
-                                        $r = $con->prepare($select);
-                                        $r->execute();
-                                        $total = $r->fetchColumn();
-                                        $r->closeCursor();
-
-                                        if($total > 0) {
-                                            $select2 = "SELECT * FROM sucursal";
-                                            $re = $con->prepare($select2);
-                                            $re->execute();
-                                            while($row = $re->fetch()){
-                                               ?>
-                                                <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
-                                               
-                                               <?php 
-                                            }
+                                            $select = "SELECT COUNT(*) FROM sucursal";
+                                            $r = $con->prepare($select);
+                                            $r->execute();
+                                            $total = $r->fetchColumn();
                                             $r->closeCursor();
-                                        }else{
-                                            
-                                            
-                                                ?>
-                                                <option value="null">No hay proyectos registrados</option>
-                                                <?php
-                                        }
-                                    ?>
 
-            </select>
+                                            if($total > 0) {
+                                                $select2 = "SELECT * FROM sucursal";
+                                                $re = $con->prepare($select2);
+                                                $re->execute();
+                                                while($row = $re->fetch()){
+                                                ?>
+                                                    <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
+                                                
+                                                <?php 
+                                                }
+                                                $r->closeCursor();
+                                            }else{
+                                                
+                                                
+                                                    ?>
+                                                    <option value="null">No hay proyectos registrados</option>
+                                                    <?php
+                                            }
+                                        ?>
+
+                </select>
+            </div>
+            <div class="col-12 col-md-9 mt-4">
+                <label for="">Mostrar mapa</label>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="switch-mapa">
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Se mostrara un mapa interactivo con los terrenos del proyecto seleccionado</label>
+                </div>
             </div>
         </div>
         <div class="col-12 col-md-3">
@@ -240,6 +237,13 @@
                 <span>Precio base: <span id="precio_base_label">$0.00</span> MXN x <span id="cantidad_label">0</span> articulos = <span id="precio_base_total_label">$0.00</span> MXN - descuento de <span id="descuento_label">$0.00</span>MXN = <span id="precio_final_label">$0.00</span>MXN
             </div>
         </div> -->
+    </div>
+
+    <div class="row mb-3 d-none" style="border: 1px solid #CDD9ED; border-radius: 8px;  background-color:aliceblue" id="mapa-contenedor">
+        <div class="col-12">
+        <!--  <object id="svg-object" data="svg/Croquis_final_1.svg" type="image/svg+xml"></object> -->
+           <?php include 'vistas/croquis/monte-alto.php' ?>
+        </div>
     </div>
 
     <table class="table table-striped mb-3" id="example">

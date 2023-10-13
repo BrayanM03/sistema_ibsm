@@ -29,6 +29,7 @@ function verDetalleOrden(id){
                     Number(data.data.fecha.substr(5,2))-1, 
                     Number(data.data.fecha.substr(8,2))
                   ));
+
                 const diax = fechaObj.getUTCDate().toString().padStart(2, '0');
                 const mesx = (fechaObj.getUTCMonth() + 1).toString().padStart(2, '0');
                 const aniox = fechaObj.getUTCFullYear();
@@ -36,7 +37,7 @@ function verDetalleOrden(id){
                 $("#fecha").text(fechaFormatead);
                 $("#direccion").text(data.data.direccion);
                 $("#correo").text(data.data.correo);
-
+                $("#comentario-orden").val(data.data.comentario)
              //Invocando graficos
              
                 // Pie chart
@@ -585,7 +586,12 @@ function verDetalleOrden(id){
                
               <div class="col-6" id="area-grafico">
 
-                           
+                       <div class="row">
+                            <div class="col-12 col-md-12">
+                                <b>Comentarios</b>
+                                <textarea class="form-control" id="comentario-orden"></textarea>
+                            </div>
+                       </div>    
 
               </div>
                 

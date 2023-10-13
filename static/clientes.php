@@ -94,6 +94,8 @@ if (empty($_SESSION["id"])) {
     <script src="js/app.js"></script>
 
     <!-- Librerias -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.4/jspdf.min.js"></script>
+    <script src="https://unpkg.com/jspdf-autotable@3.5.22/dist/jspdf.plugin.autotable.js"></script>
     <script src="https://kit.fontawesome.com/5c955c6e98.js" crossorigin="anonymous"></script>
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
@@ -102,6 +104,8 @@ if (empty($_SESSION["id"])) {
     <!-- Mis scripts -->
     <script src="js/clientes/traer-lista.js"></script>
     <script src="js/clientes/eliminar-cliente.js"></script>
+    <script src="js/helper/logo.js"></script>
+    <script src="js/clientes/estado-cuenta.js"></script>
 
 </body>
 

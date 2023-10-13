@@ -238,7 +238,7 @@ if($tipo_corte == "normal"){
                $mes = $row["mes"];
                $anio = $row["year"];
                $tipo_abono = $row["tipo"];
-               $penalizacion = floatval($row["penalizacion"]);
+               $penalizacion = floatval($row["penalizacion_monto"]);
                $hora = $row["hora"];
                $no_abono = $row["no_abono"];
                $datos_de_detalle = traerDetalles($con, $detalle_id);

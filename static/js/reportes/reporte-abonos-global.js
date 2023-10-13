@@ -83,7 +83,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
   }
 
   var column_header = [
-    { header: 'Manzana', dataKey: 'sin_data' },
+    { header: 'Manzana', dataKey: 'manzana' },
     { header: 'Lote', dataKey: 'lote' },
     { header: 'Tipo', dataKey: 'tipo'},
     { header: 'No. abono', dataKey: 'no_abono'},
