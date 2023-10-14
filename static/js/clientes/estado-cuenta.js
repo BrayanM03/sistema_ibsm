@@ -71,7 +71,16 @@ function estadoCuentaCliente(id){
      let contador = 1;
      let suma_abonos = 0;
      response.data_abonos.forEach(element => {
-    
+    // Paso 2: Obtener el día, mes y año
+    console.log(element.fecha);
+        const fechaOriginal = new Date(element.fecha);
+        const dia = fechaOriginal.getDate();
+        const mes = fechaOriginal.toLocaleString('default', { month: 'short' });
+        const año = fechaOriginal.getFullYear();
+
+        // Paso 3: Crear la cadena formateada
+        const fechaFormateada = `${dia}-${mes}-${año}`;
+        element.fecha = fechaFormateada;
         let total_abono = element["total"];
         let total_abono_f = currency(total_abono);
         element["importe"] = total_abono_f;
@@ -89,6 +98,7 @@ function estadoCuentaCliente(id){
         columnStyles: { descripcion: { halign: 'center' } },
         columns: [
           { header: 'Fecha', dataKey: 'fecha' },
+          { header: 'Mes correp.', dataKey: 'mes' },
           { header: 'Proyecto', dataKey: 'proyecto'},
           { header: 'Manzana', dataKey: 'manzana'},
           { header: 'Lote', dataKey: 'lote'},
@@ -110,12 +120,12 @@ function estadoCuentaCliente(id){
         alturaAbonos = (bodyTable.length*2) + 10 // Restart height position
 
       }
-      doc.rect(8,alturaAbonos,60,8);
+      doc.rect(8,alturaAbonos,130,8);
       let suma_saldo_vencido = 0;
       $altura_cuadro_mes = 8;
       response.data_detalles.vencido.forEach(element => {
         suma_saldo_vencido += element.saldo_vencido;
-        doc.rect(8, alturaAbonos + $altura_cuadro_mes, 60, 11);
+        doc.rect(8, alturaAbonos + $altura_cuadro_mes, 130, 11);
         doc.text(`Manzana:${element.manzana}  - Lote ${element.lote}: meses ${element.meses_nombres}`, 10, alturaAbonos + $altura_cuadro_mes +4)
         $altura_cuadro_mes += 10;
       });

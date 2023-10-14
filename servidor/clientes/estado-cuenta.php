@@ -106,13 +106,13 @@ function traerDetalles($con, $id_cliente)
             $resultado['detalles'] = $arreglo;
             
             
-            $consulta = "SELECT COUNT(*) FROM detalle_orden WHERE fecha_vencimiento <= ? AND estatus != 'Pagado' AND id IN ($placeholders)";
+            $consulta = "SELECT COUNT(*) FROM detalle_orden WHERE fecha_vencimiento <= ? AND estatus != 'Pagado' AND orden_id IN ($placeholders)";
             $res = $con->prepare($consulta);
             $res->execute([$fecha_actual_str, $id_strings]);
             $total = $res->fetchColumn();
 
             if($total > 0){
-                $consulta = "SELECT * FROM detalle_orden WHERE fecha_vencimiento <= ? AND estatus != 'Pagado' AND id IN($placeholders)";
+                $consulta = "SELECT * FROM detalle_orden WHERE fecha_vencimiento <= ? AND estatus != 'Pagado' AND orden_id IN($placeholders)";
                 $res = $con->prepare($consulta);
                 $res->execute([$fecha_actual_str, $id_strings]);
     
@@ -137,7 +137,7 @@ function traerDetalles($con, $id_cliente)
                         for ($i = 0; $i < $total_meses; $i++) {
                             $monthName = DateTime::createFromFormat('!m', $currentMonth)->format('F');
                             $nombreMes = $arreglo_meses[$currentMonth];
-                            $meses_nombres .= ' ' .$nombreMes . ", \n";
+                            $meses_nombres .= ' ' .$nombreMes . ", ";
                             $currentMonth++;
                             if ($currentMonth > 12) {
                                 $currentMonth = 1;
