@@ -12,7 +12,9 @@ window.addEventListener("load", function() {
     
 
   })
-
+  var colorVendido = '#51d1f6'; //Azul// Cambia a tu nuevo color deseado
+  const colorAtrasado = '#ebc8a4'; //Naranja, Cambia a tu nuevo color deseado
+  const colorDisponible = '#b8daba' //Verde
   var proyecto = 6; 
   $.ajax({
     type: "post",
@@ -22,18 +24,25 @@ window.addEventListener("load", function() {
     success: function (response) {
       if(response.estatus){
         const pathElements = document.querySelectorAll('path');
-        const colorVendido = '#ebc8a4'; // Cambia a tu nuevo color deseado
+      
         pathElements.forEach(function(path) {
          
-          path.style.fill= colorVendido;
-          path.setAttribute('vendido', true)
-        });
+          path.style.fill= colorDisponible;
+          path.setAttribute('vendido', false)
+        }); 
 
         response.resultado.forEach(element => {
             let codigo = "M-"+element.manzana+"-"+element.lote
-            var celda_croquis = document.querySelector('path[inkscape\\:label="'+codigo+'"]');
-            celda_croquis.style.fill = '#b8daba';
-            celda_croquis.setAttribute('vendido', false)
+            var celda_croquis = document.querySelector('#monte-alto path[inkscape\\:label="'+codigo+'"]');
+            if(element.estatus_dv == 'Vencida'){
+              celda_croquis.style.fill = colorAtrasado;
+              celda_croquis.setAttribute('vendido', true)           
+              celda_croquis.setAttribute('atrasado', true)           
+            }else if(element.estatus_dv == 'Vigente'){
+              celda_croquis.style.fill = colorVendido;
+              celda_croquis.setAttribute('vendido', true)
+              celda_croquis.setAttribute('atrasado', false)
+            }
 
         });
 
@@ -60,7 +69,7 @@ window.addEventListener("load", function() {
   function addMouseOverListener(pathElement) {
     pathElement.addEventListener('mouseover', function(e) {
       atributo_path = e.target.getAttribute('inkscape:label');
-      e.target.style.fill = 'orange';
+      e.target.style.fill =  '#e7eb1a';
       e.target.style.cursor = 'pointer';
       e.target.addEventListener('click', function(){
         traerTerreno(atributo_path);
@@ -71,7 +80,13 @@ window.addEventListener("load", function() {
     pathElement.addEventListener('mouseout', function(e) {
       let vendido = pathElement.getAttribute('vendido');
       if(vendido=='true'){
-         pathElement.style.fill = '#ebc8a4';
+        let atrasado = pathElement.getAttribute('atrasado');
+       
+        if(atrasado == 'true'){
+          pathElement.style.fill = colorAtrasado;
+        }else{
+          pathElement.style.fill = colorVendido;
+        }
       }else if(vendido == 'false'){
         pathElement.style.fill = '#b8daba';
       }
@@ -82,9 +97,15 @@ window.addEventListener("load", function() {
       let atributo_path = 'M-'+textElement.getAttribute('inkscape:label');
       var correspondingPath = $('path[inkscape\\:label="'+atributo_path+'"]');
       let vendido = correspondingPath.attr('vendido')
+     
       if(vendido==true){
-        correspondingPath.css('fill', '#ebc8a4'); 
-      }else{
+      let atrasado = correspondingPath.attr('atrasado')
+        if(atrasado){
+          correspondingPath.css('fill', colorAtrasado); 
+        }else{
+          correspondingPath.css('fill', colorVendido); 
+        }
+      }else if(vendido==false){
         correspondingPath.css('fill', '#b8daba'); 
       }
     });
@@ -98,9 +119,9 @@ window.addEventListener("load", function() {
       
       if(correspondingPath != null){
         correspondingPath.addEventListener('click', function(){
-            traerTerreno(atributo_path);
+            //traerTerreno(atributo_path);
         })
-        correspondingPath.style.fill = 'orange';
+        //correspondingPath.style.fill = '#48bcdd';
         correspondingPath.style.cursor = 'pointer';
       }
      
@@ -108,7 +129,6 @@ window.addEventListener("load", function() {
   } 
 
   function traerTerreno(atributo_path){
-    console.log(atributo_path);
     $.ajax({
       type: "post",
       url: "../servidor/nueva-orden/modal-croquis.php",
@@ -152,7 +172,6 @@ window.addEventListener("load", function() {
             cancelButtonText: 'Cancelar', 
           }).then((re)=>{
             if(re.isConfirmed){
-              console.log('zzzz');
                 $("#manzana").val(response.resultado.manzana);
                 $("#lote").css('background-color', '#f2f1f1');
                 const proyecto_select = document.getElementById('proyecto');
@@ -166,10 +185,62 @@ window.addEventListener("load", function() {
           })
         }else{
           Swal.fire({
-            icon: 'error',
+            icon: 'warning',
+            title:'Terreno vendido',
+            width:'800',
             html: `
-              <span>${response.mensaje}</span>
-            `
+              <div class="container">
+                 <div class="row">
+                      <div class="col-12 col-md-12">
+                          <label>Cliente</label>
+                          <input class="form-control disabled" value="${response.cliente}" disabled>
+                      </div>
+                 </div>
+                 <div class="row m-5">
+                    <div class="col-12 col-md-4">
+                        <label>Fecha vencimiento</label>
+                        <input class="form-control disabled" type="date" value="${response.fecha_vencimiento}" disabled>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label>Abonado</label>
+                        <input class="form-control disabled" value="${response.pagado}" disabled>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label>Restante</label>
+                        <input class="form-control disabled" value="${response.restante}" disabled>
+                    </div>
+                </div>
+                  <div class="row m-2">
+                      <div class="col-12 col-md-4">
+                          <label>Manzana</label>
+                          <input class="form-control" value="${response.resultado.manzana}">
+                      </div>
+                      <div class="col-12 col-md-4">
+                          <label>Lote</label>
+                          <input class="form-control" value="${response.resultado.lote}">
+                      </div>
+                      <div class="col-12 col-md-4">
+                          <label>Area</label>
+                          <input class="form-control" value="${response.resultado.area}">
+                      </div>
+                  </div>
+                  <div class="row mt-3">
+                      <div class="col-12 col-md-12">
+                          <ul class="list-group">
+                            <li class="list-group-item list-group-item-info">Colindancias</li>
+                            <li class="list-group-item"><b>Norte:</b> ${response.resultado.norte}</li>
+                            <li class="list-group-item"><b>Sur:</b> ${response.resultado.sur}</li>
+                            <li class="list-group-item"><b>Este:</b> ${response.resultado.este}</li>
+                            <li class="list-group-item"><b>Oeste:</b> ${response.resultado.oeste}</li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+            `,
+            confirmButtonText: 'Elegir',
+            showConfirmButton: false,
+            showCancelButton: false,
+            cancelButtonText: 'Cancelar', 
           })
         }
         

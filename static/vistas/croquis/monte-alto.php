@@ -1812,7 +1812,7 @@
          d="m 1095.7549,580.31936 45.036,8.42369 7.7887,-25.17217 -46.2454,-7.49392 z"
          id="path2408-02-9-8-4-2-1-2-1-7-8-85-8"
          sodipodi:nodetypes="ccccc"
-         inkscape:label="M-5-17" /><path
+         inkscape:label="M-5-18" /><path
          style="fill:none;stroke:#000000;stroke-width:1.10317px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
          d="m 835.41821,618.30959 19.26775,3.62335 4.39769,-24.55568 -19.00685,-3.51503 z"
          id="path2408-02-9-8-4-1-74-5"

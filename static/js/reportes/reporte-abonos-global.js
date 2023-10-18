@@ -61,6 +61,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
             total = abono_arreglo.cantidad
             tipo = abono_arreglo.tipo
             mes = abono_arreglo.mes
+            year = abono_arreglo.year
             no_abono = abono_arreglo.no_abono
             penalizacion_monto = parseFloat(abono_arreglo.penalizacion_monto)
             penalizacion_sumatoria += penalizacion_monto
@@ -69,7 +70,7 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
            
             total_form = parseFloat(total).toLocaleString("en");
             total_ = "$" + total_form
-            obj_abono = {"manzana": manzana, "lote": lote, "tipo": tipo, "no_abono": no_abono, "mes": mes, "total": total_}
+            obj_abono = {"manzana": manzana, "lote": lote, "tipo": tipo, "no_abono": no_abono, "mes": mes, "year": year, "total": total_, "penalizacion": penalizacion_monto}
             DatosGenerales.push(obj_abono)
         });    
     };
@@ -87,8 +88,10 @@ Heroica Matamoros, Tamps.`,110, 18, 'center');
     { header: 'Lote', dataKey: 'lote' },
     { header: 'Tipo', dataKey: 'tipo'},
     { header: 'No. abono', dataKey: 'no_abono'},
-    { header: 'mes', dataKey: 'mes' },
-    { header: 'total', dataKey: 'total' }
+    { header: 'Mes', dataKey: 'mes' },
+    { header: 'Año', dataKey: 'year' },
+    { header: 'Total', dataKey: 'total' },
+    { header: 'Penalización', dataKey: 'penalizacion' }
   ]
     //Tabla autotable
     doc.autoTable(({

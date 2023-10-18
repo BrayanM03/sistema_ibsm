@@ -58,11 +58,14 @@ function guardarTicketAbono(abono_id){
     lote = data.datos.lote  
     fecha = data.datos.datos_abono.fecha
     mes = data.datos.datos_abono.mes
+    year = data.datos.datos_abono.year
     total = data.datos.datos_abono.total
     tipo = data.datos.datos_abono.tipo
     no_abono = data.datos.datos_abono.no_abono
+   
+    let penalizacion = data.datos.datos_abono.penalizacion_monto;
   
-    DatosGenerales = [{"manzana": manzana,"lote": lote, "tipo": tipo,  "no_abono": no_abono, "mes": mes, "total": total}]
+    DatosGenerales = [{"manzana": manzana,"lote": lote, "tipo": tipo, "penalizacion": penalizacion,  "no_abono": no_abono, "mes": mes, "year": year, "total": total}]
     bodyContract = [{data: DatosGenerales}]
     //Tabla autotable
     doc.autoTable(({
@@ -78,7 +81,9 @@ function guardarTicketAbono(abono_id){
         { header: 'Tipo', dataKey: 'tipo'},
         { header: 'No. abono', dataKey: 'no_abono'},
         { header: 'Mes', dataKey: 'mes' },
+        { header: 'Año', dataKey: 'year' },
         { header: 'Total', dataKey: 'total' },
+        { header: 'Penalizacion', dataKey: 'penalizacion' },
       ],
     }))
   
@@ -88,7 +93,6 @@ function guardarTicketAbono(abono_id){
     doc.text("Saldo pendiente $" +  data.datos.saldo,129, 82); */
   
     /* penalizacion = parseFloat(data.datos.penalizacion); */
-    let penalizacion = data.datos.datos_abono.penalizacion_monto;
   
     total = parseFloat(total);
     const formateado_total_neto = total.toLocaleString("en");

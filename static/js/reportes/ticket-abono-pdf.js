@@ -59,9 +59,11 @@ function verTicketAbono(abono_id){
   mes = data.datos.datos_abono.mes
   total = data.datos.datos_abono.total
   tipo = data.datos.datos_abono.tipo
+  year = data.datos.datos_abono.year
+  penalizacion_monto = data.datos.datos_abono.penalizacion_monto
   no_abono = data.datos.datos_abono.no_abono
 
-  DatosGenerales = [{"manzana": manzana,"lote": lote, "tipo": tipo,  "no_abono": no_abono, "mes": mes, "total": total}]
+  DatosGenerales = [{"manzana": manzana,"lote": lote, "tipo": tipo,  "no_abono": no_abono, "mes": mes, "total": total, "year": year, "penalizacion_monto": penalizacion_monto}]
   bodyContract = [{data: DatosGenerales}]
   //Tabla autotable
   doc.autoTable(({
@@ -77,7 +79,9 @@ function verTicketAbono(abono_id){
       { header: 'Tipo', dataKey: 'tipo'},
       { header: 'No. abono', dataKey: 'no_abono'},
       { header: 'Mes', dataKey: 'mes' },
+      { header: 'Año', dataKey: 'year' },
       { header: 'Total', dataKey: 'total' },
+      { header: 'Penalización', dataKey: 'penalizacion_monto' },
     ],
   }))
 
@@ -91,7 +95,6 @@ function verTicketAbono(abono_id){
 
   total = parseFloat(total);
   const formateado_total_neto = total.toLocaleString("en");
-  console.log(penalizacion);
   
     const for_penalizacion = !penalizacion ? 0 : penalizacion.toLocaleString("en");
   

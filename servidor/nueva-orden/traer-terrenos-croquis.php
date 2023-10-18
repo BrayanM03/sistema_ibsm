@@ -6,7 +6,7 @@ include '../database/conexion.php';
 $_post = $_POST;
 
 $proyecto = $_post['proyecto'];
-$disp = $con->prepare("SELECT COUNT(t.id) FROM terrenos t LEFT JOIN detalle_orden de ON t.manzana = de.manzana AND t.lote = de.lote WHERE de.manzana IS NULL AND de.lote IS NULL AND t.proyecto =?");
+$disp = $con->prepare("SELECT COUNT(t.id) FROM terrenos t LEFT JOIN detalle_orden de ON t.manzana = de.manzana AND t.lote = de.lote WHERE (de.estatus = 'Vigente' OR de.estatus = 'Vencida') AND t.proyecto =?;");
 $disp->execute([$proyecto]);
 $total_disp = $disp->fetchColumn();
 $disp->closeCursor();
@@ -14,7 +14,7 @@ $disp->closeCursor();
 $datos = array();
 if($total_disp>0){
 // Creamos una consulta preparada
-$consulta = $con->prepare("SELECT t.* FROM terrenos t LEFT JOIN detalle_orden de ON t.manzana = de.manzana AND t.lote = de.lote WHERE de.manzana IS NULL AND de.lote IS NULL AND t.proyecto =?");
+$consulta = $con->prepare("SELECT t.*, de.estatus as estatus_dv FROM terrenos t LEFT JOIN detalle_orden de ON t.manzana = de.manzana AND t.lote = de.lote WHERE (de.estatus = 'Vigente' OR de.estatus = 'Vencida') AND t.proyecto =? ORDER BY t.id DESC;");
 $consulta->execute([$proyecto]);
 $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
 $consulta->closeCursor();

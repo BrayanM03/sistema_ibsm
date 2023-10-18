@@ -71,11 +71,12 @@ if ($total > 0) {
                    while ($rowx = $resp->fetch()) {
                        $no_abono = $rowx["no_abono"];
                        $mes = $rowx["mes"];
+                       $year = $rowx["year"];
                        $cantidad = $rowx["total"];
                        $tipo = $rowx["tipo"];
                        $penalizacion_monto = $rowx["penalizacion_monto"];
                        $data["abonos"][$detalle_id][] = array("manzana"=> $manzana, "lote"=> $lote, "no_abono"=> $no_abono,
-                       "mes"=> $mes, "cantidad"=> $cantidad, "tipo"=> $tipo, "penalizacion_monto"=> $penalizacion_monto);
+                       "mes"=> $mes, "year"=>$year, "cantidad"=> $cantidad, "tipo"=> $tipo, "penalizacion_monto"=> $penalizacion_monto);
                    }
                }else{
                 

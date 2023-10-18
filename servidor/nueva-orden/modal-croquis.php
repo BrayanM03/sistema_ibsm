@@ -42,7 +42,29 @@ if($total > 0) {
 
   if($total_disp>0){
     $estatus = false;
+    $orden_id =0;
+    $result_detalle_orden=[];
     $mensaje = 'Este terreno ya esta vendido';
+    $disp = $con->prepare("SELECT orden_id, pagado, restante, fecha_vencimiento FROM detalle_orden WHERE manzana = ? AND lote = ? AND id_proyecto = ?");
+    $disp->execute([$manzana, $lote, $proyecto]);
+    $result_detalle_orden= $disp->fetchAll();
+    $disp->closeCursor();
+    foreach ($result_detalle_orden as $key => $value) {
+      $orden_id = $value['orden_id'];
+      $pagado_terreno = $value['pagado'];
+      $restante_terreno = $value['restante'];
+      $fecha_vencimiento = $value['fecha_vencimiento'];
+    }
+
+    $disp = $con->prepare("SELECT cliente_etiqueta FROM ordenes WHERE id = ?");
+    $disp->execute([$orden_id]);
+    $cliente_nombre = $disp->fetchColumn();
+    $disp->closeCursor();
+  }else{
+    $cliente_nombre = '';
+    $pagado_terreno = '';
+    $restante_terreno = '';
+    $fecha_vencimiento = '';
   }
 
   $consulta = $con->prepare("SELECT * FROM terrenos WHERE manzana = ? AND lote = ? AND proyecto = ?");
@@ -56,7 +78,7 @@ if($total > 0) {
         $datos = $fila;
         
     }
-    $response = array("estatus" => $estatus, "resultado" => $datos, "mensaje" => $mensaje);
+    $response = array("estatus" => $estatus, "resultado" => $datos, "mensaje" => $mensaje, 'cliente' => $cliente_nombre, 'fecha_vencimiento'=>$fecha_vencimiento, 'restante'=>$restante_terreno, 'pagado'=>$pagado_terreno);
 }else{
   $response = array("estatus" => false, "resultado" => $datos, "post"=> $_post, "mensaje" => "Sin datos encontrados", 'query' => $contar);
 
