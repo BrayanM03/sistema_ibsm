@@ -1,6 +1,8 @@
 function realizarCompraVenta(){
     let user_sucursal = $("#sucursal").val()
     let user_project = localStorage.getItem("proyecto")
+   
+    let proyecto = $("#proyecto").val()
     
 
     let cliente = $("#nombre_cliente").attr("id_cliente")
@@ -27,7 +29,7 @@ function realizarCompraVenta(){
             type: "POST",
             url: "../servidor/nueva-orden/procesar-compra-venta.php",
             data: {
-                cliente, fecha, comentario, direccion_cliente, correo_cliente, telefono_cliente, user_project, user_sucursal
+                cliente, fecha, comentario, direccion_cliente, correo_cliente, telefono_cliente,proyecto, user_sucursal
             },
             dataType: "JSON",
             success: function (response) {

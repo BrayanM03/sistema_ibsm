@@ -25,6 +25,7 @@ $(document).ready(function () {
                 <div class='row'>
                     <div class='col-12 col-md-12'>
                         <div class="btn btn-primary" onclick="editarCliente(${row[0]})"><i class="fa-solid fa-pen-to-square"></i></div>
+                        <div class="btn btn-info" onclick="estadoCuentaCliente(${row[0]})"><i class="fa-solid fa-file-lines"></i></div>
                     </div>
                 </div>
                 `

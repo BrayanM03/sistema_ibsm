@@ -5,8 +5,10 @@ session_start();
     date_default_timezone_set('America/Matamoros');
 
     $user_sucursal = intval($_POST['user_sucursal']);
-    $user_project = intval($_POST['user_project']);
+    $user_project = intval($_POST['proyecto']);
 
+   /*  print_r($user_project);
+    die(); */
     $cliente_id = $_POST['cliente'];
     $fecha = $_POST['fecha'];
     $timestamp = strtotime($fecha);
@@ -37,6 +39,8 @@ session_start();
     $datos_clientes =  obtenerDatosCliente($con, $cliente_id, $direccion_cliente, $correo_cliente);
     if($datos_clientes == false){
         $cliente_name = 0;
+        $cliente_correo = 0;
+        $cliente_direccion = 0;
     }else{
         $cliente_name = $datos_clientes["nombre"];
         $cliente_correo = $datos_clientes["correo"];
@@ -76,6 +80,8 @@ session_start();
                     $correo_cliente,
                     $direccion_cliente
                     ]); 
+    $error = $resp->errorInfo(); 
+              
     $resp->closeCursor();
     
     $last_id = $con->lastInsertId();

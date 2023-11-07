@@ -26,7 +26,7 @@ updateSecondSelect()
 function updateSecondSelect() {
   // Obtener el valor seleccionado en el primer select
   const proyecto_value = proyecto_select.value;
-
+  const select_store = document.getElementById('sucursal');
 
   fetch('../servidor/nueva-orden/traer-datos-select.php', {
   method: 'POST',
@@ -38,6 +38,10 @@ function updateSecondSelect() {
 .then(response => response.json())
 .then(resultado => {
   if(resultado.estatus == true){
+    console.log(select_store);
+    select_store.value = resultado.resultado[0].sucursal_id;
+    select_store.disabled = true;
+    select_store.classList.add('disabled');
     manzana_select.innerHTML = "<option value='null'>Selecciona una manzana</option>";
     resultado.resultado.forEach(element => {
       manzana_select.innerHTML += ` 
@@ -175,9 +179,30 @@ lote_select.onchange = updatePrice;
    
    $("#plazo").keyup(function (e) { 
       let plazo = document.getElementById("plazo").value
+      let adelanto1 = document.getElementById("enganche_1").value
+      let adelanto2 = document.getElementById("enganche_2").value
+      let adelanto3 = document.getElementById("enganche_3").value
+      if (adelanto1 === null || adelanto1 === undefined || adelanto1 === "") {
+        adelanto1 =0;
+      }else{
+        adelanto1 = parseFloat(adelanto1);
+      }
+      if (adelanto2 === null || adelanto2 === undefined || adelanto2 === "") {
+        adelanto2 =0;
+      }else{
+        adelanto2 = parseFloat(adelanto2);
 
+      }
+      if (adelanto3 === null || adelanto3 === undefined || adelanto3 === "") {
+        adelanto3 =0;
+      }else{
+        adelanto3 = parseFloat(adelanto3);
+
+      }
+
+      let suma_adelantos = adelanto1 + adelanto2 + adelanto3;
         if(plazo.trim().length !== 0){
-          let mensualidad = precio / plazo
+          let mensualidad = (precio - suma_adelantos) / plazo
           let mens = mensualidad.toFixed(2)
           $("#mensualidad").val(mens)
         }

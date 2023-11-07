@@ -183,6 +183,21 @@
             <input class="form-field" id="oeste" placeholder="Colindancia al oeste" type="text">
         </div>
 
+        <div class="row mt-2">
+            <div class="col-12 col-md-4">
+                <label for="enganche_1"><b>Enganche 1</b></label>
+                <input class="form-field" id="enganche_1" placeholder="0.00" type="number">
+            </div>
+            <div class="col-12 col-md-4">
+                <label for="enganche_2"><b>Enganche 2</b></label>
+                <input class="form-field" id="enganche_2" placeholder="0" type="number">
+            </div>
+            <div class="col-12 col-md-4">
+                <label for="enganche_3"><b>Enganche 3</b></label>
+                <input class="form-field" id="enganche_3" placeholder="0.00" type="number">
+            </div>
+        </div>
+        
         <div class="row mt-2"> 
             <div class="col-12 col-md-3">
                 <label for="area"><b>Area</b></label>
@@ -201,22 +216,6 @@
                 <input class="form-field" id="mensualidad" placeholder="0.00" type="number">
             </div>
         </div>
-
-        <div class="row mt-2">
-            <div class="col-12 col-md-4">
-                <label for="enganche_1"><b>Enganche 1</b></label>
-                <input class="form-field" id="enganche_1" placeholder="0.00" type="number">
-            </div>
-            <div class="col-12 col-md-4">
-                <label for="enganche_2"><b>Enganche 2</b></label>
-                <input class="form-field" id="enganche_2" placeholder="0" type="number">
-            </div>
-            <div class="col-12 col-md-4">
-                <label for="enganche_3"><b>Enganche 3</b></label>
-                <input class="form-field" id="enganche_3" placeholder="0.00" type="number">
-            </div>
-        </div>
-
 
         </div>
         
