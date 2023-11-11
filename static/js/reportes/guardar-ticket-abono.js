@@ -151,6 +151,7 @@ function guardarTicketAbono(abono_id){
         { header: 'No. abono', dataKey: 'no_abono'},
         { header: 'Mes', dataKey: 'mes' },
         { header: 'Total', dataKey: 'total' },
+        { header: 'Penalizacion', dataKey: 'penalizacion' },
       ],
     }))
   

@@ -151,6 +151,7 @@ doc.text(cliente_mayus,40, 162);
       { header: 'No. abono', dataKey: 'no_abono'},
       { header: 'Mes', dataKey: 'mes' },
       { header: 'Total', dataKey: 'total' },
+      { header: 'Penalización', dataKey: 'penalizacion_monto' },
     ],
   }))
 
