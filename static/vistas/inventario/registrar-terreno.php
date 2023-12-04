@@ -60,16 +60,7 @@ date_default_timezone_set('America/Matamoros');
                             <div class="col-12 col-md-4">
 
                                 <label for="sucursal">Sucursal</label>
-                                <select id="sucursal" class="form-field 
-                                <?php
-                                if($rol != 'manager'){
-                                    echo 'disabled'; }
-                                    ?>"
-                                <?php 
-                                if($rol != 'manager'){
-                                        echo 'disabled'; }
-                                ?>
-                                >
+                                <select id="sucursal" class="form-field">
                                 <?php
                                      
                                       
