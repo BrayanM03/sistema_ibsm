@@ -23,6 +23,10 @@ function clickNuevoProducto(){
 
           $("#sucursal").change(()=>{
             setearProyectos("lote-codigo")
+            setTimeout(()=>{
+              setearManzanas()
+
+            },30)
           })
 
           $("#proyecto").change(()=>{
