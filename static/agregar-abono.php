@@ -279,18 +279,49 @@ if (empty($_SESSION["id"])) {
     <script src="js/progressjs/progressbarmin.js"></script>
 
     <!-- Mis scripts --> 
-    <script src="js/abonos/reload.js"></script>
+    <!-- <script src="js/abonos/reload.js"></script>
     <script src="js/abonos/nuevo-abono.js"></script>
     <script src="js/abonos/realizar-abono.js"></script>
     <script src="js/abonos/penalizaciones.js"></script>
 
     <script src="js/reportes/logo-monte-alto.js"></script>
+    <script src="js/reportes/logo-valle-gracia.js"></script>
+    <script src="js/reportes/logo-villa-anaiz.js"></script>
+
     <script src="js/reportes/logo-letras-abajo.js"></script>
     <script src="js/reportes/logo-whatsapp.js"></script>
     <script src="js/reportes/logo-address.js"></script>
     <script src="js/reportes/logo-cb.js"></script>
     <script src="js/reportes/guardar-ticket-abono.js"></script>
-    <script src="js/reportes/ticket-abono-pdf.js"></script>
+    <script src="js/reportes/ticket-abono-pdf.js"></script> -->
 </body>
+<script>
+     function appendJS(url) {
+        var s = document.createElement('script');
+        s.src = url + '?v=' + Date.now();
+        document.body.appendChild(s);
+        }
 
+        function appendCSS(url) {
+        var s = document.createElement('link');
+        s.rel = 'stylesheet';
+        s.href = url + '?v=' + Date.now();
+        document.body.appendChild(s);
+        }
+    appendJS("js/abonos/reload.js");
+    appendJS("js/abonos/nuevo-abono.js");
+    appendJS("js/abonos/realizar-abono.js");
+    appendJS("js/abonos/penalizaciones.js");
+
+    appendJS("js/reportes/logo-monte-alto.js");
+    appendJS("js/reportes/logo-valle-gracia.js");
+    appendJS("js/reportes/logo-villa-anaiz.js");
+
+    appendJS("js/reportes/logo-letras-abajo.js");
+    appendJS("js/reportes/logo-whatsapp.js");
+    appendJS("js/reportes/logo-address.js");
+    appendJS("js/reportes/logo-cb.js");
+    appendJS("js/reportes/guardar-ticket-abono.js");
+    appendJS("js/reportes/ticket-abono-pdf.js");
+</script>
 </html>

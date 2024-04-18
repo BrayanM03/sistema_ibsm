@@ -16,7 +16,7 @@ if ($_POST) {
         while ($row_terreno = $consultar->fetch()) {
             $estatus = $row_terreno["estatus"];
             if($estatus != "Disponible") {
-                $proyecto = $row_terreno["proyecto"];
+                $proyecto = intval($row_terreno["proyecto"]);
                 $manzana = $row_terreno["manzana"];
                 $lote = $row_terreno["lote"];
 

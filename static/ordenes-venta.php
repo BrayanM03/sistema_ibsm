@@ -100,7 +100,7 @@ if (empty($_SESSION["id"])) {
                                        </div>
                                        <div class="col-12 col-md-3">
                                             <label for="sucursal">Sucursal</label>
-                                            <select onchange="setearProyectos(1)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                            <select onchange="setearProyectos(1)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
                                                 <?php
                                                     include "../servidor/database/conexion.php";
                                                     date_default_timezone_set('America/Matamoros');
@@ -134,7 +134,7 @@ if (empty($_SESSION["id"])) {
                                         </div>
                                         <div class="col-12 col-md-3">
                                             <label for="proyecto">Proyecto</label>
-                                            <select onchange="inicializarDataTableHistorial()" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                            <select onchange="inicializarDataTableHistorial()" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
                                                 
                                             </select>
                                         </div>
@@ -196,12 +196,14 @@ if (empty($_SESSION["id"])) {
     <script src="./js/abonos/bootstrap-select.min.js"></script>
 
     <!-- Mis scripts -->
-    <script src="js/historial/funciones-proyecto.js"></script>
+    <!-- <script src="js/historial/funciones-proyecto.js"></script>
     <script src="js/reportes/numero_letras.js"></script>
     <script src="js/reportes/numero_letras_sin_moneda.js"></script>
     <script src="js/historial/lista-ordenes.js"></script>
     <script src="js/nueva-orden/ver-detalle-orden.js"></script>
     <script src="js/reportes/logo-monte-alto.js"></script>
+    <script src="js/reportes/logo-valle-gracia.js"></script>
+    <script src="js/reportes/logo-villa-anaiz.js"></script>
     <script src="js/reportes/logo-letras-abajo.js"></script>
     <script src="js/reportes/logo-whatsapp.js"></script>
     <script src="js/reportes/logo-address.js"></script>
@@ -216,10 +218,45 @@ if (empty($_SESSION["id"])) {
     <script src="js/reportes/corte.js"></script>
     <script src="js/historial/enviar-correo.js"></script>
     <script src="js/reportes/guardar-contrato.js"></script>
-    <script src="js/reportes/guardar-ticket-abono.js"></script>
+    <script src="js/reportes/guardar-ticket-abono.js"></script> -->
 
 
     <script>
+        function appendJS(url) {
+        var s = document.createElement('script');
+        s.src = url + '?v=' + Date.now();
+        document.body.appendChild(s);
+        }
+
+        function appendCSS(url) {
+        var s = document.createElement('link');
+        s.rel = 'stylesheet';
+        s.href = url + '?v=' + Date.now();
+        document.body.appendChild(s);
+        }
+        appendJS("js/historial/funciones-proyecto.js");
+        appendJS("js/reportes/numero_letras.js");
+        appendJS("js/reportes/numero_letras_sin_moneda.js");
+        appendJS("js/historial/lista-ordenes.js");
+        appendJS("js/nueva-orden/ver-detalle-orden.js");
+        appendJS("js/reportes/logo-monte-alto.js");
+        appendJS("js/reportes/logo-valle-gracia.js");
+        appendJS("js/reportes/logo-villa-anaiz.js");
+        appendJS("js/reportes/logo-letras-abajo.js");
+        appendJS("js/reportes/logo-whatsapp.js");
+        appendJS("js/reportes/logo-address.js");
+        appendJS("js/reportes/logo-cb.js");
+        appendJS("js/reportes/plantilla-contrato.js");
+        appendJS("js/historial/eliminar-orden.js");
+        appendJS("js/historial/eliminar-abono.js");
+        appendJS("js/historial/eliminar-detalle.js");
+        appendJS("js/historial/documentos.js");
+        appendJS("js/reportes/ticket-abono-pdf.js");
+        appendJS("js/reportes/reporte-abonos-global.js");
+        appendJS("js/reportes/corte.js");
+        appendJS("js/historial/enviar-correo.js");
+        appendJS("js/reportes/guardar-contrato.js");
+        appendJS("js/reportes/guardar-ticket-abono.js");
         window.jsPDF = window.jspdf.jsPDF;
     </script>
 

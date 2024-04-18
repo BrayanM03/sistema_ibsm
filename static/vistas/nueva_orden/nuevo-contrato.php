@@ -107,7 +107,7 @@
         </div>
         <div class="col-12 col-md-3">
             <label for="costo">Proyecto</label>
-            <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+            <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
                 <option value="null">Selecciona un proyecto</option>
                 <?php
                                         

@@ -13,7 +13,15 @@ function verTicketAbono(abono_id){
     .then(response => response.json())
     .then((data) =>{
   
-      logo = data_logo_montealto.replace(/[\s"\\]/gm, "");
+      //Ajsutando logo dependiendo del proyecto
+      if(data.datos.id_proyecto==6){
+        logo = data_logo_montealto.replace(/[\s"\\]/gm, "");
+      }else if(data.datos.id_proyecto==10){
+        logo = data_logo_vallegracia.replace(/[\s"\\]/gm, "");
+      }else if(data.datos.id_proyecto==9){
+        logo = data_logo_villaanaiz.replace(/[\s"\\]/gm, "");
+      }
+
       logo_cb = logo_letras_abajo.replace(/[\s"\\]/gm, "");
   
       logo_whats = logo_whatsapp.replace(/[\s"\\]/gm, "");
@@ -150,6 +158,7 @@ doc.text(cliente_mayus,40, 162);
       { header: 'Tipo', dataKey: 'tipo'},
       { header: 'No. abono', dataKey: 'no_abono'},
       { header: 'Mes', dataKey: 'mes' },
+      { header: 'Año', dataKey: 'year' },
       { header: 'Total', dataKey: 'total' },
       { header: 'Penalización', dataKey: 'penalizacion_monto' },
     ],

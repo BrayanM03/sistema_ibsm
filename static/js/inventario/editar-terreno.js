@@ -88,7 +88,7 @@
             if(response.estatus == true){
               document.getElementById('proyecto-t').innerHTML = '';
          
-
+ 
                response.datos.forEach(element => {
            
                 let option = document.createElement("option");
@@ -105,6 +105,8 @@
                 $("#este").val(response.terrenos.este);
                 $("#oeste").val(response.terrenos.oeste);
                 $("#area").val(response.terrenos.area);
+                $("#proyecto-t").val(response.terrenos.proyecto)
+           
 
                 //setetando manzanas
                 $.ajax({

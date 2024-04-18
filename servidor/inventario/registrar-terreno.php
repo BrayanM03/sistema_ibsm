@@ -49,7 +49,7 @@ if ($_POST) {
 
         $response = array("status"=>true, "message"=> "Producto agregado correctamente", "id"=>$last_id, "data"=>$_POST);
     }else{
-
+        $last_id =0;
         $response = array("status"=>false, "message"=> "Este terreno ya fue agregado", "id"=>$last_id, "data"=>$_POST);
     }
 

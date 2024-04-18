@@ -25,18 +25,10 @@ $primaryKey = 'id';
 $table = "terrenos";
 $user_rol = $_SESSION["rol"];
 $manzana = $_GET["manzana"];
-if($user_rol != "manager"){
-	$user_sucursal = $_SESSION["sucursal_id"];
-	$user_project = $_SESSION["proyecto_id"];
-	$where = "proyecto = ". $user_project . " AND sucursal = " . $user_sucursal .' AND manzana = ' . $manzana; 
 
-}else{
-	$user_sucursal = $_GET["sucursal"];
-	$user_project = $_GET["proyecto"];
-	$where = "proyecto = ". $user_project . " AND sucursal = " . $user_sucursal .' AND manzana = ' . $manzana; 
-
-}
-
+$user_sucursal = $_GET["sucursal"];
+$user_project = $_GET["proyecto"];
+$where = "proyecto = ". $user_project . " AND sucursal = " . $user_sucursal .' AND manzana = ' . $manzana; 
 
 // Array of database columns which should be read and sent back to DataTables.
 // The `db` parameter represents the column name in the database, while the `dt`

@@ -75,7 +75,7 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor') {
                                        </div>
                                        <div class="col-12 col-md-3">
                                             <label for="sucursal">Sucursal</label>
-                                            <select onchange="setearProyectos(this.value, null)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                            <select onchange="setearProyectos(this.value, null)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
                                                 <?php
                                                     include "../servidor/database/conexion.php";
                                                     date_default_timezone_set('America/Matamoros');
@@ -109,7 +109,7 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor') {
                                         </div>
                                         <div class="col-12 col-md-3">
                                             <label for="proyecto">Proyecto</label>
-                                            <select onchange="setearManzanas();" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
+                                            <select onchange="setearManzanas();" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
                                                 
                                             </select>
                                         </div>
@@ -185,16 +185,35 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor') {
     <script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
     <!-- Mis scripts -->
     
-    <script src="js/inventario/sorting-natural.js"></script>
-    <script src="js/inventario/funciones-inventario.js"></script><!-- 
-    <script src="js/inventario/funciones-proyectos.js"></script>
-    <script src="js/inventario/funciones-manzanas.js"></script> -->
+    <!-- <script src="js/inventario/sorting-natural.js"></script>
+    <script src="js/inventario/funciones-inventario.js"></script>
     <script src="js/inventario/traer-lista.js"></script>
-    <script src="js/inventario/editar-terreno.js"></script>
+    <script src="js/inventario/editar-terreno.js"></script> -->
     
 
 
     <script>
+        //Anexando dinamicamente un versionado de los scripts
+         function appendJS(url) {
+        var s = document.createElement('script');
+        s.src = url + '?v=' + Date.now();
+        document.body.appendChild(s);
+        }
+
+        function appendCSS(url) {
+        var s = document.createElement('link');
+        s.rel = 'stylesheet';
+        s.href = url + '?v=' + Date.now();
+        document.body.appendChild(s);
+        }
+
+      
+        appendJS("js/inventario/traer-lista.js");
+        appendJS("js/inventario/editar-terreno.js");
+        appendJS("js/inventario/sorting-natural.js");
+        appendJS("js/inventario/funciones-inventario.js");
+
+
         $(".sidebar-link").hover(
   function () {
     var hijo =  $(this).children(":first")

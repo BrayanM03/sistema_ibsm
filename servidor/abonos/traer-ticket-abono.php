@@ -18,8 +18,8 @@ if ($total > 0) {
     $re = $con->prepare($select);
     $re->execute([$folio]);
     while ($rows = $re->fetch()) {
-         $orden_id = $rows["orden_id"];
-         $detalle_id = $rows["detalle_id"];
+         $orden_id = $rows['orden_id'];
+         $detalle_id = $rows['detalle_id'];
 
          $select_c = "SELECT COUNT(*) FROM ordenes WHERE id =?";
          $re = $con->prepare($select_c);
@@ -32,12 +32,12 @@ if ($total > 0) {
             $rez = $con->prepare($select);
             $rez->execute([$orden_id]);
             while($rowz = $rez->fetch()){
-                $cliente = $rowz["cliente_etiqueta"];
-                $id_cliente = $rowz["id_cliente"];
-                $correo = $rowz["correo"];
-                $data["cliente"] = $cliente;
-                $data["id_cliente"] = $id_cliente;
-                $data["correo"] = $correo;
+                $cliente = $rowz['cliente_etiqueta'];
+                $id_cliente = $rowz['id_cliente'];
+                $correo = $rowz['correo'];
+                $data['cliente'] = $cliente;
+                $data['id_cliente'] = $id_cliente;
+                $data['correo'] = $correo;
             }
             $rez->closeCursor();
          }
@@ -54,26 +54,28 @@ if ($total > 0) {
             $rexz->execute([$detalle_id]);
             $penalizacion = 0;
             while($rowxz = $rexz->fetch()){
-                $pagado = $rowxz["pagado"];
-                $saldo = $rowxz["restante"];
-                $proyecto = $rowxz["proyecto"];
-                $manzana = $rowxz["manzana"];
-                $lote = $rowxz["lote"];
-                $precio = $rowxz["precio"];
+                $pagado = $rowxz['pagado'];
+                $saldo = $rowxz['restante'];
+                $proyecto = $rowxz['proyecto'];
+                $id_proyecto = $rowxz['id_proyecto'];
+                $manzana = $rowxz['manzana'];
+                $lote = $rowxz['lote'];
+                $precio = $rowxz['precio'];
                 
-                if($rowxz["estatus"] == "Vencido"){
+                if($rowxz['estatus'] == 'Vencido'){
                     
                     $penalizacion += 250;
                 }else{
                     $penalizacion += 0;
                 }
-                $data["pagado"] = $pagado;
-                $data["saldo"] = $saldo;
-                $data["proyecto"] = $proyecto;
-                $data["manzana"] = $manzana;
-                $data["lote"] = $lote;
-                $data["precio"] = $precio;
-                $data["penalizacion"] = $penalizacion;
+                $data['pagado'] = $pagado;
+                $data['saldo'] = $saldo;
+                $data['proyecto'] = $proyecto;
+                $data['id_proyecto'] = $id_proyecto;
+                $data['manzana'] = $manzana;
+                $data['lote'] = $lote;
+                $data['precio'] = $precio;
+                $data['penalizacion'] = $penalizacion;
             }
             $rexz->closeCursor();
          }
@@ -81,13 +83,13 @@ if ($total > 0) {
         /*$datos_cliente = traerDatoCliente($id_cliente, $con);
         $rows["datos_cliente"] = $datos_cliente; */
 
-        $data["datos_abono"] = $rows;
+        $data['datos_abono'] = $rows;
     }
     $re->closeCursor();
 
-    $response =  array("estatus" => true, "mensaje"=> "Datos encontrados", "datos" => $data);
+    $response =  array('estatus' => true, 'mensaje'=> 'Datos encontrados', 'datos' => $data);
 }else{
-    $response =  array("estatus" => false, "mensaje"=> "No hay datos encontrados","datos" => null);
+    $response =  array('estatus' => false, 'mensaje'=> 'No hay datos encontrados', 'datos' => null);
 
 }
 
