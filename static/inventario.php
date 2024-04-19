@@ -208,10 +208,10 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor') {
         }
 
       
-        appendJS("js/inventario/traer-lista.js");
-        appendJS("js/inventario/editar-terreno.js");
         appendJS("js/inventario/sorting-natural.js");
         appendJS("js/inventario/funciones-inventario.js");
+        appendJS("js/inventario/traer-lista.js");
+        appendJS("js/inventario/editar-terreno.js");
 
 
         $(".sidebar-link").hover(
