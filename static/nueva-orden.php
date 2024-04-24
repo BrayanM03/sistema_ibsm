@@ -112,6 +112,9 @@ if (empty($_SESSION["id"])) {
     <script src="./js/nueva-orden/ver-detalle-orden.js"></script>
 
    <script src="js/reportes/logo-monte-alto.js"></script>
+   <script src="js/reportes/logo-valle-gracia.js"></script>
+   <script src="js/reportes/logo-villa-anaiz.js"></script>
+
     <script src="js/reportes/logo-cb.js"></script>
     <script src="js/reportes/plantilla-contrato.js"></script>
     <script src="js/reportes/guardar-contrato.js"></script> 
