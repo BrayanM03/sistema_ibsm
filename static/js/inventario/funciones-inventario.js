@@ -96,3 +96,7 @@ function setearProyectos(sucursal, project){
     }
     
   }
+
+  function descargarReporteInventario(){
+    window.open('../servidor/reportes/excel-inventario.php', '_blank');
+  }

@@ -57,6 +57,7 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor') {
                                 
                             ?>
                             <a href="registrar-terreno.php"><div class="btn btn-success">Agregar nuevo</div></a>
+                            <a href="#"><div class="btn btn-info" onclick="descargarReporteInventario()">Descargar reporte</div></a>
                             <?php
                            // }
                             ?>

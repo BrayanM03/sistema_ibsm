@@ -29,6 +29,11 @@ $(document).ready(function () {
               return precio_unit;
             } },
             { data:6, title:'Plazo'},
+            { data:null, title:'Enganche', render:(row)=>{
+              let suma_enganches_sf = parseFloat(row[9]) + parseFloat(row[10]) + parseFloat(row[11])
+              let suma_enganches_ft = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(suma_enganches_sf)
+              return suma_enganches_ft;
+            } },
            
             { data:null, title:'Opciones', render: function(row){
                 return `
@@ -56,7 +61,10 @@ $(document).ready(function () {
       dataType: "JSON",
       success: function (response) {
         let importee = parseFloat(response.importe)
+        let suma_enganches = parseFloat(response.enganche)
+        let suma_enganches_ft_ =  Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(suma_enganches)
         let importe =  importee.toLocaleString("en");
+        $("#enganche_final").text(suma_enganches_ft_)
         $("#total_final").text("$"+importe)
       }
     });

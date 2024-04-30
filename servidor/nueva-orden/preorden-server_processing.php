@@ -42,7 +42,10 @@ $columns = array(
 	array( 'db' => 'precio', 'dt' => 5 ),
 	array( 'db' => 'plazo', 'dt' => 6 ),
 	array( 'db' => 'usuario_id',  'dt' => 7 ),
-	array( 'db' => 'area',  'dt' => 8 )
+	array( 'db' => 'area',  'dt' => 8 ),
+	array( 'db' => 'enganche_1',  'dt' => 9 ),
+	array( 'db' => 'enganche_2',  'dt' => 10 ),
+	array( 'db' => 'enganche_3',  'dt' => 11 )
 /* 	array(
 		'db'        => 'start_date',
 		'dt'        => 4,

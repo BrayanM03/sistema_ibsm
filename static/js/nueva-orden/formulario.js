@@ -13,7 +13,7 @@ $("#cantidad").on("keyup change", ()=>{
   colocarDatosDePreciosEnLabel()
 })
 
-traerTotales()
+traerTotales(0)
 
 producto_buscador.select2({
     placeholder: "Productos",
@@ -153,9 +153,10 @@ function agregarATabla(){
   let oeste = $("#oeste").val()
   let area = $("#area").val()
 
-  let enganche_1 = $("#enganche_1").val()
-  let enganche_2 = $("#enganche_2").val()
-  let enganche_3 = $("#enganche_3").val()
+  let enganche_1 = $("#enganche_1").val().trim() == '' ? 0 : parseFloat($("#enganche_1").val())
+  let enganche_2 = $("#enganche_2").val().trim() == '' ? 0 : parseFloat($("#enganche_2").val())
+  let enganche_3 = $("#enganche_3").val().trim() == '' ? 0 : parseFloat($("#enganche_3").val())
+  console.log(enganche_1);
   let plazo = $("#plazo").val()
   let mensualidad = $("#mensualidad").val()
 
@@ -218,6 +219,13 @@ function agregarATabla(){
               let importee = parseFloat(response.importe)
               let importe =  importee.toLocaleString("en");
               $("#total_final").text("$"+importe)
+              $("#total_final").attr('monto', importe)
+              let enganche_acumulada = parseFloat($("#total_final").attr('enganche_suma'));
+              let enganche_suma = enganche_1 + enganche_2 + enganche_3 + enganche_acumulada;
+              let suma_enganches_ft__ =  Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(enganche_suma ) 
+              $("#enganche_final").text(suma_enganches_ft__)
+              $("#total_final").attr('enganche_suma', enganche_suma);
+
             }
           });
          
@@ -261,12 +269,13 @@ function eliminarProducto(id_prod){
         success: function (response) {
         
         tabla.ajax.reload(null, false)
-        traerTotales()
+        traerTotales(0)
         Toast.fire({
           icon: 'success',
           title: response.mensj
         })
-          
+0
+        
         }
     });
 
@@ -287,6 +296,11 @@ function traerTotales(tipo){
     let neto = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(response.importe)
 
      $("#total_final").text(neto)
+     $("#total_final").attr('monto', response.importe)
+     let suma_enganches = parseFloat(response.enganche)
+      let suma_enganches_ft_ =  Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(suma_enganches)  
+      $("#enganche_final").text(suma_enganches_ft_)
+     $("#total_final").attr('enganche_suma', response.enganche);
     }
   });
 }

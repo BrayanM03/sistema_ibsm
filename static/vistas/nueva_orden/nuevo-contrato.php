@@ -249,23 +249,24 @@
 
     </table>
 
-    <div class="row justify-content-end">
+    <div class="row justify-content-end mt-3">
         <div class="col-12 col-md-3">
         <div id="area-totales">
             <div class="row">
             <div class="col-12 col-md-6" style="display:flex; flex-direction:column; align-items:end">
               <!--   <span class="span-pric">Subtotal</span>
                 <span class="span-pric">Descuento</span>
-                <span class="span-pric">Tasa </span>
-                <span class="span-pric">Impuesto</span> -->
-                <span class="total">Total</span>
+                <span class="span-pric">Tasa </span>-->
+                <span class="span-pric"><b>Enganche</b></span> 
+                <span class="total"><b>Total</b></span>
             </div>
             <div class="col-12 col-md-6" style="display:flex; flex-direction:column; align-items:end">
             <!-- <span class="span-pric" id="subtotal_final">$0.00</span>
             <span class="span-pric" id="descuento_final">$0.00</span>
             <span class="span-pric" id="tasa_final">0%</span>
             <span class="span-pric" id="impuesto_final">$0.00</span> -->
-            <span class="span-pric total" id="total_final">$0.00</span>
+            <span class="span-pric total" id="enganche_final">$0.00</span>
+            <span class="span-pric total" id="total_final" enganche_suma="0">$0.00</span>
 
             </div>
             </div>

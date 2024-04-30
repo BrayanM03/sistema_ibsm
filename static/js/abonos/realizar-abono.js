@@ -1,13 +1,14 @@
 
 function capturarDatos(orden_id, detalle_id){
 
-    let monto_abono = $("#monto-abono").val() 
+    let monto_abono = $("#monto-abono").val().trim() == '' ? 0 : $("#monto-abono").val() 
     let mes_abono = $("#mes-abono").val()
     let year_abono = $("#year-abono").val()
     let fecha_abono = $("#fecha-abono").val()
     let tipo_abono = $("#tipo-abono").val()
 
     if(monto_abono <= 0 || monto_abono == "" || monto_abono == null){
+       
         Toast.fire({
             icon: 'error',
             title:  "Escribe un abono, la cantidad no debe ser negativa"
@@ -17,86 +18,117 @@ function capturarDatos(orden_id, detalle_id){
             icon: 'error',
             title:  "Escribe una fecha" 
           })
-    }if(mes_abono.length == null){
+    }else if(mes_abono.length == null){
         Toast.fire({
             icon: 'error',
             title:  "Selecciona un mes de abono o adelanto" 
           })
     }else{
 
-        if(tipo_abono == "Adelanto"){
-
-            let mensualidad = parseFloat($("#mensualidad-label").attr("mensualidad"))
-            let mensualidad_calc =  parseFloat(monto_abono) / mes_abono.length
-            let diferencia =  mensualidad - mensualidad_calc;
-            console.log(mensualidad_calc);
-            console.log(mensualidad);
-            console.log(diferencia);
-            
-            if(mensualidad_calc == mensualidad){
-                realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
-            }else if(mensualidad_calc >= mensualidad && mes_abono.length == 1){
-
-                Swal.fire({
-                    icon: "warning",
-                    html: `<b>Advertencia:</b> El monto calculado es mayor al numero de meses elegidos,
-                    la diferencia no se reflejará.
-                     `
-                })
-
-            }else if(mensualidad_calc >= mensualidad){
-                Swal.fire({
-                    icon: "warning",
-                    html: `<b>Advertencia:</b> El monto calculado es mayor a la mensualidad, la diferencia se cargara al ultimo mes
-                    ¿Quieres realizarlo?`,
-                    showCancelButton: true,
-                    cancelButtonText: "Mejor no",
-                    confirmButtonText: "Si"
-                }).then((re)=>{
-                    if(re.isConfirmed){
-                        realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+        let ftmoneda_monto = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(monto_abono)
+        Swal.fire({
+            title: 'Ingresa el monto que recibes del cliente',
+            html: `
+                <div class="container">
+                   <div class="row">
+                       <div class="col-12">
+                            <input type="number" name="monto_recibido" id="monto_recibido" class="form-field" placeholder="0.00">
+                       </div>
+                       <div class="col-12 mt-3">
+                            <span>La suma de los enganches fue ${ftmoneda_monto}, debes devolver: </span> <input type="text" class="form-field mt-2" id="devolucion" placeholder="0.00" style="background-color:whitesmoke" disabled>
+                       </div>
+            `,
+            didOpen: function(){
+                $("#monto_recibido").on('keyup', function(){
+                    let actual_val = $("#monto_recibido").val().trim()=='' ? 0 : $("#monto_recibido").val();
+                    let cambio = parseFloat(actual_val) - parseFloat(monto_abono);
+                    if(cambio < 0){
+                        $("#devolucion").css('border', '1px solid red');
+                        $("#devolucion").val('Cambio negativo')
+                    }else{
+                        $("#devolucion").css('border', '1px solid green');
+                        $("#devolucion").val(cambio)
                     }
-                })
-               
-            }else if(mensualidad_calc < mensualidad && mes_abono.length == 1){
-                Swal.fire({
-                    icon: "warning",
-                    html: `<b>Advertencia:</b> El monto calculado es menor a la mensualidad, 
-                    ¿Quieres realizarlo?`,
-                    cancelButtonText: "Mejor no",
-                    confirmButtonText: "Si"
-                }).then((re)=>{
-                    if(re.isConfirmed){
-                        realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
-                    }
-                })
-
-            }else if(mensualidad_calc < mensualidad){
-                Swal.fire({
-                    icon: "warning",
-                    html: `<b>Advertencia:</b> El monto calculado es menor a las mensualidades,
-                     la diferencia se cargara al ultimo mes
-                    ¿Quieres realizarlo?`,
-                    showCancelButton:true,
-                     cancelButtonText: "Mejor no",
-                     confirmButtonText: "Si"
-                 }).then((re)=>{
-                     if(re.isConfirmed){
-                         realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
-                     }
-                 })
-
-            }else{
-                Swal.fire({
-                    icon: "error",
-                    html: `Ha ocurrido un error con el procesamiento de las cantidades`
-                })
-            }
-          
-        }else{
-            realizarAbono(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
-        }
     
+                })
+            },
+            confirmButtonText: 'Realizar abono',
+            showCloseButton: true
+        }).then(function(r){
+            if(r.isConfirmed){
+                if(tipo_abono == "Adelanto"){
+
+                    let mensualidad = parseFloat($("#mensualidad-label").attr("mensualidad"))
+                    let mensualidad_calc =  parseFloat(monto_abono) / mes_abono.length
+                    let diferencia =  mensualidad - mensualidad_calc;
+                    console.log(mensualidad_calc);
+                    console.log(mensualidad);
+                    console.log(diferencia);
+                    
+                    if(mensualidad_calc == mensualidad){
+                        realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                    }else if(mensualidad_calc >= mensualidad && mes_abono.length == 1){
+        
+                        Swal.fire({
+                            icon: "warning",
+                            html: `<b>Advertencia:</b> El monto calculado es mayor al numero de meses elegidos,
+                            la diferencia no se reflejará.
+                             `
+                        })
+        
+                    }else if(mensualidad_calc >= mensualidad){
+                        Swal.fire({
+                            icon: "warning",
+                            html: `<b>Advertencia:</b> El monto calculado es mayor a la mensualidad, la diferencia se cargara al ultimo mes
+                            ¿Quieres realizarlo?`,
+                            showCancelButton: true,
+                            cancelButtonText: "Mejor no",
+                            confirmButtonText: "Si"
+                        }).then((re)=>{
+                            if(re.isConfirmed){
+                                realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                            }
+                        })
+                       
+                    }else if(mensualidad_calc < mensualidad && mes_abono.length == 1){
+                        Swal.fire({
+                            icon: "warning",
+                            html: `<b>Advertencia:</b> El monto calculado es menor a la mensualidad, 
+                            ¿Quieres realizarlo?`,
+                            cancelButtonText: "Mejor no",
+                            confirmButtonText: "Si"
+                        }).then((re)=>{
+                            if(re.isConfirmed){
+                                realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                            }
+                        })
+        
+                    }else if(mensualidad_calc < mensualidad){
+                        Swal.fire({
+                            icon: "warning",
+                            html: `<b>Advertencia:</b> El monto calculado es menor a las mensualidades,
+                             la diferencia se cargara al ultimo mes
+                            ¿Quieres realizarlo?`,
+                            showCancelButton:true,
+                             cancelButtonText: "Mejor no",
+                             confirmButtonText: "Si"
+                         }).then((re)=>{
+                             if(re.isConfirmed){
+                                 realizarAdelanto(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                             }
+                         })
+        
+                    }else{
+                        Swal.fire({
+                            icon: "error",
+                            html: `Ha ocurrido un error con el procesamiento de las cantidades`
+                        })
+                    }
+                  
+                }else{
+                    realizarAbono(monto_abono, mes_abono, year_abono, fecha_abono, orden_id, detalle_id, tipo_abono)
+                }
+            }});
 
     }
 
@@ -223,7 +255,6 @@ function realizarAdelanto(monto_abono, meses_abono, year_abono, fecha_abono, ord
         dataType: "JSON",
         success: function (response) {
 
-            console.log(response);
             if(response.estatus == true){
                 response.arreglo_folios.forEach(abono_id => {
                     guardarTicketAbono(abono_id)

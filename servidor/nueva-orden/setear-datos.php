@@ -20,7 +20,9 @@
 
     $response = array("estatus"=> true, "mensaje"=>"seteado correctamente");
         $importe  = traerImporte($con);
-        $response["importe"] = $importe;
+        $enganche  = traerEnganches($con);
+        $response['importe'] = $importe;
+        $response['enganche'] = $enganche;
         echo json_encode($response, JSON_UNESCAPED_UNICODE);
 
 
