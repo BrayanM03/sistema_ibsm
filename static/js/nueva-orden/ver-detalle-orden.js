@@ -987,6 +987,7 @@ function opcionesAdelanto(){
                     let ftmoneda_precio = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(element.precio)
                     let ftmoneda_restante = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(element.restante)
                     let ftmoneda_pagado = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(element.pagado)
+                    let ftmoneda_mensualidad = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(element.mensualidad)
                     suma_precio += parseFloat(element.precio)
                     suma_pagado += parseFloat(element.pagado)
                     suma_restante += parseFloat(element.restante)
@@ -1000,15 +1001,7 @@ function opcionesAdelanto(){
                     <td>${ftmoneda_precio}</td>
                     <td>${ftmoneda_pagado}</td>
                     <td>${ftmoneda_restante}</td>
-                    <td>Colindancias:</br>
-                        <ul>
-                          <li>Norte:${element.norte}</li>
-                          <li>Sur:${element.sur}</li>
-                          <li>Este:${element.este}</li>
-                          <li>Oeste:${element.oeste}</li>
-                        </ul> <br>
-                        Area: ${element.area}</br>
-                     </td>
+                    <td>${ftmoneda_mensualidad}</td>
                     <td>${element.estatus}</td>
                     <td>${element.fecha_vencimiento}</td>
                 </tr>
@@ -1019,8 +1012,8 @@ function opcionesAdelanto(){
                 ftmoneda_suma_restante = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(suma_restante)
                 tbody_terrenos.append(`
                 <tr>
-                  <td colspan="2"></td>
-                  <td colspan="2"><b>Sumatorias:</b></td>
+                  <td colspan="4"></td>
+                  <td colspan="1"><b>Sumatorias:</b></td>
                   <td><b>${ftmoneda_suma_precio}</b></td>
                   <td><b>${ftmoneda_suma_pagado}</b></td>
                   <td><b>${ftmoneda_suma_restante}</b></td>
