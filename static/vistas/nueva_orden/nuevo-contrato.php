@@ -97,12 +97,16 @@
 
                 </select>
             </div>
-            <div class="col-12 col-md-9 mt-4">
+            <div class="col-12 col-md-7 mt-4">
                 <label for="">Mostrar mapa</label>
                 <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" role="switch" id="switch-mapa">
                     <label class="form-check-label" for="flexSwitchCheckDefault">Se mostrara un mapa interactivo con los terrenos del proyecto seleccionado</label>
                 </div>
+            </div>
+            <div class="col-12 col-md-2 mt-4">
+                <label for="">Logo</label><br>
+                <img src="img/productos/NA.jpg" style="width:8rem; margin-top:5px; border-radius:7px" id="logo-proyecto">
             </div>
         </div>
         <div class="col-12 col-md-3">

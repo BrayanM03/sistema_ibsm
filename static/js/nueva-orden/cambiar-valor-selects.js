@@ -27,7 +27,12 @@ function updateSecondSelect() {
   // Obtener el valor seleccionado en el primer select
   const proyecto_value = proyecto_select.value;
   const select_store = document.getElementById('sucursal');
+if(proyecto_value=='null'){
+  document.getElementById('logo-proyecto').src='img/productos/NA.jpg'
 
+}else{
+  document.getElementById('logo-proyecto').src='img/icons/'+proyecto_value+'.jpg'
+}
   fetch('../servidor/nueva-orden/traer-datos-select.php', {
   method: 'POST',
   body: JSON.stringify({indicador:'proyecto_id', dato:proyecto_value, tabla: 'manzanas'}),
@@ -38,7 +43,6 @@ function updateSecondSelect() {
 .then(response => response.json())
 .then(resultado => {
   if(resultado.estatus == true){
-    console.log(select_store);
     select_store.value = resultado.resultado[0].sucursal_id;
     select_store.disabled = true;
     select_store.classList.add('disabled');
