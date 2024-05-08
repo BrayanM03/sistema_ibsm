@@ -85,7 +85,14 @@ if (empty($_SESSION["id"])) {
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-header">
-                                    <h5 class="card-title mb-0">Detalle de compra venta</h5>
+                                    <div class="row">
+                                        <div class="col-12 col-md-10">
+                                            <h5 class="card-title mb-0">Detalle de compra venta</h5>
+                                        </div>
+                                        <div class="col-12 col-md-2">
+                                            <img src="img/productos/NA.jpg" style="border:1px solid gray; width:8rem; margin-top:5px; border-radius:7px" id="logo-proyecto">
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">

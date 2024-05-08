@@ -38,6 +38,8 @@ function verDetalleOrden(id){
                 $("#direccion").text(data.data.direccion);
                 $("#correo").text(data.data.correo);
                 $("#comentario-orden").val(data.data.comentario)
+                document.getElementById('proyecto-logo').src='img/icons/'+data.data.proyecto_id+'.jpg'
+                document.getElementById('nombre-proyecto-orden').innerHTML=data.data.detalle_orden[0].proyecto
              //Invocando graficos
              
                 // Pie chart
@@ -570,14 +572,19 @@ function verDetalleOrden(id){
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6 mt-2">
+                        <div class="col-md-4 mt-2">
                         <label><b>Precio neto:</b></label><br/>
                         <span id="precio-neto"></span>
                         </div>
 
-                        <div class="col-md-6 mt-2">
+                        <div class="col-md-4 mt-2">
                         <label><b>Mensualidad total:</b></label><br/>
                         <span id="mensualidad-total"></span>
+                        </div>
+
+                        <div class="col-md-4 mt-2">
+                        <label><b>Proyecto <div id="nombre-proyecto-orden"></div></b></label><br/>
+                        <img src="img/productos/NA.jpg" id="proyecto-logo" style="width:8rem; margin-top:5px; border-radius:7px">
                         </div>
                     </div>
 
@@ -865,6 +872,9 @@ function opcionesAdelanto(){
         title: "Abonar a multiple terrenos. Orden folio: " + id,
         allowOutsideClick: false,
         customClass: 'swal-wide',
+        imageUrl: "https://unsplash.it/400/200",
+        imageWidth: 200,
+        imageHeight: 120,
         confirmButtonText: "Aceptar",
         showCloseButton: true,
         html:`
@@ -872,6 +882,7 @@ function opcionesAdelanto(){
 
         <div class="row mt-4">
             <span>En este panel puedes abonar a ordenes con multiples terrenos, la cantidad abonada se repartira entre los terrenos registrados.</span>
+
         </div>
         <div class="row mt-2">
             <div class="col-12 col-md-12 text-center">
@@ -982,6 +993,7 @@ function opcionesAdelanto(){
                 let suma_precio =0;
                 let suma_pagado =0;
                 let suma_restante =0;
+                document.getElementsByClassName('swal2-image')[0].src ='img/icons/'+data.data.proyecto_id+'.jpg'
                 data.data.detalle_orden.forEach(element => {
                     idn++;
                     let ftmoneda_precio = Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(element.precio)

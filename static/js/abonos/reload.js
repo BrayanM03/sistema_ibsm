@@ -26,6 +26,8 @@ function cargarDatosPagina(){
             $("#restante").val(datos_terreno.restante)
             $("#lote").val(datos_terreno.lote)
             bar.animate(datos_terreno.porcentaje_pago);
+            document.getElementById('logo-proyecto').src='img/icons/'+data.data.proyecto_id+'.jpg'
+
             
             if(datos_terreno.abonos == null){
                 $("#abonos").val(0)
