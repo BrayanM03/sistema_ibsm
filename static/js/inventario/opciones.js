@@ -18,16 +18,10 @@ function clickNuevoProducto(){
      
 
           //Agregando eventos
-          setearSucursales(null)
-          setearProyectos("lote")
-
-          $("#sucursal").change(()=>{
-            setearProyectos("lote-codigo")
-            setTimeout(()=>{
-              setearManzanas()
-
-            },30)
-          })
+         // setearSucursales(null)
+         setearManzanas()
+          
+         
 
           $("#proyecto").change(()=>{
             let codigo = $("#codigo").val();
@@ -79,8 +73,8 @@ function clickNuevoProducto(){
 
 function clickEditarProducto(e) {
 
-    let producto_id = getParameterByName("id_product");
-    let sucursal_id = getParameterByName("sucursal");
+    let producto_id = getParameterByName("id_product");/* 
+    let sucursal_id = getParameterByName("sucursal"); */
 
     $.ajax({
         type: "POST",
@@ -106,7 +100,7 @@ function clickEditarProducto(e) {
                 sucursal : element.sucursal,
                 categoria: element.categoria,
                 subcategoria: element.subcategoria,
-                id_sucursal: sucursal_id,     
+               
                 upc: element.upc,
                 fecha_ingreso: element.fecha_ingreso,
                 sat_key : element.sat_key
@@ -114,7 +108,7 @@ function clickEditarProducto(e) {
             });
            
 
-            main_content.empty().load(`vistas/inventario/actualizar-datos-producto.php?store_id=${sucursal_id}`, data, ()=>{
+            main_content.empty().load(`vistas/inventario/actualizar-datos-producto.php`, data, ()=>{
               activarNavTab()
 
               $("#categoria").change(()=>{
@@ -209,13 +203,9 @@ function clickEditarProducto(e) {
 function clickagregarManzana(){
    
     main_content.empty().load(`vistas/inventario/registrar-manzana.php`, function() {
-        
-      setearSucursales('manzanas')
-
-    $("#sucursal").on("change", function(){
-      setearProyectos()
+    
       inicializarDataTable();
-    })
+    
     $("#proyecto").on("change", function(){
       inicializarDataTable();
     })
@@ -227,14 +217,9 @@ function clickagregarProyecto(){
    
   main_content.empty().load(`vistas/inventario/registrar-proyecto.php`, function() {
 
-    setearSucursales('proyectos')
-  
-     
-
-    $("#sucursal").on("change", function(){
-     
-      inicializarDataTableProyectos();
-    })
+    //setearSucursales('proyectos')
+    inicializarDataTableProyectos();
+    
     });
 
 }

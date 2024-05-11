@@ -1,18 +1,14 @@
-let user_sucursal = localStorage.getItem('sucursal');
     let user_project = localStorage.getItem('proyecto');
     let user_rol = localStorage.getItem('rol')
     if(user_rol == "manager"){
       user_sucursal = 1;
-      $("#sucursal").val(1)
     }else{
-      $("#sucursal").val(user_sucursal)
 
     }
 
-setearProyectos(user_sucursal, user_project);
+setearProyectos();
 
 function inicializarDataTableInventario() {
-    let sucursal = $('#sucursal').val();
     let proyecto = $("#proyecto").val();
     let manzana = $("#manzana").val();
     const role = $('#role').attr("role");
@@ -21,7 +17,7 @@ function inicializarDataTableInventario() {
         processing: true,
         serverSide: true,
         ajax:{
-            url: '../servidor/inventario/server_processing.php?sucursal=' + sucursal + '&proyecto=' + proyecto + '&manzana=' + manzana,
+            url: '../servidor/inventario/server_processing.php?proyecto=' + proyecto + '&manzana=' + manzana,
             dataType: 'json'
         },
         "createdRow": function( row, data, dataIndex){
@@ -139,10 +135,8 @@ function inicializarDataTableInventario() {
 };
 
 function editarProducto(id, categoria, subcategoria){
-  let sucursal_id = getParameterByName("store_id")
   let store_name = getParameterByName("name")
-    window.location.href = "editar-producto.php?id_product="+ id +"&store_id=" + sucursal_id + "&name="+ store_name + 
-    "&categoria="+ categoria + "&subcategoria=" + subcategoria;
+    window.location.href = "editar-producto.php?id_product="+ id +"&categoria="+ categoria + "&subcategoria=" + subcategoria;
 
 }
 

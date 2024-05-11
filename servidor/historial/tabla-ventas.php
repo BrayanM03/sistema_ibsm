@@ -26,10 +26,9 @@ session_start();
 $primaryKey = 'id';
 $table = 'ordenes';
 
-$user_sucursal = $_GET["sucursal"];
 $user_project = $_GET["proyecto"];
 
-$where = "proyecto_id = " . $user_project . " AND sucursal_id = " . $user_sucursal;
+$where = "proyecto_id = " . $user_project;
 
 
 // Array of database columns which should be read and sent back to DataTables.

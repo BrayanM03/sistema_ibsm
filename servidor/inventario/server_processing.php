@@ -26,9 +26,8 @@ $table = "terrenos";
 $user_rol = $_SESSION["rol"];
 $manzana = $_GET["manzana"];
 
-$user_sucursal = $_GET["sucursal"];
 $user_project = $_GET["proyecto"];
-$where = "proyecto = ". $user_project . " AND sucursal = " . $user_sucursal .' AND manzana = ' . $manzana; 
+$where = "proyecto = ". $user_project . ' AND manzana = ' . $manzana; 
 
 // Array of database columns which should be read and sent back to DataTables.
 // The `db` parameter represents the column name in the database, while the `dt`

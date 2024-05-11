@@ -74,40 +74,6 @@ if (empty($_SESSION["id"]) || $_SESSION['rol'] == 'visitor') {
                                         <div class="col-12 col-md-3">
                                              <h5 class="card-title mb-0">Inventario de terrenos</h1></h5>
                                        </div>
-                                       <div class="col-12 col-md-3">
-                                            <label for="sucursal">Sucursal</label>
-                                            <select onchange="setearProyectos(this.value, null)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
-                                                <?php
-                                                    include "../servidor/database/conexion.php";
-                                                    date_default_timezone_set('America/Matamoros');
-                                                
-                                                    $select = "SELECT COUNT(*) FROM sucursal";
-                                                    $r = $con->prepare($select);
-                                                    $r->execute();
-                                                    $total = $r->fetchColumn();
-                                                    $r->closeCursor();
-
-                                                    if($total > 0) {
-                                                        $select2 = "SELECT * FROM sucursal";
-                                                        $re = $con->prepare($select2);
-                                                        $re->execute();
-                                                        while($row = $re->fetch()){
-                                                        ?>
-                                                            <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
-                                                        
-                                                        <?php 
-                                                        }
-                                                        $r->closeCursor();
-                                                    }else{
-                                                        
-                                                        
-                                                            ?>
-                                                            <option value="null">No hay proyectos registrados</option>
-                                                            <?php
-                                                    }
-                                                ?>
-                                            </select>
-                                        </div>
                                         <div class="col-12 col-md-3">
                                             <label for="proyecto">Proyecto</label>
                                             <select onchange="setearManzanas();" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> <?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>

@@ -1,9 +1,8 @@
-/* inicializarDataTableHistorial() */
+inicializarDataTableHistorial()
 
 function inicializarDataTableHistorial() {
   const role = $('#role').attr("role");
 
-  let user_sucursal = $("#sucursal").val();
   let user_project = $("#proyecto").val();
 
 
@@ -12,7 +11,7 @@ function inicializarDataTableHistorial() {
         serverSide: true,
         destroy:true,
         ajax:{
-            url: '../servidor/historial/tabla-ventas.php?proyecto=' + user_project + "&sucursal=" + user_sucursal,//
+            url: '../servidor/historial/tabla-ventas.php?proyecto=' + user_project ,//
             
             dataType: 'json'
         },
@@ -53,7 +52,7 @@ function inicializarDataTableHistorial() {
             }}
         ],
         
-            language: language_options,
+           // language: language_options,
     
 
         

@@ -1,5 +1,5 @@
 <!-- TESTE DE DESARROLLO DE PAGINA -->
-<?php 
+<?php
 session_start();
 $sucursal_id = $_SESSION['sucursal_id'];
 $rol = $_SESSION['rol'];
@@ -57,76 +57,42 @@ date_default_timezone_set('America/Matamoros');
                                 <div class="col-12 text-end"><small class="d-none" valid="false" id="small_response">Codigo en uso</small></div>
                             </div>
 
-                            <div class="col-12 col-md-4">
 
-                                <label for="sucursal">Sucursal</label>
-                                <select id="sucursal" class="form-field">
-                                <?php
-                                     
-                                      
-                                    
-                                     $select = "SELECT COUNT(*) FROM sucursal";
-                                     $r = $con->prepare($select);
-                                     $r->execute();
-                                     $total = $r->fetchColumn();
-                                     $r->closeCursor();
-
-                                     if($total > 0) {
-                                         $select2 = "SELECT * FROM sucursal";
-                                         $re = $con->prepare($select2);
-                                         $re->execute();
-                                         while($row = $re->fetch()){
-                                            ?>
-                                             <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
-                                            
-                                            <?php 
-                                         }
-                                         $r->closeCursor();
-                                     }else{
-                                         
-                                         
-                                             ?>
-                                             <option value="null">No hay sucursales registradas</option>
-                                             <?php
-                                     }
-                                 ?>
-                                </select>
-                            </div>    
 
                             <div class="col-12 col-md-4">
-                            <label for="proyecto">Proyecto</label>
-                        <select id="proyecto" class="form-field">
-                        <?php
-                                     
-                                      
-                                    /* 
-                                        $select = "SELECT COUNT(*) FROM proyectos";
-                                        $r = $con->prepare($select);
-                                        $r->execute();
-                                        $total = $r->fetchColumn();
-                                        $r->closeCursor();
+                                <label for="proyecto">Proyecto</label>
+                                <select id="proyecto" class="form-field">
+                                    <?php
 
-                                        if($total > 0) {
-                                            $select2 = "SELECT * FROM proyectos";
-                                            $re = $con->prepare($select2);
-                                            $re->execute();
-                                            while($row = $re->fetch()){
-                                               ?>
-                                                <option value="<?php echo $row['id']?>"><?php echo $row['nombre']?></option>
-                                               
-                                               <?php 
-                                            }
-                                            $r->closeCursor();
-                                        }else{
-                                            
-                                            
-                                                ?>
-                                                <option value="null">No hay proyectos registrados</option>
-                                                <?php
-                                        } */
+
+
+                                    $select = "SELECT COUNT(*) FROM proyectos";
+                                    $r = $con->prepare($select);
+                                    $r->execute();
+                                    $total = $r->fetchColumn();
+                                    $r->closeCursor();
+
+                                    if ($total > 0) {
+                                        $select2 = "SELECT * FROM proyectos";
+                                        $re = $con->prepare($select2);
+                                        $re->execute();
+                                        while ($row = $re->fetch()) {
                                     ?>
-                            <!-- <option value="1">Monte alto</option> -->
-                        </select>
+                                            <option value="<?php echo $row['id'] ?>"><?php echo $row['nombre'] ?></option>
+
+                                        <?php
+                                        }
+                                        $r->closeCursor();
+                                    } else {
+
+
+                                        ?>
+                                        <option value="null">No hay proyectos registrados</option>
+                                    <?php
+                                    }
+                                    ?>
+                                    <!-- <option value="1">Monte alto</option> -->
+                                </select>
                             </div>
 
 
@@ -137,7 +103,7 @@ date_default_timezone_set('America/Matamoros');
                                 <label for="manzana">Manzana</label>
                                 <select class="form-field" name="manzana" id="manzana">
                                     <option value="null">Selecciona una manzana</option>
-                                   
+
                                 </select>
                             </div>
 
@@ -151,7 +117,7 @@ date_default_timezone_set('America/Matamoros');
 
 
                         <div class="row mb-3 justify-content-between">
-                              <!-- <div class="col-12 col-md-3">
+                            <!-- <div class="col-12 col-md-3">
                              
                                 <label for="costo">Costo</label>
                                 <input class="form-field" placeholder="0.00" name="costo" id="costo" type="number">
@@ -284,7 +250,7 @@ date_default_timezone_set('America/Matamoros');
 
                     <div class="body-card" style="padding: 1rem;">
 
-                    <div class="row mb-3 justify-content-between">
+                        <div class="row mb-3 justify-content-between">
                             <div class="col-12 col-md-3">
                                 <label for="costo-agregar">Costo</label>
                                 <input class="form-field" placeholder="0.00" name="costo" id="costo-agregar" type="number">

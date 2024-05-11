@@ -1,6 +1,5 @@
 <?php
 session_start();
-$sucursal_id = $_SESSION['sucursal_id'];
 $rol = $_SESSION['rol'];
 include "../../../servidor/database/conexion.php";
 date_default_timezone_set('America/Matamoros');
@@ -57,26 +56,13 @@ date_default_timezone_set('America/Matamoros');
                         <input type="number" id="cantidad_lotes" class="form-field" placeholder="0">
                     </div>
 
-                    <div class="col-12 col-md-4">
-                        <label for="sucursal">Sucursal</label>
-                        <select id="sucursal" class="form-field
-                        <?php
-                                if($rol != 'manager'){
-                                    echo 'disabled'; }
-                                    ?>"
-                                <?php 
-                                if($rol != 'manager'){
-                                        echo 'disabled'; }
-                                ?>
-                        >
-                        </select>
-                    </div>
+                   
                     
                     <div class="col-12 col-md-4">
                         <label for="proyecto">Proyecto</label>
                         <select id="proyecto" class="form-field">
                         <?php
-                                      /*   session_start();
+                                       
                                         include "../../../servidor/database/conexion.php";
                                         date_default_timezone_set('America/Matamoros');
                                     
@@ -103,20 +89,17 @@ date_default_timezone_set('America/Matamoros');
                                                 ?>
                                                 <option value="null">No hay proyectos registrados</option>
                                                 <?php
-                                        } */
+                                        }
                                     ?>
                             <!-- <option value="1">Monte alto</option> -->
                         </select>
                     </div>
-
-                </div>
-
-
-                <div class="row mb-3 justify-content-center" id="area-botones">
-                    <div class="col-12 col-md-6 text-center">
+                    <div class="col-12 col-md-3 mt-4 text-center">
                         <div class="btn btn-primary" id="btn-add-serie" onclick="agregarManzana()">Agregar</div>
                     </div>
                 </div>
+
+
 
 
 

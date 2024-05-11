@@ -66,23 +66,14 @@ function corteSwal(){
                         <select id="proyecto_id" class="form-field mt-1">
                         </select>
                     </div>
-              </div>
-              <div class="row mt-3 justify-content-center">
-                  <div class="col-12 col-md-6">
+                    <div class="col-12 col-md-6">
                         <label>Tipo de corte</label>
                         <select id="tipo-corte" class="form-field mt-1">
                             <option value="normal">Normal</option>
                             <option value="range">Rango de fechas</option>
                         </select>
                   </div>
-                  <div class="col-12 col-md-6">
-                        <label>Sucursal</label>
-                        <select id="sucursal" class="form-field mt-1">
-                                <option value="1">Oficina CB</option>
-								<option value="2">Oficina ALCE</option>
-                        </select>
-                  </div>
-                  </div>
+              </div>
 
                   <div class="row mt-3 justify-content-center" id="area-fechas">
                   <div class="col-12 col-md-6">

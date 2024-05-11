@@ -62,49 +62,15 @@
 
     <div class="row mb-3" style="border: 1px solid #CDD9ED; border-radius: 8px; padding:1rem; background-color:aliceblue">
         <div class="row mb-3">
-            <div class="col-12 col-md-3 <?php if($_SESSION["rol"] != "manager"){ ?> d-none <?php } ?>">
-                <label for="sucursal">Sucursal</label>
-                <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
-                
-                <?php
-                                            
-                                        
-                                            $select = "SELECT COUNT(*) FROM sucursal";
-                                            $r = $con->prepare($select);
-                                            $r->execute();
-                                            $total = $r->fetchColumn();
-                                            $r->closeCursor();
-
-                                            if($total > 0) {
-                                                $select2 = "SELECT * FROM sucursal";
-                                                $re = $con->prepare($select2);
-                                                $re->execute();
-                                                while($row = $re->fetch()){
-                                                ?>
-                                                    <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
-                                                
-                                                <?php 
-                                                }
-                                                $r->closeCursor();
-                                            }else{
-                                                
-                                                
-                                                    ?>
-                                                    <option value="null">No hay proyectos registrados</option>
-                                                    <?php
-                                            }
-                                        ?>
-
-                </select>
-            </div>
-            <div class="col-12 col-md-7 mt-4">
+           
+            <div class="col-12 col-md-11 mt-3">
                 <label for="">Mostrar mapa</label>
                 <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" role="switch" id="switch-mapa">
                     <label class="form-check-label" for="flexSwitchCheckDefault">Se mostrara un mapa interactivo con los terrenos del proyecto seleccionado</label>
                 </div>
             </div>
-            <div class="col-12 col-md-2 mt-4">
+            <div class="col-12 col-md-1 mt-4">
                 <label for="">Logo</label><br>
                 <img src="img/productos/NA.jpg" style="width:8rem; margin-top:5px; border-radius:7px" id="logo-proyecto">
             </div>

@@ -95,47 +95,39 @@ if (empty($_SESSION["id"])) {
                                         <div class="col-12 col-md-3">
                                           <h5 class="card-title mb-0">Ventas realizadas</h5>
                                        </div>
-                                       <div class="col-12 col-md-3">
+                                       <div class="col-12 col-md-6">
                                           
                                        </div>
-                                       <div class="col-12 col-md-3">
-                                            <label for="sucursal">Sucursal</label>
-                                            <select onchange="setearProyectos(1)" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
-                                                <?php
-                                                    include "../servidor/database/conexion.php";
-                                                    date_default_timezone_set('America/Matamoros');
-                                                
-                                                    $select = "SELECT COUNT(*) FROM sucursal";
-                                                    $r = $con->prepare($select);
-                                                    $r->execute();
-                                                    $total = $r->fetchColumn();
-                                                    $r->closeCursor();
-
-                                                    if($total > 0) {
-                                                        $select2 = "SELECT * FROM sucursal";
-                                                        $re = $con->prepare($select2);
-                                                        $re->execute();
-                                                        while($row = $re->fetch()){
-                                                        ?>
-                                                            <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
-                                                        
-                                                        <?php 
-                                                        }
-                                                        $r->closeCursor();
-                                                    }else{
-                                                        
-                                                        
-                                                            ?>
-                                                            <option value="null">No hay proyectos registrados</option>
-                                                            <?php
-                                                    }
-                                                ?>
-                                            </select>
-                                        </div>
                                         <div class="col-12 col-md-3">
                                             <label for="proyecto">Proyecto</label>
                                             <select onchange="inicializarDataTableHistorial()" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
-                                                
+                                                <?php
+                                                include "../servidor/database/conexion.php";
+                                                  $select = "SELECT COUNT(*) FROM proyectos";
+                                                  $r = $con->prepare($select);
+                                                  $r->execute();
+                                                  $total = $r->fetchColumn();
+                                                  $r->closeCursor();
+          
+                                                  if($total > 0) {
+                                                      $select2 = "SELECT * FROM proyectos";
+                                                      $re = $con->prepare($select2);
+                                                      $re->execute();
+                                                      while($row = $re->fetch()){
+                                                         ?>
+                                                          <option value="<?php echo $row['id']?>"><?php echo $row['nombre']?></option>
+                                                         
+                                                         <?php 
+                                                      }
+                                                      $r->closeCursor();
+                                                  }else{
+                                                      
+                                                      
+                                                          ?>
+                                                          <option value="null">No hay proyectos registrados</option>
+                                                          <?php
+                                                  }
+                                              ?>
                                             </select>
                                         </div>
                                         <!-- <div class="col-12 col-md-3">
@@ -234,7 +226,6 @@ if (empty($_SESSION["id"])) {
         s.href = url + '?v=' + Date.now();
         document.body.appendChild(s);
         }
-        appendJS("js/historial/funciones-proyecto.js");
         appendJS("js/reportes/numero_letras.js");
         appendJS("js/reportes/numero_letras_sin_moneda.js");
         appendJS("js/historial/lista-ordenes.js");

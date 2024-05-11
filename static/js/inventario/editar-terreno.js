@@ -367,10 +367,9 @@
       $("#codigo").css("border", "1px solid red")
       $("#small_response").css("color", "red").removeClass("d-none").attr("valid", "false").text("No puede haber espacios en el codigo")
   }else{
-      let data = {"codigo": codigo};
-
-      console.log(data);
-       
+      let proyecto_id_ = $("#proyecto-t").val()
+      let data = {"codigo": codigo, 'proyecto': proyecto_id_};
+        
       await fetch('../servidor/inventario/validar-codigo.php',{ 
        method: 'POST',
        body: JSON.stringify(data),

@@ -1,6 +1,6 @@
 <?php 
 session_start();
-$sucursal_id = $_SESSION['sucursal_id'];
+//$sucursal_id = $_SESSION['sucursal_id'];
 $rol = $_SESSION['rol'];
 include "../../../servidor/database/conexion.php";
 date_default_timezone_set('America/Matamoros');
@@ -51,30 +51,32 @@ date_default_timezone_set('America/Matamoros');
                         <span class="mb-2">Nombre del proyecto</span>
                         <input type="text" id="nombre_proyecto" class="form-field" placeholder="0">
                     </div>
-
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md-3 mt-4">
+                        <div class="btn btn-primary" id="btn-add-serie" onclick="agregarProyecto()">Agregar</div>
+                    </div>
+                   <!-- <div class="col-12 col-md-4">
                         <span class="mb-2">Sucursal</span>
                         <select id="sucursal" class="form-field
                         <?php
-                                if($rol != 'manager'){
+                              /*  if($rol != 'manager'){
                                     echo 'disabled'; }
                                     ?>"
                                 <?php 
                                 if($rol != 'manager'){
-                                        echo 'disabled'; }
+                                        echo 'disabled'; }*/
                                 ?>>
                         </select>
-                    </div>
+                    </div>-->
 
 
                 </div>
 
 
-                <div class="row mb-3 justify-content-center" id="area-botones">
+             <!--    <div class="row mb-3 justify-content-center" id="area-botones">
                     <div class="col-12 col-md-6 text-center">
                         <div class="btn btn-primary" id="btn-add-serie" onclick="agregarProyecto()">Agregar</div>
                     </div>
-                </div>
+                </div> -->
 
 
 

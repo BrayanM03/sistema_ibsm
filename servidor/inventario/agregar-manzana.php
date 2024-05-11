@@ -8,12 +8,12 @@ if ($_POST) {
     $numero_manzana = $_POST["numero_manzana"];
     $cantidad_lotes = $_POST["cantidad_lotes"];
     $proyecto = $_POST["proyecto"];
-    $sucursal = $_POST["sucursal"];
+  /*   $sucursal = $_POST["sucursal"]; */
 
-   $select = "SELECT COUNT(*) FROM manzanas WHERE proyecto_id = ? AND no_manzana = ? AND sucursal_id = ?";
+   $select = "SELECT COUNT(*) FROM manzanas WHERE proyecto_id = ? AND no_manzana = ?";
    $resp = $con->prepare($select);
    
-    $resp->execute([$proyecto, $numero_manzana, $sucursal]);
+    $resp->execute([$proyecto, $numero_manzana]);
     $total = $resp->fetchColumn();
     $resp->closeCursor();
 
@@ -32,10 +32,10 @@ if ($_POST) {
         $re->closeCursor();
 
 
-         $insert = "INSERT INTO manzanas(id, proyecto_id, proyecto_name, no_manzana, cantidad_lotes, sucursal_id)
-         VALUES(null, ?,?,?,?,?)";
+         $insert = "INSERT INTO manzanas(id, proyecto_id, proyecto_name, no_manzana, cantidad_lotes)
+         VALUES(null, ?,?,?,?)";
          $res = $con->prepare($insert);
-         $res->execute([$proyecto, $proyecto_nombre, $numero_manzana, $cantidad_lotes, $sucursal]);
+         $res->execute([$proyecto, $proyecto_nombre, $numero_manzana, $cantidad_lotes]);
          $res->closeCursor();
 
          $response = array("status"=>true, "mensaje"=> "Dato insertado correctamente");

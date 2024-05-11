@@ -1,19 +1,18 @@
-function setearProyectos(sucursal, project){
+function setearProyectos(){
 
-    if(sucursal !== null){ 
       $.ajax({
         type: "post",
-        url: "../servidor/inventario/traer-datos-en-base-uno.php",
-        data: {"id": sucursal, "tabla": "proyectos", "indicador": "sucursal_id"},
+        url: "../servidor/panel/traer-proyectos.php",
+        data: "data",
         dataType: "JSON",
         success: function (response) {
           let proyecto = $("#proyecto")
-          if(response.data != null){
+          if(response.datos != null){
             proyecto.empty()/* .append(`
             <option value="null">Selecciona una manzana</option>
             `) */
 
-            response.data.forEach(element => {
+            response.datos.forEach(element => {
              
               proyecto.append(`<option value="${element.id}">${element.nombre}</option>`)
             });
@@ -43,10 +42,10 @@ function setearProyectos(sucursal, project){
           
         }
       });
-    }else{
-      proyecto.prop("disabled", true)
-      proyecto.css("background-color", "rgb(231,227,227)")
-    }
+    
+      /* proyecto.prop("disabled", true)
+      proyecto.css("background-color", "rgb(231,227,227)") */
+    
     
   } 
 

@@ -25,9 +25,9 @@ $table = 'manzanas';
 
 // Table's primary key
 $primaryKey = 'id';
-$sucursal_id = $_GET['sucursal_id'];
+/* $sucursal_id = $_GET['sucursal_id']; */
 $proyecto_id = $_GET['proyecto_id'];
-$where = 'sucursal_id = ' . $sucursal_id .' AND proyecto_id = ' . $proyecto_id;
+$where = 'proyecto_id = ' . $proyecto_id;
 
 // Array of database columns which should be read and sent back to DataTables.
 // The `db` parameter represents the column name in the database, while the `dt`

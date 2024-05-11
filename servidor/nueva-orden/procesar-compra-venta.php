@@ -4,7 +4,6 @@ session_start();
     include "../database/conexion.php";
     date_default_timezone_set('America/Matamoros');
 
-    $user_sucursal = intval($_POST['user_sucursal']);
     $user_project = intval($_POST['proyecto']);
 
    /*  print_r($user_project);
@@ -60,10 +59,9 @@ session_start();
                                      usuario_id,
                                      comentario,
                                      proyecto_id,
-                                     sucursal_id,
                                      correo_id,
                                      direccion_id)
-                             VALUES(null,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                             VALUES(null,?,?,?,?,?,?,?,?,?,?,?,?,?)";
     $resp = $con->prepare($insertar);
     $resp->execute([$fecha, 
                     $hora, 
@@ -76,7 +74,6 @@ session_start();
                     $usuario_id,
                     $comentario,
                     $user_project,
-                    $user_sucursal,
                     $correo_cliente,
                     $direccion_cliente
                     ]); 

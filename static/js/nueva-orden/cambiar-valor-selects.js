@@ -43,9 +43,9 @@ if(proyecto_value=='null'){
 .then(response => response.json())
 .then(resultado => {
   if(resultado.estatus == true){
-    select_store.value = resultado.resultado[0].sucursal_id;
-    select_store.disabled = true;
-    select_store.classList.add('disabled');
+    //select_store.value = resultado.resultado[0].sucursal_id;
+   // select_store.disabled = true;
+   // select_store.classList.add('disabled');
     manzana_select.innerHTML = "<option value='null'>Selecciona una manzana</option>";
     resultado.resultado.forEach(element => {
       manzana_select.innerHTML += ` 

@@ -10,12 +10,11 @@ $data = json_decode($request_body, true);
 
     if(empty($data['modo'])){
         $codigo = $data['codigo'];
-        $sucursal = $data['sucursal'];
         $proyecto = $data['proyecto'];
    
-        $insert = "SELECT COUNT(*) FROM terrenos WHERE codigo = ? AND proyecto = ? AND sucursal = ?";
+        $insert = "SELECT COUNT(*) FROM terrenos WHERE codigo = ? AND proyecto = ?";
         $resp = $con->prepare($insert);
-        $resp->execute([$codigo, $proyecto, $sucursal]);
+        $resp->execute([$codigo, $proyecto]);
         $total = $resp->fetchColumn();
         $resp->closeCursor();
     

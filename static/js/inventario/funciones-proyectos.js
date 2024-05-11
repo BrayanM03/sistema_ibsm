@@ -2,7 +2,7 @@ let user_rol = localStorage.getItem('rol');
 let user_sucursal = localStorage.getItem('sucursal');
 
 
-function setearSucursales(tipo){ 
+/* function setearSucursales(tipo){ 
 
     $.ajax({
         type: "POST",
@@ -41,17 +41,17 @@ function setearSucursales(tipo){
   
         }
       });
-}; 
+};  */
 
 function agregarProyecto(){
     
     let nombre_proyecto = $("#nombre_proyecto").val();
-    let sucursal_id = $("#sucursal").val();
+    //let sucursal_id = $("#sucursal").val();
   
     let dato = {
         type: "insercion",
           nombre_proyecto,
-          sucursal_id
+          //sucursal_id
     };
   
     $.ajax({
@@ -130,13 +130,13 @@ function eliminarProyecto(id_proyecto){
 
 function inicializarDataTableProyectos(){
 
-    let sucursal_id = $("#sucursal").val()
+   // let sucursal_id = $("#sucursal").val()
     tabla = $('#example').DataTable({
       processing: true,
       serverSide: true,
       destroy: true,
       ajax:{
-          url: '../servidor/inventario/server-process-proyectos.php?sucursal_id=' + sucursal_id ,
+          url: '../servidor/inventario/server-process-proyectos.php',
           dataType: 'json'
       },
       responsive: true,
