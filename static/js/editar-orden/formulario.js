@@ -2,6 +2,7 @@
 
 function actualizarDetalle(folio){
   let proyecto =  $("#proyecto").val()
+  let proyecto_actual = $("#proyecto").attr('proyecto_actual')
   let manzana = $("#manzana").val()
   let lote = $("#lote").val()
   let precio = $("#precio").val()
@@ -23,6 +24,11 @@ function actualizarDetalle(folio){
     Toast.fire({
       icon: 'error',
       title:  "Selecciona un proyecto"
+    })
+  }else if(proyecto != proyecto_actual){
+    Toast.fire({
+      icon: 'error',
+      title:  "El proyecto no puede ser distinto al actual, contacte al administrador."
     })
   }else if(manzana == "null"){
     Toast.fire({

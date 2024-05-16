@@ -82,39 +82,9 @@ ll>Desde aqui podras agregar nuevos terrenos a la orden de compra venta</small>
     </div>
     <div class="row mb-3">
             <div class="col-12 col-md-3 <?php if($_SESSION["rol"] != "manager"){ ?> d-none <?php } ?>">
-            <label for="sucursal">Sucursal</label>
-            <select class="form-field <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>" id="sucursal" <?php if($_SESSION["rol"] != "manager"){ ?> disabled <?php } ?>>
-            
-            <?php
-                                        
-                                    
-                                        $select = "SELECT COUNT(*) FROM sucursal";
-                                        $r = $con->prepare($select);
-                                        $r->execute();
-                                        $total = $r->fetchColumn();
-                                        $r->closeCursor();
-
-                                        if($total > 0) {
-                                            $select2 = "SELECT * FROM sucursal";
-                                            $re = $con->prepare($select2);
-                                            $re->execute();
-                                            while($row = $re->fetch()){
-                                               ?>
-                                                <option value="<?php echo $row['id']?>"><?php echo $row['name']?></option>
-                                               
-                                               <?php 
-                                            }
-                                            $r->closeCursor();
-                                        }else{
-                                            
-                                            
-                                                ?>
-                                                <option value="null">No hay proyectos registrados</option>
-                                                <?php
-                                        }
-                                    ?>
-
-            </select>
+            <label for="">Logo</label><br>
+                <img src="img/productos/NA.jpg" style="width:8rem; margin-top:5px; border-radius:7px" id="logo-proyecto">
+           
             </div>
         </div> 
         <div class="col-12 col-md-3">

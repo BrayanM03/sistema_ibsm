@@ -57,14 +57,14 @@ if ($total > 0) {
          $row["porcentaje_pago"] = floatval( number_format(floatval($row['pagado']) / floatval($row['precio']), 2));
         /*$orden_id = $row['orden_id']; */
 
-        $select_count_abonos = "SELECT COUNT(*) FROM abonos WHERE orden_id =? AND detalle_id = ?";
+        $select_count_abonos = "SELECT COUNT(*) FROM abonos  WHERE orden_id =? AND detalle_id = ?";
         $ress = $con->prepare($select_count_abonos);
         $ress->execute([$folio, $detalle_id]);
         $total_abonos = $ress->fetchColumn();
         $ress->closeCursor();
 
 if ($total_abonos > 0) {
-    $select_abonos = "SELECT * FROM abonos WHERE orden_id =? AND detalle_id = ?";
+    $select_abonos = "SELECT a.*, concat(u.nombre, ' ', u.apellido) as usuario FROM abonos a INNER JOIN usuarios u ON u.id = a.usuario_id WHERE a.orden_id =? AND a.detalle_id = ?";
     $resps = $con->prepare($select_abonos);
     $resps->execute([$folio, $detalle_id]);
 

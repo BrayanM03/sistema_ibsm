@@ -12,7 +12,7 @@ function cargarDatosPagina(){
         body: JSON.stringify({folio: orden_id, detalle_id: id_detalle})
         })
         .then(response => response.json())
-        .then((data) =>{
+        .then((data) =>{ 
     
             //Estableciendo datos
             $("#cliente").val(data.data.cliente_etiqueta)
@@ -60,7 +60,7 @@ function cargarDatosPagina(){
                 $("#tbody-abonos").empty();
                 $("#tbody-abonos").append(`
                 <tr>
-                <td class="text-center p-3" colspan="9">
+                <td class="text-center p-3" colspan="10">
                 <img src="./img/load.gif" style="width: 130px"><br>
                 Cargando...
                 </td>
@@ -98,6 +98,7 @@ function cargarDatosPagina(){
                             <td>${element.mes}</td>
                             <td>${element.year}</td>
                             <td>${element.tipo}</td>
+                            <td>${element.usuario}</td>
                             <td>
                             <div class="btn btn-danger" onclick="verTicketAbono( ${element.id})"><i class="fa-solid fa-file-pdf"></i></div>
                             <div class="btn ${element.penalizacion == 'true' ? 'btn-info':'btn-secondary'}" onclick="penalizacionModal( ${element.id},  ${element.penalizacion})"><i class="fa-solid fa-bomb"></i></div>
@@ -117,6 +118,7 @@ function cargarDatosPagina(){
                             <td>${element.mes}</td>
                             <td>${element.year}</td>
                             <td>${element.tipo}</td>
+                            <td>${element.usuario}</td>
                             <td>
                             <div class="btn btn-danger" onclick="verTicketAbono( ${element.id})"><i class="fa-solid fa-file-pdf"></i></div>
                             <div class="btn btn-warning" onclick="borrarTicketABono( ${element.id})"><i class="fa-solid fa-trash"></i></div>

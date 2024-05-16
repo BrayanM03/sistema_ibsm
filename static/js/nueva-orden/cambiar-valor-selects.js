@@ -64,17 +64,19 @@ if(proyecto_value=='null'){
     area_colindancias.classList.add('d-none')
 
     manzana_select.disabled = true
-    lote_select.disabled = true
 
     manzana_select.style.backgroundColor= '#f2f1f1'
-    lote_select.style.backgroundColor= '#f2f1f1'
 
   }
 
 precio_input.value = ''
-
+lote_select.value = 'null'
+lote_select.disabled = true
+lote_select.style.backgroundColor= '#f2f1f1'
 
 })
+
+area_colindancias.classList.add('d-none')
 
 }
 

@@ -8,7 +8,6 @@ function getParameterByName(name, url = window.location.href) {
 }
 
 let folio = getParameterByName('folio')
-console.log(folio);
 
 $.ajax({
     type: "POST",
@@ -39,7 +38,6 @@ $.ajax({
                 let municipio = element.municipio == null || element.municipio == "null" ? "" : element.municipio
                 let estado = element.estado == null || element.estado == "null" ? "" : element.estado
                 let pais = element.pais == null || element.pais == "null" ? "" : element.pais
-               
                 let direccion_tag = `${calle} ${numero_ext} ${numero_int} ${colonia} ${cp} ${municipio} ${estado} ${pais}`
                 $("#direccion_cliente").append(`
                     <option value="${direccion_id}">${direccion_tag}</option>
@@ -74,6 +72,14 @@ $.ajax({
           
             
         }
+        
+        setTimeout(function(){
+            $('#proyecto').val(response.datos_orden.proyecto_id)
+            $("#logo-proyecto").attr("src", 'img/icons/'+response.datos_orden.proyecto_id+'.jpg')
+            console.log(response.datos_orden.proyecto_id);
+            $("#proyecto").attr('proyecto_actual', response.datos_orden.proyecto_id)
+            updateSecondSelect()
+        },100)
         
     }
 });

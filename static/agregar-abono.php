@@ -237,6 +237,7 @@ if (empty($_SESSION["id"])) {
                                                                     <th>Mes</th>
                                                                     <th>Año</th>
                                                                     <th>Tipo</th>
+                                                                    <th>Usuario</th>
                                                                     <th>Acción</th>
                                                                 </tr>
                                                             </thead>
