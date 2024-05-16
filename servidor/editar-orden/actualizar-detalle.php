@@ -23,7 +23,6 @@ if ($_POST) {
     $area = floatval($_POST["area"]);
     $folio = $_GET["folio"];
     $fecha_detalle = $_POST["fecha_detalle"];
-    $sucursal = $_POST["sucursal"];
     $fecha = $_POST["fecha_detalle"];
     $timestamp = strtotime($fecha);
     $mes_ingles = date('F', $timestamp); 
