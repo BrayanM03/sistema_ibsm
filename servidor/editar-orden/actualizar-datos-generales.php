@@ -40,8 +40,6 @@ session_start();
                                      usuario_nombre = ?, 
                                      usuario_id = ?,
                                      comentario = ?,
-                                     proyecto_id = ?,
-                                     sucursal_id = ?,
                                      correo_id =?,
                                      direccion_id =? WHERE id = ?";
     $resp = $con->prepare($insertar);
@@ -55,8 +53,6 @@ session_start();
                     $usuario_nombre, 
                     $usuario_id,
                     $comentario,
-                    $user_project,
-                    $user_sucursal,
                     $correo_cliente,
                     $direccion_cliente,
                     $folio]); 
