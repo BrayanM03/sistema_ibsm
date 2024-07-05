@@ -55,101 +55,217 @@ function realizarCompraVenta(){
             showCloseButton: true
         }).then(function(r){
             if(r.isConfirmed){
-                $.ajax({
-                    type: "POST",
-                    url: "../servidor/nueva-orden/procesar-compra-venta.php",
-                    data: {
-                        cliente, fecha, comentario, direccion_cliente, correo_cliente, telefono_cliente,proyecto, user_sucursal
-                    },
-                    dataType: "JSON",
-                    success: function (response) {
-                        if(response.estatus == true){
-                            traerTotales(1)
-                            Swal.fire({
-                                icon: 'success',
-                                html: response.mensaje,
-                                allowOutsideClick: false,
-                                confirmButtonText: "Aceptar", 
-                                didOpen: function(){
-        
-                                    if(response.array_detalle.length > 0){
-        
-        
-                                    response.array_detalle.forEach(element => {
-                                        guardarContrato(element.id,element.orden_id, response.datos_cliente.correo, response.datos_cliente.nombre, cliente)
-        
-                                        $("#detalles-de-orden").append(`
-                                        <h3>Venta realiza</h3>
-                                        Comprobantes enviados
-                                        <a href="#" class="list-group-item list-group-item-action">
-        
-                                            <div class="row">
-                                                <div class="col-md-8">
-                                                    Proyecto: ${element.proyecto} - Manzana: ${element.manzana} - Lote: ${element.lote}
+
+                let valor_mover_terreno = getParameterByName('mover_terreno')
+                console.log(valor_mover_terreno)
+                if(valor_mover_terreno == 'true'){
+
+                    let id_detalle = getParameterByName('id_detalle')
+                    let id_proyecto_anterior = getParameterByName('proyecto')
+                    let manzana_anterior = getParameterByName('manzana')
+                    let lote_anterior = getParameterByName('lote')
+                    $.ajax({
+                        type: "POST",
+                        url: "../servidor/editar-orden/procesar-movimiento-terreno-venta.php",
+                        data: {
+                            cliente, fecha, comentario, direccion_cliente, correo_cliente, 
+                            telefono_cliente,proyecto, user_sucursal, id_detalle, id_proyecto_anterior, manzana_anterior, lote_anterior
+                        },
+                        dataType: "JSON",
+                        success: function (response) {
+                            if(response.estatus == true){
+                                traerTotales(1)
+                                Swal.fire({
+                                    icon: 'success',
+                                    html: response.mensaje,
+                                    allowOutsideClick: false,
+                                    confirmButtonText: "Aceptar", 
+                                    didOpen: function(){
+            
+                                        if(response.array_detalle.length > 0){
+            
+            
+                                        response.array_detalle.forEach(element => {
+                                            guardarContrato(element.id,element.orden_id, response.datos_cliente.correo, response.datos_cliente.nombre, cliente)
+            
+                                            $("#detalles-de-orden").append(`
+                                            <h3>Venta realiza</h3>
+                                            Comprobantes enviados
+                                            <a href="#" class="list-group-item list-group-item-action">
+            
+                                                <div class="row">
+                                                    <div class="col-md-8">
+                                                        Proyecto: ${element.proyecto} - Manzana: ${element.manzana} - Lote: ${element.lote}
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="btn btn-danger" onclick="verContrato( ${element.id},${element.orden_id})">Ver contrato</div>
+                                                    </div>
                                                 </div>
-                                                <div class="col-md-4">
-                                                    <div class="btn btn-danger" onclick="verContrato( ${element.id},${element.orden_id})">Ver contrato</div>
-                                                </div>
-                                            </div>
-        
-                                        </a>
-                                        `)
-        
-                                    });
-        
-                                 
-                                    if(response.abonos.length > 0){
-                                        response.abonos.forEach(element => {
-                                            guardarTicketAbono(element)
+            
+                                            </a>
+                                            `)
+            
                                         });
-                                    }
-        
-                                    }else{
-                                        $("#detalles-de-orden").append(`
-                                        <a href="#" class="list-group-item list-group-item-action">
-                                            Sin datos
+            
+                                     
+                                        if(response.abonos.length > 0){
+                                            response.abonos.forEach(element => {
+                                                guardarTicketAbono(element)
+                                            });
+                                        }
+            
+                                        }else{
+                                            $("#detalles-de-orden").append(`
+                                            <a href="#" class="list-group-item list-group-item-action">
+                                                Sin datos
+                                            </a>
+                                            `)
+                                        }
+            
+            
+                                    },
+                                    html: `
+                                        <div class="container">
+            
+                                        <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
+                                            Ver contratos
                                         </a>
-                                        `)
-                                    }
-        
-        
-                                },
-                                html: `
-                                    <div class="container">
-        
-                                    <div class="list-group">
-                                    <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
-                                        Ver contratos
-                                    </a>
-                                    <div id="detalles-de-orden">
+                                        <div id="detalles-de-orden">
+                                            
+                                        </div>
                                         
-                                    </div>
+                                        </div>
+            
+                                        </div>
                                     
-                                    </div>
-        
-                                    </div>
-                                
-                                `,
-                            }).then((res)=>{
-                                if(res.isConfirmed){
-                                   
-                                }
-                            })
-                        }else{
-                            Swal.fire({
-                                icon: 'error',
-                                html: `${response.mensaje}`,
-                                confirmButtonText: "Ver remisión",
-                                
-                            })
+                                    `,
+                                }).then((res)=>{
+                                    if(res.isConfirmed){
+                                       
+                                    }
+                                })
+                            }else{
+                                Swal.fire({
+                                    icon: 'error',
+                                    html: `${response.mensaje}`,
+                                    confirmButtonText: "Ver remisión",
+                                    
+                                })
+                            }
+                            tabla.ajax.reload(null, true)
                         }
-                        tabla.ajax.reload(null, true)
-                    }
-                });
+                    });
+                }else{
+
+                    $.ajax({
+                        type: "POST",
+                        url: "../servidor/nueva-orden/procesar-compra-venta.php",
+                        data: {
+                            cliente, fecha, comentario, direccion_cliente, correo_cliente, telefono_cliente,proyecto, user_sucursal
+                        },
+                        dataType: "JSON",
+                        success: function (response) {
+                            if(response.estatus == true){
+                                traerTotales(1)
+                                Swal.fire({
+                                    icon: 'success',
+                                    html: response.mensaje,
+                                    allowOutsideClick: false,
+                                    confirmButtonText: "Aceptar", 
+                                    didOpen: function(){
+            
+                                        if(response.array_detalle.length > 0){
+            
+            
+                                        response.array_detalle.forEach(element => {
+                                            guardarContrato(element.id,element.orden_id, response.datos_cliente.correo, response.datos_cliente.nombre, cliente)
+            
+                                            $("#detalles-de-orden").append(`
+                                            <h3>Venta realiza</h3>
+                                            Comprobantes enviados
+                                            <a href="#" class="list-group-item list-group-item-action">
+            
+                                                <div class="row">
+                                                    <div class="col-md-8">
+                                                        Proyecto: ${element.proyecto} - Manzana: ${element.manzana} - Lote: ${element.lote}
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="btn btn-danger" onclick="verContrato( ${element.id},${element.orden_id})">Ver contrato</div>
+                                                    </div>
+                                                </div>
+            
+                                            </a>
+                                            `)
+            
+                                        });
+            
+                                     
+                                        if(response.abonos.length > 0){
+                                            response.abonos.forEach(element => {
+                                                guardarTicketAbono(element)
+                                            });
+                                        }
+            
+                                        }else{
+                                            $("#detalles-de-orden").append(`
+                                            <a href="#" class="list-group-item list-group-item-action">
+                                                Sin datos
+                                            </a>
+                                            `)
+                                        }
+            
+            
+                                    },
+                                    html: `
+                                        <div class="container">
+            
+                                        <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
+                                            Ver contratos
+                                        </a>
+                                        <div id="detalles-de-orden">
+                                            
+                                        </div>
+                                        
+                                        </div>
+            
+                                        </div>
+                                    
+                                    `,
+                                }).then((res)=>{
+                                    if(res.isConfirmed){
+                                       
+                                    }
+                                })
+                            }else{
+                                Swal.fire({
+                                    icon: 'error',
+                                    html: `${response.mensaje}`,
+                                    confirmButtonText: "Ver remisión",
+                                    
+                                })
+                            }
+                            tabla.ajax.reload(null, true)
+                        }
+                    });
+
+                }
             }
         })
 
         
     }
 
+}
+
+function cancelarMoverTerreno(){
+
+}
+
+function getParameterByName(name) {
+    name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+    var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+    results = regex.exec(location.search);
+    return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
 }

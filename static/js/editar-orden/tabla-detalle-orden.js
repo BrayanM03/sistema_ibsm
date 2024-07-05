@@ -40,6 +40,7 @@ $(document).ready(function () {
                 return `
                 <div class='row'>
                     <div class='col-12 col-md-12'>
+                        <div class="btn btn-success" onclick="moverDetalle(${row[0]})"><i class="fas fa-exchange-alt"></i></div>
                         <div class="btn btn-danger" onclick="eliminarDetalle(${row[0]})"><i class="fa-solid fa-trash"></i></div>
                     </div>
                 </div>
@@ -58,6 +59,81 @@ $(document).ready(function () {
 
    
 });
+
+
+function moverDetalle(id){
+  Swal.fire({
+    icon:'question',
+    html: `
+     <div class="container">
+        <div class="row">
+          <div class="col-12">
+            ¿Quieres asingar este terreno a una orden existente o generar una nueva orden
+          </div>
+        </div>
+     </div>
+    `,
+    showCancelButton: true,
+    showCloseButton: true,
+    confirmButtonText: 'Asingar a orden existente',
+    cancelButtonText: 'Generar una orden nueva'
+  }).then(res =>{
+    if(res.isConfirmed){
+      asignarAOrdenExistente(id)
+    }else if(res.isDismissed && res.dismiss == 'cancel'){
+     
+      generarOrdenNueva(id)
+    }
+  })
+}
+
+function asignarAOrdenExistente(id_detalle){
+  Swal.fire({
+    icon:'info',
+    title:'Mover terreno',
+    html: `
+     <div class="container">
+        <div class="row">
+          <div class="col-12">
+              <span>Ingresa el folio de la orden a la que lo quieres asignar</span>
+              <input class="form-field mt-3" id="folio-mover" type="text" placeholder="Folio">
+          </div>
+        </div>
+     </div>
+    `,
+    showConfirmButton: true,
+    confirmButtonText: 'Mover',
+    showCloseButton: true,
+  }).then(function (r) {
+    if(r.isConfirmed){
+      let folio = $("#folio-mover").val();
+      $.ajax({
+        type: "post",
+        url: "../servidor/editar-orden/mover-terreno.php",
+        data: {folio, id_detalle},
+        dataType: "json",
+        success: function (response) {
+          let icono = response.estatus == true ? "success" : "error";
+          Swal.fire({
+            icon: icono,
+            title: response.mensaje
+          })
+          setTimeout(function () {
+            location.reload();
+          },1000)
+
+        }
+      });
+    }
+  })
+}
+
+function generarOrdenNueva(id_detalle){
+    window.location.href = '../servidor/editar-orden/mover-terreno-nueva-venta.php?id='+id_detalle;
+}
+
+
+
 
 let language_options = {
     processing: "<div >Procesando...</div>",

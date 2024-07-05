@@ -143,6 +143,50 @@ function agregarManzana(){
 
 };
 
+function editarProducto(id_manzana){
+  $.ajax({
+    type: "post",
+    url: "../servidor/inventario/traer-lotes-x-manzana.php",
+    data: {id_manzana},
+    dataType: "json",
+    success: function (response) {
+      Swal.fire({
+        icon: 'info',
+        html: `
+          <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <label>Cantidad de lotes</label>
+                    <input type="text" class="form-control mt-2" id="cantidad_lotes_editar" value="${response.cantidad_lotes}" placeholder="0">
+                </div>
+            </div>
+          </div>    
+        `,
+        confirmButtonText: 'Actualizar',
+        showCloseButton: true,
+        showCancelButton: false,
+      }).then(function(result){
+        if(result.isConfirmed){
+          let cantidad_lotes = $("#cantidad_lotes_editar").val();
+          $.ajax({
+            type: "post",
+            url: "../servidor/inventario/actualizar-manzana.php",
+            data: {cantidad_lotes, id_manzana},
+            dataType: "json",
+            success: function (response) {
+            let icono = response.estatus == true ? "success" : "error";
+              Swal.fire({
+                icon: icono,
+                title: response.mensaje
+              })
+              clickagregarManzana()
+            }
+          });
+        }
+      })
+    }
+  });
+}
 
 
 function inicializarDataTable(){
@@ -171,6 +215,7 @@ function inicializarDataTable(){
               return `
               <div class='row'>
                   <div class='col-12 col-md-12'>
+                      <div class="btn btn-warning" onclick="editarProducto(${row[0]})"><i class="fa-solid fa-edit"></i></div>
                       <div class="btn btn-danger" onclick="eliminarProducto(${row[0]})"><i class="fa-solid fa-trash"></i></div>
                   </div>
               </div>

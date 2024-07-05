@@ -215,6 +215,15 @@
         </div>
     </div>
 
+    <?php
+        if(empty($_GET['mover_terreno'])){
+            $usuario_id = $_SESSION['id'];
+            $truncate = "DELETE FROM detalle_preorden WHERE usuario_id = ?";
+            $rrsp = $con->prepare($truncate);
+            $rrsp->execute([$usuario_id]);
+            $rrsp->closeCursor();
+        }
+    ?>
     <table class="table table-striped mb-3" id="example">
 
     </table>
@@ -254,9 +263,21 @@
     </div>
 
     <div class="row justify-content-center">
+        <?php
+            if(isset($_GET['mover_terreno']) && $_GET['mover_terreno']==true){
+        ?>
+        <div class="col-5 col-md-3">
+            <div class="btn btn-secondary text-white"><a style="text-decoration: none; color:white" href='javascript:history.back();'>Cancelar</a></div>
+        </div>       
+        <div class="col-5 col-md-3">
+            <div class="btn btn-warning text-black" onclick="realizarCompraVenta()">Realizar compraventa</div>
+        </div>                    
+        <?php }else{?>
         <div class="col-5 col-md-3">
             <div class="btn btn-warning text-black" onclick="realizarCompraVenta()">Realizar compraventa</div>
         </div>
+        <?php }?>
+
     </div>
 </div>
 
