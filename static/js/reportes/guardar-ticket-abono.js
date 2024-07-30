@@ -21,6 +21,10 @@ console.log(data.datos.id_proyecto);
           logo = data_logo_vallegracia.replace(/[\s"\\]/gm, "");
         }else if(data.datos.id_proyecto==9){
           logo = data_logo_villaanaiz.replace(/[\s"\\]/gm, "");
+        }else if(data.datos.id_proyecto==11){
+           logo = data_logo_montealto_2.replace(/[\s"\\]/gm, "");
+        }else if(data.datos.id_proyecto==12){
+          logo = data_logo_magnolia_delsur.replace(/[\s"\\]/gm, "");
         }
         logo_cb = logo_letras_abajo.replace(/[\s"\\]/gm, "");
     
