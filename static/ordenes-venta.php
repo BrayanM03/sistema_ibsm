@@ -78,6 +78,7 @@ if (empty($_SESSION["id"])) {
                         </div>
                         <div class="col-3">
                             <div class="btn btn-success" onclick="corteSwal()">Descargar corte</div>
+                            <div class="btn btn-info" onclick="resetarTabla()">Resetar tabla</div>
                         </div>
                         <!-- <div class="col-12 col-md-6 text-end">
                             <a href="agregar-cliente.php"><div class="btn btn-success">Agregar nuevo</div></a>
@@ -91,16 +92,22 @@ if (empty($_SESSION["id"])) {
                             <div class="card">
                                 <div class="card-header">
                                    
+                                    <!-- <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <label for="buscador-cliente">Buscar por cliente</label>
+                                            </div>
+                                    </div> -->    
                                     <div class="row">
                                         <div class="col-12 col-md-3">
                                           <h5 class="card-title mb-0">Ventas realizadas</h5>
                                        </div>
-                                       <div class="col-12 col-md-6">
+                                       <!-- <div class="col-12 col-md-6">
                                           
-                                       </div>
+                                       </div> -->
                                         <div class="col-12 col-md-3">
                                             <label for="proyecto">Proyecto</label>
                                             <select onchange="inicializarDataTableHistorial()" class="form-field <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>" id="proyecto" <?php if($_SESSION["rol"] != "manager"){ ?><?php } ?>>
+                                                <option value="">Seleccione un proyecto</option>
                                                 <?php
                                                 include "../servidor/database/conexion.php";
                                                   $select = "SELECT COUNT(*) FROM proyectos";
@@ -130,12 +137,46 @@ if (empty($_SESSION["id"])) {
                                               ?>
                                             </select>
                                         </div>
-                                        <!-- <div class="col-12 col-md-3">
+                                        <div class="col-12 col-md-3">
                                         <label for="manzana">Manzana</label>
-                                            <select class="form-field" id="manzana" onchange="inicializarDataTableInventario()">
+                                            <select class="form-field" id="manzana" onchange="inicializarDataTableHistorial(true)">
+                                                <option value="">Selecciona una manzana</option>
+                                                <?php
+                                                include "../servidor/database/conexion.php";
+                                                  $select = "SELECT COUNT(*) FROM manzanas WHERE proyecto_id = 6";
+                                                  $r = $con->prepare($select);
+                                                  $r->execute();
+                                                  $total = $r->fetchColumn();
+                                                  $r->closeCursor();
+          
+                                                  if($total > 0) {
+                                                      $select2 = "SELECT * FROM manzanas WHERE proyecto_id = 6";
+                                                      $re = $con->prepare($select2);
+                                                      $re->execute();
+                                                      while($row = $re->fetch()){
+                                                         ?>
+                                                          <option value="<?php echo $row['no_manzana']?>"><?php echo $row['no_manzana']?></option>
+                                                         
+                                                         <?php 
+                                                      }
+                                                      $r->closeCursor();
+                                                  }else{
+                                                      
+                                                      
+                                                          ?>
+                                                          <option value="null">No hay manzanas registrados</option>
+                                                          <?php
+                                                  }
+                                              ?>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md-3">
+                                        <label for="lote">Lote</label>
+                                            <select class="form-field" id="lote" onchange="inicializarDataTableHistorial()" disabled>
+                                                <option value="">Selecciona un lote</option>
                                                 
                                             </select>
-                                        </div> -->
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="card-body">

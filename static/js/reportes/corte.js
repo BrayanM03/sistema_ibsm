@@ -11,6 +11,7 @@ function corteSwal(){
                 success: function (response) {
                     if(response.estatus){
                         $("#proyecto_id").empty();
+                        $("#proyecto_id").append('<option value="all">Todos los proyectos</option>');
                         response.datos.forEach(element => {
                             $("#proyecto_id").append(
                                 `

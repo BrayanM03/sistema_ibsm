@@ -23,15 +23,21 @@ $count = 0;
 
 
 $tipo_corte = $_GET["tipo_corte"];
+$proyecto = $_GET['proyecto'];
+if($proyecto=='all'){
+    $all = true;
+}else{
+    $all = false;
+}
 
 if($tipo_corte == "normal"){
     $fecha_corte = $_GET["fecha"];
-    $arreglo =traerAbonos($con, $fecha_corte);
+    $arreglo =traerAbonos($con, $fecha_corte, $all);
 }else{
     $fecha_inicial = $_GET["fecha_inicial"];
     $fecha_final = $_GET["fecha_final"];
 
-    $arreglo =traerRangoAbonos($con, $fecha_inicial, $fecha_final);
+    $arreglo =traerRangoAbonos($con, $fecha_inicial, $fecha_final, $all);
 }
     
 
@@ -336,17 +342,36 @@ if($tipo_corte == "normal"){
 
     
         //Funcion que traera los datos de la base de datos
-        function traerAbonos($con, $fecha){
+        function traerAbonos($con, $fecha, $all = false){
             $proyecto = $_GET['proyecto'];
-            $consulta = "SELECT COUNT(*) FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE a.fecha = ? AND dor.id_proyecto = ?";
-            $res = $con->prepare($consulta);
-            $res->execute([$fecha, $proyecto]);
-            $total = $res->fetchColumn();
-
-            if($total > 0){
-                $consulta = "SELECT * FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE a.fecha = ? AND dor.id_proyecto = ?";
+            $consulta = "SELECT COUNT(*) FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE a.fecha = ?";
+            if($all){
+                $query = '';
+                $consulta .= $query;
+                $res = $con->prepare($consulta);
+                $res->execute([$fecha]);
+            }else{
+                $query = ' AND dor.id_proyecto = ?';
+                $consulta .= $query;
                 $res = $con->prepare($consulta);
                 $res->execute([$fecha, $proyecto]);
+            }
+            
+            $total = $res->fetchColumn();
+           
+            if($total > 0){
+                $consulta = "SELECT * FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE a.fecha = ?";
+                if($all){
+                    $query = '';
+                    $consulta .= $query;
+                    $res = $con->prepare($consulta);
+                    $res->execute([$fecha]);
+                }else{
+                    $query = ' AND dor.id_proyecto = ?';
+                    $consulta .= $query;
+                    $res = $con->prepare($consulta);
+                    $res->execute([$fecha, $proyecto]);
+                }
 
                   while ($row = $res->fetch()) {
                         $data[] = $row;
@@ -359,17 +384,40 @@ if($tipo_corte == "normal"){
             
         }
 
-        function traerRangoAbonos($con, $fecha_inicial, $fecha_final){
+        function traerRangoAbonos($con, $fecha_inicial, $fecha_final, $all=false){
+           
             $proyecto = $_GET['proyecto'];
-            $consulta = "SELECT COUNT(*) FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE (fecha BETWEEN ? AND ?) AND dor.id_proyecto = ?";
-            $res = $con->prepare($consulta);
-            $res->execute([$fecha_inicial, $fecha_final, $proyecto]);
+            $consulta = "SELECT COUNT(*) FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE (fecha BETWEEN ? AND ?)";
+            if($all){
+                $query= '';
+                $consulta .= $query;
+                $res = $con->prepare($consulta);
+            $res->execute([$fecha_inicial, $fecha_final]);
+            }else{
+                $query= ' AND dor.id_proyecto = ?';
+                $consulta .= $query;
+                $res = $con->prepare($consulta);
+               
+                $res->execute([$fecha_inicial, $fecha_final, $proyecto]);
+            }
+            
             $total = $res->fetchColumn();
 
             if($total > 0){
-                $consulta = "SELECT a.* FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE (fecha BETWEEN ? AND ?) AND dor.id_proyecto = ?";
-                $res = $con->prepare($consulta);
-                $res->execute([$fecha_inicial, $fecha_final, $proyecto]);
+                $consulta = "SELECT a.* FROM abonos a INNER JOIN detalle_orden dor ON dor.id = a.detalle_id WHERE (fecha BETWEEN ? AND ?)";
+                
+                if($all){
+                    $query= '';
+                    $consulta .= $query;
+                    $res = $con->prepare($consulta);
+                $res->execute([$fecha_inicial, $fecha_final]);
+                }else{
+                    $query= ' AND dor.id_proyecto = ?';
+                    $consulta .= $query;
+             
+                    $res = $con->prepare($consulta);
+                    $res->execute([$fecha_inicial, $fecha_final, $proyecto]);
+                }
 
                   while ($row = $res->fetch()) {
                         $data[] = $row;

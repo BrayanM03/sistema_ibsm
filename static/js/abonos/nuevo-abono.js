@@ -1,18 +1,9 @@
 
-cargarDatosPagina()
+
 const currentYear = new Date().getFullYear();
 const select = document.querySelector("#year-abono");
 
 select.value = currentYear;
-
-function getParameterByName(name, url = window.location.href) {
-    name = name.replace(/[\[\]]/g, '\\$&');
-    var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
-        results = regex.exec(url);
-    if (!results) return null;
-    if (!results[2]) return '';
-    return decodeURIComponent(results[2].replace(/\+/g, ' '));
-}
 
 
 // progressbar.js@1.0.0 version is used

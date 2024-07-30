@@ -1,34 +1,55 @@
 inicializarDataTableHistorial()
 
-function inicializarDataTableHistorial() {
+function inicializarDataTableHistorial(traer_lotes = false) {
   const role = $('#role').attr("role");
 
   let user_project = $("#proyecto").val();
+  let manzana_actual = $("#manzana").val();
+  let lote_actual = $("#lote").val();
 
 
     tabla = $('#example').DataTable({
         processing: true,
         serverSide: true,
+        paging: true,
+        searching: true,
         destroy:true,
+        pageLength: 10, // Number of rows per page
+        lengthMenu: [10, 25, 50, 100],
         ajax:{
-            url: '../servidor/historial/tabla-ventas.php?proyecto=' + user_project ,//
-            
+          method: 'post',
+          url: '../servidor/historial/historial-consulta.php?proyecto_id=' + user_project +'&manzana='+ manzana_actual + '&lote='+ lote_actual,//
+          //url: '../servidor/historial/tabla-ventas.php?proyecto=' + user_project ,//
+          data: function (d) {
+            d.page = Math.ceil(d.start / d.length) + 1;
+        },
             dataType: 'json'
         },
+        dataSrc: function (json) {
+          // Obtener el número total de registros y el número de registros filtrados
+          var recordsTotal = json.recordsTotal || 0;
+          var recordsFiltered = json.recordsFiltered || 0;
+
+          // Actualizar la información en el área correspondiente
+          $('.dataTables_info').html('Mostrando ' + recordsFiltered + ' registros filtrados de un total de ' + recordsTotal);
+
+          return json.data; // Devolver los datos para DataTables
+      },
         responsive: true,
-        order: [0, 'desc'],
+        lengthChange: true,
+        order: [2, 'desc'],
         columns:  [
             { data:0, title:'Folio' },
             { data:null, title:'Fecha', render:(row)=>{
                 return `${row[1]} - ${row[2]}`
             } },
-            { data:4, title:'Cliente' },
-            { data:5, title:'Telefono' },
-            { data:6, title:'Dirección' },
-            { data:7, title:'Correo' },
-            { data:8, title:'Usuario' },
-            { data:10, title:'Total' },
-            { data:11, title:'Comentario'},
+            { data:'cliente_etiqueta', title:'Cliente' },
+            { data:'telefono', title:'Telefono' },
+            { data:'direccion', title:'Dirección' },
+            { data:'correo', title:'Correo' },
+            { data:'usuario_nombre', title:'Usuario' },
+            /* { data:'', title:'Total' }, */
+            { data:'comentario', title:'Comentario'},
             { data:null, title:'Opciones', render: function(row){
               if(role == 'sales' || role == 'visitor'){
                 return `
@@ -68,7 +89,28 @@ function inicializarDataTableHistorial() {
       $("#eliminar-item").attr("onclick", `eliminarTicket(${id_venta})`)
 });
 
-
+if(traer_lotes){
+  $.ajax({
+    type: "post",
+    url: "../servidor/inventario/traer-lotes-copy.php",
+    data: {'proyecto':user_project,'manzana': manzana_actual},
+    dataType: "json",
+    success: function (response) {
+      if(response.status){
+        $("#lote").prop('disabled',false)
+        $("#lote").empty();
+        $("#lote").append('<option value="">Selecciona un lote</option>');
+        for (let index = 1; index < response.cantidad_lotes; index++) {
+          $("#lote").append(`<option value="${index}">${index}</option>`);
+        }
+      }else{
+        $("#lote").prop('disabled',true);
+        $("#lote").empty();
+        $("#lote").append('<option value="">Selecciona un lote</option>');
+      }
+    }
+  });
+}
 
 };
 
@@ -76,6 +118,13 @@ function inicializarDataTableHistorial() {
 function verTicket(id){
   window.open("./vistas/nueva_orden/ticket.php?id="+ id, "_blank");
 
+}
+
+function resetarTabla(){
+  $("#proyecto").val('');
+  $("#manzana").val('');
+  $("#lote").val('');
+  inicializarDataTableHistorial()
 }
 
 
