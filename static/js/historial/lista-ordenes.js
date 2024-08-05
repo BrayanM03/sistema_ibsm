@@ -37,10 +37,10 @@ function inicializarDataTableHistorial(traer_lotes = false) {
       },
         responsive: true,
         lengthChange: true,
-        order: [2, 'desc'],
+        order: [0, 'desc'],
         columns:  [
-            { data:0, title:'Folio' },
-            { data:null, title:'Fecha', render:(row)=>{
+            { data:'id', title:'Folio' },
+            { data:'fecha', title:'Fecha', render:(data, xd, row)=>{
                 return `${row[1]} - ${row[2]}`
             } },
             { data:'cliente_etiqueta', title:'Cliente' },
