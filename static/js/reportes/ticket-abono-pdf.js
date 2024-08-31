@@ -23,8 +23,10 @@ function verTicketAbono(abono_id){
       }else if(data.datos.id_proyecto==11){
         logo = data_logo_montealto_2.replace(/[\s"\\]/gm, "");
      }else if(data.datos.id_proyecto==12){
-       logo = data_logo_magnolia_delsur.replace(/[\s"\\]/gm, "");
-     }
+      logo = data_logo_magnolia_delsur.replace(/[\s"\\]/gm, "");
+   }else if(data.datos.id_proyecto==13){
+    logo = data_logo_bosques_primavera.replace(/[\s"\\]/gm, "");
+    }
 
       logo_cb = logo_letras_abajo.replace(/[\s"\\]/gm, "");
   

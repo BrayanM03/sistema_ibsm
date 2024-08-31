@@ -115,7 +115,9 @@ if (empty($_SESSION["id"])) {
    <script src="js/reportes/logo-valle-gracia.js"></script>
    <script src="js/reportes/logo-villa-anaiz.js"></script>
    <script src="js/reportes/logo-monte-alto-2.js"></script>;
-   <script src="js/reportes/logo-magnolia-del-sur.js"></script>;
+   <script src="js/reportes/logo-magnolia-del-sur.js"></script>
+   <script src="js/reportes/logo-bosques-de-primavera.js"></script>
+   
 
     <script src="js/reportes/logo-cb.js"></script>
     <script src="js/reportes/plantilla-contrato.js"></script>

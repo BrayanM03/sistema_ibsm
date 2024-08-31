@@ -276,6 +276,7 @@ if (empty($_SESSION["id"])) {
         appendJS("js/reportes/logo-villa-anaiz.js");
         appendJS("js/reportes/logo-monte-alto-2.js");
         appendJS("js/reportes/logo-magnolia-del-sur.js");
+        appendJS("js/reportes/logo-bosques-de-primavera.js");
         appendJS("js/reportes/logo-letras-abajo.js");
         appendJS("js/reportes/logo-whatsapp.js");
         appendJS("js/reportes/logo-address.js");

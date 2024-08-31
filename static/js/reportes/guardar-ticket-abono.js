@@ -13,19 +13,20 @@ function guardarTicketAbono(abono_id){
       .then(response => response.json())
       .then((data) =>{
     
-        //Ajsutando logo dependiendo del proyecto
-console.log(data.datos.id_proyecto);
-        if(data.datos.id_proyecto==6){
-          logo = data_logo_montealto.replace(/[\s"\\]/gm, "");
-        }else if(data.datos.id_proyecto==10){
-          logo = data_logo_vallegracia.replace(/[\s"\\]/gm, "");
-        }else if(data.datos.id_proyecto==9){
-          logo = data_logo_villaanaiz.replace(/[\s"\\]/gm, "");
-        }else if(data.datos.id_proyecto==11){
-           logo = data_logo_montealto_2.replace(/[\s"\\]/gm, "");
-        }else if(data.datos.id_proyecto==12){
-          logo = data_logo_magnolia_delsur.replace(/[\s"\\]/gm, "");
-        }
+ //Ajsutando logo dependiendo del proyecto
+ if(data.datos.id_proyecto==6){
+  logo = data_logo_montealto.replace(/[\s"\\]/gm, "");
+}else if(data.datos.id_proyecto==10){
+  logo = data_logo_vallegracia.replace(/[\s"\\]/gm, "");
+}else if(data.datos.id_proyecto==9){
+  logo = data_logo_villaanaiz.replace(/[\s"\\]/gm, "");
+}else if(data.datos.id_proyecto==11){
+  logo = data_logo_montealto_2.replace(/[\s"\\]/gm, "");
+}else if(data.datos.id_proyecto==12){
+logo = data_logo_magnolia_delsur.replace(/[\s"\\]/gm, "");
+}else if(data.datos.id_proyecto==13){
+logo = data_logo_bosques_primavera.replace(/[\s"\\]/gm, "");
+}
         logo_cb = logo_letras_abajo.replace(/[\s"\\]/gm, "");
     
         logo_whats = logo_whatsapp.replace(/[\s"\\]/gm, "");
