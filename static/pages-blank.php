@@ -42,25 +42,58 @@ if (empty($_SESSION["id"])) {
 		include "vistas/general/navbar.php"
 		?>
 
-			<main class="content">
-				<div class="container-fluid p-0">
+			<main class="d-flex w-100">
+		<div class="container d-flex flex-column">
+			<div class="row vh-100">
+				<div class="col-sm-10 col-md-8 col-lg-6 mx-auto d-table h-100">
+					<div class="d-table-cell align-middle">
 
-					<h1 class="h3 mb-3">Blank Page</h1>
+						<div class="text-center mt-4">
+							<h1 class="h2">Nuevo registro de documentos</h1>
+							<p class="lead">
+								Desde este panel puedes crear un registro de documento, solo arrastra y suelta los documentos que subiras y colocale un nombre y descripción al registro.
+							</p>
+						</div>
 
-					<div class="row">
-						<div class="col-12">
-							<div class="card">
-								<div class="card-header">
-									<h5 class="card-title mb-0">Empty card</h5>
-								</div>
-								<div class="card-body">
+						<div class="card">
+							<div class="card-body">
+								<div class="m-sm-4">
+										<div class="mb-3">
+											<label class="form-label">titulo</label>
+											<input class="form-control form-control-lg animate__animated" type="text" id="titulo" name="name" placeholder="Ingresa tu nombre" />
+										</div>
+										<div class="mb-3">
+											<label class="form-label">Descripción</label>
+											<textarea class="form-control form-control-lg animate__animated" id="descripcion" placeholder="Ingresa una descripción"></textarea>
+										</div>
+										<div class="mb-3">
+											<label class="form-label">Documentos:</label>
+                                           
+                                          <!--   <input type="file" name="file" /> -->
+											
+										</div>
+										<!--<div class="mb-3">
+											<label class="form-label">Contraseña</label>
+											<input class="form-control form-control-lg animate__animated" type="password" id="pass" name="password" placeholder="Ingresa una contraseña" />
+										</div> -->
+                                    <form action="/file-upload" class="dropzone" id="my-awesome-dropzone">
+                                         <div class="dz-message" data-dz-message><span>Suelta tus documentos aquí</span></div>
+                                    </form>
+                                    <div class="text-center mt-3">
+									      	<a href="documentos-subidos.php" class="btn btn-lg btn-secondary">Volver</a>
+
+											<a href="#" class="btn btn-lg btn-primary" onclick="actualizarUsuario()">Registrar</a>
+											<!-- <button type="submit" class="btn btn-lg btn-primary">Sign up</button> -->
+										</div>
 								</div>
 							</div>
 						</div>
-					</div>
 
+					</div>
 				</div>
-			</main>
+			</div>
+		</div>
+	</main>
 
 			<footer class="footer">
 				<div class="container-fluid">

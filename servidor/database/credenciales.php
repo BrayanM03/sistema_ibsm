@@ -3,7 +3,7 @@
 $credenciales_db = array(
 	'user' => 'root',
 	'pass' => 'root',
-	'db'   => 'cbbienes_raices',
+	'db'   => 'ibsm',
 	'host' => 'localhost'
 );
 

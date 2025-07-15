@@ -19,7 +19,7 @@
  */
 
 // DB table to use
-$table = 'view_usuarios';
+$table = 'usuarios';
 
 // Table's primary key
 $primaryKey = 'id';
@@ -35,8 +35,8 @@ $columns = array(
 	array( 'db' => 'rol', 'dt' => 3 ),
 	array( 'db' => 'fecha_ingreso', 'dt' => 4 ),
 	array( 'db' => 'usuario',  'dt' => 5 ),
-	array( 'db' => 'proyecto',   'dt' => 6 ),
-	array( 'db' => 'sucursal',   'dt' => 7 ),
+	array( 'db' => 'proyecto_id',   'dt' => 6 ),
+	array( 'db' => 'sucursal_id',   'dt' => 7 ),
 /* 	array(
 		'db'        => 'start_date',
 		'dt'        => 4,

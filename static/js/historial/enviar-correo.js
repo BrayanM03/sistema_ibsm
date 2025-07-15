@@ -57,7 +57,7 @@ function EnviarTicketAbono(documento_id, usuario_id, orden_id) {
         html: `
                 <div class="container">
                 <div class="row justify-content-center">
-                    <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_xumyfzqp.json" background="transparent"  speed="1"  style="width: 150px; height: 150px;" loop autoplay></lottie-player></br>
+                    <dotlottie-player src="https://assets7.lottiefiles.com/packages/lf20_xumyfzqp.json" background="transparent"  speed="1"  style="width: 150px; height: 150px;" loop autoplay></dotlottie-player></br>
                 </div>
                 <span>Enviando correo...</span>
                 </div>
@@ -77,9 +77,9 @@ function EnviarTicketAbono(documento_id, usuario_id, orden_id) {
           }).then(response => response.json())
             .then(data => {
                 console.log(data);
-                if(!data.estatus){
-                    guardarTicketAbono(documento_id)
-                }else{
+              /*   if(!data.estatus){
+              }else{ */
+              guardarTicketAbono(documento_id)
                     $.ajax({
                         type: "POST",
                         url: "../servidor/correo/enviar-correo-ticket.php",
@@ -108,7 +108,7 @@ function EnviarTicketAbono(documento_id, usuario_id, orden_id) {
                         alert( 'Error al mandar correo!!' );
                     
                     });
-                }
+               // }
             })
       
         /*$.ajax({
@@ -219,7 +219,7 @@ function EnviarContrato(documento_id, usuario_id, orden_id) {
         html: `
                 <div class="container">
                 <div class="row justify-content-center">
-                    <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_xumyfzqp.json" background="transparent"  speed="1"  style="width: 150px; height: 150px;" loop autoplay></lottie-player></br>
+                    <dotlottie-player src="https://assets7.lottiefiles.com/packages/lf20_xumyfzqp.json" background="transparent"  speed="1"  style="width: 150px; height: 150px;" loop autoplay></dotlottie-player></br>
                 </div>
                 <span>Enviando correo...</span>
                 </div>

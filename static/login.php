@@ -51,7 +51,7 @@
 
 						<div class="text-center mt-4" >
 							<h1 class="h2"style="color:white">Hola, bienvenido</h1>
-							<p class="lead"style="color:#3e4144">
+							<p class="lead"style="color:white">
 								Accede a tu cuenta para continuar
 							</p>
 						</div>
@@ -60,7 +60,7 @@
 							<div class="card-body">
 								<div class="m-sm-4">
 									<div class="text-center">
-										<img src="img/logo.jpg" alt="Charles Hall" class="img-fluid" width="180" height="150" />
+										<img src="img/logo.png" alt="Charles Hall" class="img-fluid" width="180" height="150" />
 									</div>
 									<form>
 										<div class="mb-3">
