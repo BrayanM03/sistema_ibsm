@@ -19,8 +19,8 @@
  */
 
 // DB table to use
-$table = 'registro_misioneros';
-$where = 'YEAR(fecha_registro) = 2025 AND estatus = 1';
+$table = 'vista_misioneros';
+$where = 'YEAR(fecha_registro) = 2025 AND estatus = 1 AND confirmacion = 1';
 // Table's primary key
 $primaryKey = 'id';
 
@@ -49,6 +49,7 @@ $columns = array(
 	array( 'db' => 'patologias',   'dt' => 18 ),
 	array( 'db' => 'primera_vez',   'dt' => 19 ),
 	array( 'db' => 'soporte_llegada',   'dt' => 20 ),
+	array( 'db' => 'hospedaje',   'dt' => 21 ),
 /* 	array(
 		'db'        => 'start_date',
 		'dt'        => 4,

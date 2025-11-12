@@ -114,7 +114,7 @@ if (empty($_SESSION["id"])) {
      <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.colVis.min.js"></script>
     <!-- Mis scripts -->
     <script src="js/solicitudes/traer-lista-solicitudes.js"></script>
-   <!--  <script src="js/solicitudes/editar-usuario.js"></script> -->
+    <script src="js/utils/utils.js"></script>
     <!-- <script src="js/usuarios/eliminar-usuario.js"></script> -->
 
 </body>

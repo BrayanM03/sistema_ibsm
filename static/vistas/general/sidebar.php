@@ -24,6 +24,21 @@
                     <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Misioneros</span>
                 </a>
             </li>
+            <li class="sidebar-item">
+                <a class="sidebar-link" href="lista-esposas.php">
+                    <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Esposas</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a class="sidebar-link" href="lista-hijos.php">
+                    <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Hijos</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a class="sidebar-link" href="lista-acompanantes.php">
+                    <i class="align-middle" data-feather="users"></i> <span class="align-middle">Acompañantes</span>
+                </a>
+            </li>
             <li class="sidebar-header" id="role" role="<?php echo $rol ?>">
                 Conferencia jovenes 2025
             </li>
