@@ -17,7 +17,7 @@
 
         <ul class="sidebar-nav">
             <li class="sidebar-header" id="role" role="<?php echo $rol ?>">
-                Conferencia misionera 2024
+                Conferencia misionera 2025
             </li>
             <li class="sidebar-item">
                 <a class="sidebar-link" href="index.php">

@@ -48,6 +48,22 @@ if($exists>0){
                 $response['datos']['hijos'] = [];
             }  
 
+            $query = "SELECT count(*) FROM registro_acompanantes WHERE misionero_id = ?";
+        $stmt = $con->prepare($query);
+        $stmt->execute([$id_solicitud]);
+        $rols_exists = $stmt->fetchColumn();
+        $stmt->closeCursor();
+       $response['datos']['acompanantes'] = [];
+        if($rols_exists>0){
+            $query = "SELECT * FROM registro_acompanantes WHERE misionero_id = ?";
+            $stmt = $con->prepare($query);
+            $stmt->execute([$id_solicitud]);
+            while ($row = $stmt->fetch()) {
+                $response['datos']['acompanantes'][] = $row;
+            }}  else{
+                $response['datos']['acompanantes'] = [];
+            }  
+
     $response['mensaje'] = 'Datos encontrados';
     $response['estatus'] = true;
     echo json_encode($response);

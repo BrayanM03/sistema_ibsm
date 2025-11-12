@@ -1,10 +1,11 @@
 $(document).ready(function () {
+  
     const role = $('#role').attr("role");
     tabla = $('#example').DataTable({
         processing: true,
         serverSide: true,
         ajax:{
-            url: '../servidor/usuarios/server_processing_alumnos.php',//
+            url: '../servidor/misioneros/server_processing_misioneros.php',//
             dataType: 'json'
         },
         dom: 'Blfrtip',
@@ -31,6 +32,7 @@ $(document).ready(function () {
             { data:9, title:'Iglesia' },
             { data:10, title:'Dirección' },
             { data:11, title:'Acompañantes' },
+            { data:16, title:'Acompañantes extra' },
             { data:null, title:'Fecha registro', render: function(row){
             
                 // Fecha en formato YY-mm-dd
@@ -43,17 +45,10 @@ $(document).ready(function () {
                 let fechaFormateada = fechaObj.toLocaleDateString('es-ES', opciones);
                 return fechaFormateada + ' ' + row[14];
             }},
-            { data:null, title:'Ultimo día', render: function(row){
-              // Fecha en formato YY-mm-dd
-              let fecha = row[15];
-              // Convertir a objeto Date
-              let fechaObj = new Date(fecha);
-              // Opciones para formatear la fecha
-              let opciones = { day: '2-digit', month: 'long', year: 'numeric' };
-              // Convertir la fecha a formato "09 de Noviembre 2024"
-              let fechaFormateada = fechaObj.toLocaleDateString('es-ES', opciones);
-              return fechaFormateada;
-          }},
+            { data:17, title:'Dias visita'},
+            { data:18, title:'Patologias'},
+            { data:19, title:'Primera vez'},
+            { data:20, title:'Soporte llegada'},
             { data:null, title:'Opciones', render: function(row){
               
                 return `
@@ -101,8 +96,12 @@ function verMisionero(id_misionero){
           didOpen: function(){
              let area_esposa = $("#area-esposa")
              let area_hijos = $("#area-hijos")
+             let area_acompanantes = $("#area-acompanantes")
 
              $("#medio-transporte").val(response.datos.medio_transporte);
+             $("#primera-vez").val(response.datos.primera_vez);
+             $("#soporte-llegada").val(response.datos.soporte_llegada);
+             $("#hotel").val(response.datos.hotel);
 
              if(response.datos.esposa.length >0){
               area_esposa.append(`
@@ -133,12 +132,12 @@ function verMisionero(id_misionero){
                         </div>
                     </div>
                   </div>
-                  <div class="row">
+                 <!--- <div class="row">
                     <div class="col-md-4">
                         <label for="nombre" class="form-label">Talla vestido</label>
                         <input type="text" class="form-control" id="talla-vestido-esposa" value="${element.talla_vestido}" placeholder="Talla vestido" required>
                     </div>
-                  </div>
+                  </div>--->
                     `)
                 });
                   
@@ -169,6 +168,32 @@ function verMisionero(id_misionero){
                       <td>${element.edad}</td>
                       <td>${element.numero_calzado}</td>
                       <td>${mx_us}</td>
+                  </tr>
+                  `)
+                });
+             }
+
+             if(response.datos.acompanantes.length >0){
+              area_acompanantes.append(`
+              <h3 class="ml-auto mb-3"><b>Acompañantes extra</b></h3>
+              <table class="table table-bordered table-striped" style="font-size:13px;">
+                <thead>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Edad</th>
+                </thead>
+                <tbody id="tbody-area-acompanantes"></tbody>
+              </table>
+              `)
+              let tbody_area_acomp = $("#tbody-area-acompanantes")
+              let contador =0;
+                response.datos.acompanantes.forEach(element => {
+                  contador++;
+                  tbody_area_acomp.append(`
+                  <tr>
+                      <td>${contador}</td>
+                      <td>${element.nombre}</td>
+                      <td>${element.edad}</td>
                   </tr>
                   `)
                 });
@@ -242,19 +267,61 @@ function verMisionero(id_misionero){
                   </div>
                 </div>
               </div>
+              <div class="row">
+              <div class="col-md-4">  
+                  <div class="mb-3">
+                    <label for="primera-vez" class="form-label">Primera vez</label>
+                    <select class="form-control" id="primera-vez">
+                      <option value="">Seleccione una opción</option>
+                      <option value="Si">Si</option>
+                      <option value="No">No</option>
+                    </select>
+                </div>
+              </div>
+              <div class="col-md-4">  
+              <!-- País -->
+              <div class="mb-3">
+                  <label for="soporte-llegada" class="form-label">Soporte llegada</label>
+                  <select class="form-control" id="soporte-llegada">
+                  <option value="">Seleccione una opción</option>
+                  <option value="Si">Si</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              </div>
+              <div class="col-md-4">  
+              <!-- País -->
+                <div class="mb-3">
+                <label for=dias-visita" class="form-label">Dias visita</label>
+                <input type="text" value="${response.datos.dias_visita}" class="form-control" id="dias-visita" placeholder="Dias que nos acompañará el misionero" required>
+         
+                </div>
+              </div>
+            </div>
                 <!-- Estado -->
                 <div class="row">
-                   <div class="col-md-6"> 
+                   <div class="col-md-3 col-12"> 
                       <div class="mb-3">
                           <label for="estado" class="form-label">Talla camisa</label>
                           <input type="text" value="${response.datos.talla_camisa}" class="form-control" id="talla_camisa" placeholder="Estado" required>
                       </div>
                   </div>
+                  <div class="col-md-3 col-12"> 
+                      <div class="mb-3">
+                          <label for="hotel" class="form-label">Hotel</label>
+                          <select class="form-control" id="hotel">
+                              <option value="">Selecciona una opción</option>
+                              <option value="El Paisano">Alameda</option>
+                              <option value="El Paisano">El Paisano</option>
+                              <option value="Best Western">Best Western</option>
+                              <option value="Mirage">Mirage</option>
+                          </select>
+                      </div>
+                  </div>
                   <div class="col-md-6"> 
                       <div class="mb-3">
-                          <label for="fecha-termino" class="form-label">Ultimo día</label>
-                          <input type="date" class="form-control" value="${response.datos.fecha_termino}" id="fecha-termino">
-                          
+                          <label for="patologias" class="form-label">Patologías</label>
+                          <input type="text" class="form-control" value="${response.datos.patologias}" id="patologias">
                       </div>
                   </div>
                 </div>
@@ -278,12 +345,10 @@ function verMisionero(id_misionero){
                 <hr>
                
                 <!-- Iglesia -->
-                <div id="area-esposa">
+                <div id="area-esposa"></div>
 
-                </div>
-                <div id="area-hijos">
-                
-                </div>
+                <div id="area-hijos"></div>
+                <div id="area-acompanantes"></div>
                 </form>
           `,
           confirmButtonText: 'Actualizar'
@@ -298,7 +363,7 @@ function verMisionero(id_misionero){
             const id = input.id;
             let valor;
             if (input.type === 'checkbox') {
-            valor = input.checked;  // true si está marcado, false si no
+              valor = input.checked;  // true si está marcado, false si no
             } else {
               valor = input.value;  // valor para otros tipos de inputs
             }
@@ -357,8 +422,38 @@ function cancelarMisionero(id_misionero){
     showCancelButton: true,
     confirmButtonText: 'Si'
 
-  }).then(function(response){
+  }).then(function(r){
+    if(r.isConfirmed){
+      const datos ={'value':{}};
+      datos.value['id_misionero'] = id_misionero;
+      const datosString = JSON.stringify(datos.value);
 
+      // Utilizar fetch para enviar los datos al servidor PHP
+      const apiUrl = '../servidor/misioneros/cancelar-misionero.php';
+      try {
+        fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: datosString,
+        }).then(response => response.json())
+        .then((data)=>{
+          if(data.estatus){
+            swal.fire({
+              icon: 'success',
+              title: data.mensaje,
+              showConfirmButton: true,
+              confirmButtonText: 'Aceptar',
+            })
+            tabla.ajax.reload(null, false)
+          }
+        });
+    
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    }
   })
 }
 

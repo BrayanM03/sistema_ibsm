@@ -20,7 +20,7 @@
 
 // DB table to use
 $table = 'registro_misioneros';
-$where = 'confirmacion = 1';
+$where = 'YEAR(fecha_registro) = 2025 AND estatus = 1';
 // Table's primary key
 $primaryKey = 'id';
 
@@ -44,7 +44,11 @@ $columns = array(
 	array( 'db' => 'confirmacion',   'dt' => 12 ),
 	array( 'db' => 'fecha_registro',   'dt' => 13 ),
 	array( 'db' => 'hora_registro',   'dt' => 14 ),
-	array( 'db' => 'fecha_termino',   'dt' => 15 ),
+	array( 'db' => 'acompanantes_extra',   'dt' => 16 ),
+	array( 'db' => 'dias_visita',   'dt' => 17 ),
+	array( 'db' => 'patologias',   'dt' => 18 ),
+	array( 'db' => 'primera_vez',   'dt' => 19 ),
+	array( 'db' => 'soporte_llegada',   'dt' => 20 ),
 /* 	array(
 		'db'        => 'start_date',
 		'dt'        => 4,

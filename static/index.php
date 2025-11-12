@@ -23,7 +23,7 @@ if (empty($_SESSION["id"])) {
 
     <link rel="canonical" href="https://demo-basic.adminkit.io/pages-blank.html" />
 
-    <title>Solicitudes | IIBGV manager</title>
+    <title>Misioneros registrados | App IBSM</title>
 
     <link href="css/app.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ if (empty($_SESSION["id"])) {
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-header">
-                                    <h5 class="card-title mb-0">Registros misioneros conferencia 2024</h5>
+                                    <h5 class="card-title mb-0">Registros misioneros conferencia 2025</h5>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">
@@ -90,7 +90,7 @@ if (empty($_SESSION["id"])) {
             </main>
 
             <?php
-        include "vistas/general/footer.php"
+        include "vistas/general/footer.php";
         ?>
         </div>
     </div>
@@ -114,7 +114,7 @@ if (empty($_SESSION["id"])) {
      <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.colVis.min.js"></script>
     <!-- Mis scripts -->
     <script src="js/solicitudes/traer-lista-solicitudes.js"></script>
-    <script src="js/solicitudes/editar-usuario.js"></script>
+   <!--  <script src="js/solicitudes/editar-usuario.js"></script> -->
     <!-- <script src="js/usuarios/eliminar-usuario.js"></script> -->
 
 </body>

@@ -21,7 +21,11 @@ die(); */
     $talla_camisa = $datos['talla_camisa'];
     $nombre_iglesia = $datos['nombre_iglesia'];
     $direccion_iglesia = $datos['direccion_iglesia'];
-    $fecha_termino = $datos['fecha-termino'];
+    $dias_visita = $datos['dias-visita'];
+    $primera_vez = $datos['primera-vez'];
+    $soporte_llegada = $datos['soporte-llegada'];
+    $patologias = $datos['patologias'];
+    $hotel = $datos['hotel'];
 
     $select = "SELECT COUNT(*) FROM registro_misioneros WHERE id = ?";
     $res = $con->prepare($select);
@@ -40,26 +44,30 @@ die(); */
                                      talla_camisa = ?,
                                      nombre_iglesia = ?,
                                      direccion_iglesia = ?,
-                                     fecha_termino = ?
+                                     dias_visita = ?,
+                                     patologias = ?,
+                                     primera_vez = ?,
+                                     soporte_llegada = ?,
+                                     hotel = ?
                                       WHERE id = ? ";
         $re = $con->prepare($updt);
         $re->execute([$nombre, $edad, $alergias, $telefono, $cargo, $correo, $medio_transporte,
-        $talla_camisa, $nombre_iglesia, $direccion_iglesia, $fecha_termino, $id_misionero]);
+        $talla_camisa, $nombre_iglesia, $direccion_iglesia, $dias_visita, $patologias, $primera_vez,
+        $soporte_llegada, $hotel, $id_misionero]);
         $re->closeCursor();
 
         if(isset($datos['nombre-esposa'])){
             $nombre_esposa = $datos['nombre-esposa'];
             $edad_esposa = $datos['edad-esposa'];
             $alergias_esposa = $datos['alergias-esposa'];
-            $talla_vestido_esposa = $datos['talla-vestido-esposa'];
+            /* $talla_vestido_esposa = $datos['talla-vestido-esposa']; */
 
             $updt_wife = "UPDATE registro_esposas SET nombre = ?, 
                                               edad = ?, 
-                                              alergias = ?,
-                                              talla_vestido = ?
+                                              alergias = ?
                                         WHERE misionero_id = ? ";
             $re = $con->prepare($updt_wife);
-            $re->execute([$nombre_esposa, $edad_esposa, $alergias_esposa, $talla_vestido_esposa, $id_misionero]);
+            $re->execute([$nombre_esposa, $edad_esposa, $alergias_esposa, $id_misionero]);
             $re->closeCursor();
         }
 
