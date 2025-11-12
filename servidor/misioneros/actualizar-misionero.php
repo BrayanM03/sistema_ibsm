@@ -26,6 +26,8 @@ die(); */
     $soporte_llegada = $datos['soporte-llegada'];
     $patologias = $datos['patologias'];
     $hotel = $datos['hotel'];
+    $comentarios = $datos['comentarios'];
+    $confirmado = $datos['confirmacion'];
 
     $select = "SELECT COUNT(*) FROM registro_misioneros WHERE id = ?";
     $res = $con->prepare($select);
@@ -48,12 +50,14 @@ die(); */
                                      patologias = ?,
                                      primera_vez = ?,
                                      soporte_llegada = ?,
-                                     hotel = ?
+                                     hotel = ?,
+                                     comentarios= ?,
+                                     confirmacion = ?
                                       WHERE id = ? ";
         $re = $con->prepare($updt);
         $re->execute([$nombre, $edad, $alergias, $telefono, $cargo, $correo, $medio_transporte,
         $talla_camisa, $nombre_iglesia, $direccion_iglesia, $dias_visita, $patologias, $primera_vez,
-        $soporte_llegada, $hotel, $id_misionero]);
+        $soporte_llegada, $hotel, $comentarios, $confirmado, $id_misionero]);
         $re->closeCursor();
 
         if(isset($datos['nombre-esposa'])){

@@ -34,6 +34,17 @@ $(document).ready(function () {
             { data:10, title:'Dirección' },
             { data:11, title:'Acompañantes' },
             { data:16, title:'Acompañantes extra' },
+            { data:22, title:'Comentarios' },
+            { data:null, title:'Confirmacion', render:function(data){
+              let texto
+              if(data[12]==1){
+                texto = '<span class="badge bg-success">Confirmado</span>'
+              }else if(data[12]==2){
+                texto = '<span class="badge bg-info">Pendiente</span>'
+              }
+              return texto
+
+            } },
             { data:null, title:'Fecha registro', render: function(row){
             
                 // Fecha en formato YY-mm-dd
@@ -103,6 +114,7 @@ function verMisionero(id_misionero){
              $("#primera-vez").val(response.datos.primera_vez);
              $("#soporte-llegada").val(response.datos.soporte_llegada);
              $("#hotel").val(response.datos.hotel);
+             $("#confirmacion").val(response.datos.confirmacion);
 
              if(response.datos.esposa.length >0){
               area_esposa.append(`
@@ -301,10 +313,22 @@ function verMisionero(id_misionero){
             </div>
                 <!-- Estado -->
                 <div class="row">
-                   <div class="col-md-3 col-12"> 
+                   <div class="col-md-2 col-12"> 
                       <div class="mb-3">
                           <label for="estado" class="form-label">Talla camisa</label>
                           <input type="text" value="${response.datos.talla_camisa}" class="form-control" id="talla_camisa" placeholder="Estado" required>
+                      </div>
+                  </div>
+                   <div class="col-md-2 col-12"> 
+                      <div class="mb-3">
+                          <label for="confirmacion" class="form-label">Confirmación</label>
+                          <select class="form-control" id="confirmacion">
+                          <option value="">Selecciona una opción</option>
+                          <option value="1">Confirmado</option>
+                          <option value="2">Pendiente</option>
+                          <option value="0">Cancelado</option>
+                      </select>
+                      <small>Si selecciona cancelado el misionero desaparecera de la vista</small>
                       </div>
                   </div>
                   <div class="col-md-3 col-12"> 
@@ -320,7 +344,7 @@ function verMisionero(id_misionero){
                           </select>
                       </div>
                   </div>
-                  <div class="col-md-6"> 
+                  <div class="col-md-5"> 
                       <div class="mb-3">
                           <label for="patologias" class="form-label">Patologías</label>
                           <input type="text" class="form-control" value="${response.datos.patologias}" id="patologias">
@@ -339,7 +363,7 @@ function verMisionero(id_misionero){
                    <div class="col-md-12">
                       <!-- Teléfonos -->
                       <div class="mb-3">
-                          <label for="telefonos" class="form-label">Dirección iglesia</label>
+                          <label for="direccion_iglesia" class="form-label">Dirección iglesia</label>
                           <textarea type="text" class="form-control" id="direccion_iglesia" placeholder="Escriba aquí la dirección">${response.datos.direccion_iglesia}</textarea>
                       </div>
                   </div>
@@ -350,6 +374,14 @@ function verMisionero(id_misionero){
                 <div id="area-esposa"></div>
 
                 <div id="area-hijos"></div>
+                <div class="row">
+                <div class="col-md-12">
+                      <div class="mb-3">
+                          <label for="comentarios" class="form-label">Comentarios</label>
+                          <textarea type="text" class="form-control" id="comentarios" placeholder="Escriba aquí los comentarios">${response.datos.comentarios}</textarea>
+                      </div>
+                  </div>
+                </div>
                 <div id="area-acompanantes"></div>
                 </form>
           `,
@@ -409,6 +441,7 @@ function verMisionero(id_misionero){
             console.error('Error:', error);
           }
 
+          tabla.ajax.reload(null, false)
           }
         })
       }

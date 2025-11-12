@@ -20,7 +20,7 @@
 
 // DB table to use
 $table = 'vista_acompanantes';
-$where = 'YEAR(fecha_registro) = 2025 AND estatus = 1 AND confirmacion = 1';
+$where = 'YEAR(fecha_registro) = 2025 AND estatus = 1 AND (confirmacion = 1 OR confirmacion =2)';
 // Table's primary key
 $primaryKey = 'id';
 
