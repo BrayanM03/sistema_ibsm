@@ -20,7 +20,7 @@
 
 // DB table to use
 $table = 'vista_misioneros';
-$where = 'YEAR(fecha_registro) = 2025 AND estatus = 1 AND (confirmacion = 1 OR confirmacion = 2)';
+$where = 'YEAR(fecha_registro) = 2026 AND estatus = 1 AND (confirmacion = 1 OR confirmacion = 2 OR confirmacion = 0)';
 // Table's primary key
 $primaryKey = 'id';
 

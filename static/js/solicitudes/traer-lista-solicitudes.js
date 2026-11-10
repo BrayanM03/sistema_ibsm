@@ -41,6 +41,10 @@ $(document).ready(function () {
                 texto = '<span class="badge bg-success">Confirmado</span>'
               }else if(data[12]==2){
                 texto = '<span class="badge bg-info">Pendiente</span>'
+              }else if(data[12]==3){
+                texto = '<span class="badge bg-danger">Cancelado</span>'
+              }else{
+                 texto = '<span class="badge bg-secondary">Aun sin confirmar</span>'
               }
               return texto
 
@@ -334,14 +338,20 @@ function verMisionero(id_misionero){
                   <div class="col-md-3 col-12"> 
                       <div class="mb-3">
                           <label for="hotel" class="form-label">Hospedaje</label>
-                          <select class="form-control" id="hotel">
-                              <option value="">Selecciona una opción</option>
-                              <option value="1">City Express</option>
-                              <option value="2">Alameda</option>
-                              <option value="3">El Paisano</option>
-                              <option value="4">Casa enfrente iglesia</option>
-                              <option value="6">Casa Pastor</option>
-                          </select>
+                         <select class="form-control" id="hotel" name="hotel">
+                            <option value="">Selecciona una opción</option>
+                            <option value="1">City Express</option>
+                            <option value="2">Alameda</option>
+                            <option value="4">Casa atras de la iglesia</option>
+                            <option value="5">Campamento La Noria</option>
+                            <option value="6">Casa Pastor</option>
+                            <option value="7">Cuarto misionero</option>
+                            <option value="9">Casa con alberca Pastor</option>
+                            <option value="10">Mirage Lauro Villar</option>
+                            <option value="11">Casa atras de Pastor</option>
+                            <option value="12">El Colonial</option>
+                            <option value="13">Ritz</option>
+                        </select>
                       </div>
                   </div>
                   <div class="col-md-5"> 

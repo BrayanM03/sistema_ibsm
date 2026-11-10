@@ -19,6 +19,16 @@
             <li class="sidebar-header" id="role" role="<?php echo $rol ?>">
                 Conferencia misionera 2025
             </li>
+             <li class="sidebar-item">
+                <a class="sidebar-link" href="dashboard.php">
+                    <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Panel de Control</span>
+                </a>
+            </li>
+             <li class="sidebar-item">
+                <a class="sidebar-link" href="buscador.php">
+                    <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Buscador</span>
+                </a>
+            </li>
             <li class="sidebar-item">
                 <a class="sidebar-link" href="index.php">
                     <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Misioneros</span>
